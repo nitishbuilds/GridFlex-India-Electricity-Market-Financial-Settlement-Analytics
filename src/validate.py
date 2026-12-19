@@ -6,6 +6,16 @@ import numpy as np
 from src.database import OUT
 from src.prepare import INPUT
 
+# The reviewed snapshot has a fixed import contract. Reject silently renamed fields.
+SCHEMA = {
+    "hourly": "state,week,hour,blocks,absolute_mwh,schedule_mwh,net_inr,over_blocks,mean_hz",
+    "market": "month,state,export_mu,import_mu,net_import_mu,gross_mu",
+    "national": "day,volume_mu,low,high,mean_rate,source,spread",
+    "operations": "day,state,week,schedule_mwh,actual_mwh,error_mwh,debit_p,credit_p,adjustment_p,net_p",
+    "supply": "month,state,kind,version,need,met,gap,residual,source,page",
+    "versions": "week,state,net_inr,vintage,posted,source",
+}
+
 
 def check(condition, label):
     """Stop publication even if Python runs with assertions disabled."""
@@ -24,6 +34,7 @@ def validate():
         ("market", 45, ["month", "state"]),
     ]:
         table = pd.read_csv(INPUT / (name + ".csv"))
+        check(list(table.columns) == SCHEMA[name].split(","), f"{name} schema")
         check(
             len(table) == count
             and not table.isna().any().any()

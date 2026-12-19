@@ -35,6 +35,8 @@ def main():
                 if hashlib.sha256(r.content).hexdigest() != target.name:
                     raise ValueError(f"Source drift: {key}")
                 target.write_bytes(r.content)
+            elif hashlib.sha256(target.read_bytes()).hexdigest() != target.name:
+                raise ValueError(f"Cached source drift: {key}")
         prepare.prepare()
     database.build()
     validate.validate()

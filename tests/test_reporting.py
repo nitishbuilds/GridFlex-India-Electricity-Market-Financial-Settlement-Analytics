@@ -115,3 +115,48 @@ def test_corrupt_source_rejected(monkeypatch, tmp_path):
     (tmp_path / register[key]["sha256"]).write_bytes(b"")
     with pytest.raises(ValueError):
         content(key)
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "schema"])
+def test_reject_invalid_operations(monkeypatch, tmp_path, fault):
+    """Reject defective inputs even when row counts are unchanged."""
+    import src.validate as checks
+
+    d = pd.read_csv(checks.INPUT / "operations.csv")
+    if fault == "missing":
+        d.loc[0, "actual_mwh"] = float("nan")
+    elif fault == "duplicate":
+        d.iloc[1] = d.iloc[0]
+    else:
+        d = d.rename(columns={"actual_mwh": "mislabelled"})
+    d.to_csv(tmp_path / "operations.csv", index=False)
+    monkeypatch.setattr(checks, "INPUT", tmp_path)
+    with pytest.raises(ValueError, match="operations"):
+        checks.validate()
+
+
+def test_financial_signs_in_publications():
+    """Catch missing font glyphs and sign changes during export."""
+    import fitz
+    import openpyxl
+    from PIL import Image
+
+    s = Study()
+    book = openpyxl.load_workbook(
+        "excel/GridFlex_Financial_Analysis.xlsx", data_only=True
+    )
+    sheet = book["Revision Analysis"]
+    with fitz.open("reports/Analytical_Findings.pdf") as pdf:
+        t = pdf[3].get_text()
+        for i, r in enumerate(s.flips.itertuples(), 13):
+            for col, amount in [
+                ("C", r.original),
+                ("D", r.latest),
+                ("E", r.change_inr),
+            ]:
+                assert sheet[f"{col}{i}"].value == pytest.approx(amount / CRORE)
+                if col != "E":
+                    assert format(amount / CRORE, "+.2f").replace("-", "−") in t
+        for n in range(1, len(pdf) + 1):
+            with Image.open(f"assets/page{n}.png") as fig:
+                assert fig.size == (2745, 2016)
