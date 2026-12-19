@@ -173,3 +173,51 @@ def test_like_for_like_months():
             )
         else:
             assert pd.isna(row.growth)
+
+
+def test_release_documents():
+    """Fail CI on stale generated conclusions or disconnected local links."""
+    from src.release import update
+    from xml.etree import ElementTree
+
+    update(check=True)
+    ElementTree.parse("assets/architecture.svg")
+    for doc in [
+        Path("README.md"),
+        *Path("docs").glob("*.md"),
+        *Path("powerbi").glob("*.md"),
+        Path("assets/powerbi/README.md"),
+    ]:
+        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+            if not link.startswith(("https://", "#")):
+                assert (doc.parent / link).exists(), (doc, link)
+
+
+def test_independent_verification_table():
+    """Check the guide against SQL-derived measures after independent reconstruction."""
+    from src.release import evidence
+
+    s = Study()
+    text = evidence(s)
+    for label, value in [
+        ("Latest", s.latest),
+        ("Original", s.original),
+        ("Absolute movement", s.absolute),
+        ("Gross debit", s.debit),
+        ("Gross credit", s.credit),
+        ("Adjustments", s.adjustment),
+    ]:
+        assert f"| {label} | {value/CRORE:,.2f} Cr |" in text
+    for name, value in [
+        ("Daily WAPE", s.wape),
+        ("Matched daily WAPE", s.daily),
+        ("Interval WAPE", s.interval),
+    ]:
+        assert f"| {name} | {value:.2%} |" in text
+    for row in s.market.itertuples():
+        assert any(
+            f"| DSM intensity | {row.intensity:.2%}" in line
+            and line.endswith(row.state + " |")
+            for line in text.splitlines()
+        )
+    assert f"| Scenario | {s.scenario():.2f} Cr |" in text

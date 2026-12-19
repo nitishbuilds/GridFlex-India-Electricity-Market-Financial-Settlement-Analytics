@@ -1,17 +1,21 @@
 # Rebuild guide
 
-Start at the extracted repository root. The offline snapshot needs no account after package installation. Python 3.12 on Linux uses pgserver's local PostgreSQL 16.2 binaries. On other platforms provide a PostgreSQL 16 or newer database via DATABASE_URL with permission to create temporary tables. Run as a regular user. No persistent user tables are created or dropped.
+For viewing only, follow the [Windows guide](../powerbi/POWERBI_SETUP.md). For development, start at the extracted repository root. The offline snapshot needs no account after package installation. Python 3.12 on Linux uses pgserver's local PostgreSQL 16.2 binaries. On other platforms provide a PostgreSQL 16 or newer database via DATABASE_URL with permission to create temporary tables. Run as a regular user. No persistent user tables are created or dropped.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run_analysis.py --reports
-python -m pytest -q
 python -m src.powerbi
+python -m pytest -q
 ```
 
-The default entry point executes SQL, integrity checks, statistical analysis and CSV exports. The reports option also builds the workbook, PDFs and PNGs. These publications include dated editorial commentary for this release. Revisit captions and fixed coverage assertions before changing scope. Open the executed notebook directly on GitHub or in a Jupyter client using the same Python environment. For full PBIR validation, clone [Microsoft json-schemas](https://github.com/microsoft/json-schemas) separately at 9466033818aa238128c918ea1082d5421a2d92d8 and pass its repository root to `python tests/schemas.py ../json-schemas`.
+The default entry point executes SQL, integrity checks, statistical analysis and CSV exports. The reports option builds the workbook, vector PDFs and PNGs. It also updates the marked results in the README and Windows guide. Preserve those marker pairs. To refresh just the written evidence, run `python -m src.release`. The report fonts prefer Noto Sans and Noto Serif and fall back to the bundled DejaVu fonts. Layout can vary with font versions. Binary file metadata can change between builds.
+
+Run `python -m src.powerbi` separately to regenerate the report definitions, theme, embedded imports and measures. Use a separate copy if you have made native edits, since generation replaces managed files. The release date comes from the source register. CSV mode alone does not change that date.
+
+The input schema, row counts, approved dates and example controls describe this specific release. They deliberately stop publication on a different cohort. Revisit captions and fixed coverage assertions before changing scope. Open the executed notebook directly on GitHub or in a Jupyter client using the same Python environment. For full PBIR validation, clone [Microsoft json-schemas](https://github.com/microsoft/json-schemas) separately at 9466033818aa238128c918ea1082d5421a2d92d8 and pass its repository root to `python tests/schemas.py ../json-schemas`.
 
 ## Source replay and updating
 

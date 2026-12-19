@@ -1,80 +1,65 @@
 # GridFlex India
+## Electricity Market & Financial Settlement Analytics
 
-**Electricity Deviation Settlement, Financial Risk and Operational Performance Analytics**
+<!-- intro -->
+**9 weekly balances changed direction.** Across 5 Southern Region buyers, revisions totalled ₹166.49 crore in absolute terms. The net payable fell by ₹32.93 crore. Finance needs to identify who changed from owing money to being owed before closing the books.
+<!-- /intro -->
 
-Madhya Pradesh reported zero electricity shortage for May 2026 in a provisional table. CEA later reported **27 MU**. That change illustrates why a controller needs both the original and the revision. In a separate five-state settlement audit, nine weekly balances changed direction. A close process that checks only the pooled net would miss every reversal.
+Python extracts official electricity accounts. PostgreSQL reconciles each buyer-week, and Power BI tracks the revisions. A separate western comparison measures deviation volumes against electricity supplied.
 
-[Two-page decision memo](reports/Executive_Memo.pdf) · [Findings and charts](reports/Analytical_Findings.pdf) · [Excel model](excel/GridFlex_Financial_Analysis.xlsx) · [Power BI project](powerbi/GridFlex.pbip) · [Executed notebook](notebooks/Settlement_review.ipynb)
+[**Windows setup**](powerbi/POWERBI_SETUP.md) · [Power BI project](powerbi/GridFlex.pbip) · [Excel workbook](excel/GridFlex_Financial_Analysis.xlsx) · [Executive memo](reports/Executive_Memo.pdf) · [Five-page PDF](reports/Analytical_Findings.pdf)
 
-![Executive preview with Western Region volume intensity and Southern Region original weekly net](assets/page1.png)
+![Original and revised signed balances by buyer and settlement week. Blue arrows end at receivables and orange arrows end at payables.](assets/page4.png)
 
-*Illustrated report mockup from PostgreSQL exports. The five views have not been rendered in Power BI Desktop.*
+*Independent analytical exhibit from the [signed ledger](data/reporting/audit.csv). The native report uses diverging bars and a sortable ledger.*
 
-## Where should management look first?
+## What to review before close
 
-**Western Region** · CERC reports state DSM volume and CEA reports total electricity supplied. Across the 15 comparable months from January 2025 to March 2026, MP had the smallest gross DSM volume but the largest ratio to supply. The difference from Gujarat is only about 0.06 percentage points. Inspect the underlying interval mix before treating this as a performance gap.
-
-| State | Gross DSM, MU | Supplied, MU | DSM / supply | Net import, MU |
-|---|---:|---:|---:|---:|
-| Madhya Pradesh | 2,339.60 | 132,655 | 1.76% | −1,072.64 |
-| Gujarat | 3,326.60 | 194,768 | 1.71% | −983.49 |
-| Maharashtra | 2,949.96 | 256,777 | 1.15% | −526.36 |
-
-Negative net import means exported volume exceeded imported volume in the DSM categories. They combine drawal and injection. Statewide supply and interstate schedules have different boundaries. [Benchmark calculations](data/reporting/benchmark.csv) · [Monthly detail](data/reporting/western.csv)
-
-**Financial scope** · The Western Regional Power Committee indexes timed out in two environments. MP, Gujarat and Maharashtra rupee obligations remain unverified. The following audit uses only Southern Regional Power Committee buyer accounts for Andhra Pradesh, Karnataka, Kerala, Tamil Nadu and Telangana from **30 March to 6 December 2026**. It does not estimate western charges.
-
-| Finance control | Result | Decision |
-|---|---:|---|
-| Gross original debit less credit, plus signed adjustments | ₹2,624.39 − ₹1,170.91 + ₹42.43 crore | Tie components to original statements first |
-| Published original → latest observed signed net | ₹1,495.92 → ₹1,462.99 crore | Retain both values in the close file |
-| Net revision vs absolute movement | −₹32.93 vs ₹166.49 crore | Investigate opposite state movements separately |
-| Revised balances | 31 of 180, including 4 revised twice | Replace only named buyer-weeks |
-| Reconciliation | 180 of 180 within rounding, maximum ₹1.24 | No unexplained net variance beyond the bound |
-| Largest 51 debit days per buyer | 56.39% of original debits | Review 5 September in Tamil Nadu first |
-
-The bridge uses unrounded amounts. Weekly balances are obligations, not evidence of payment. [Audit ledger](data/reporting/audit.csv) · [Revision history](data/reporting/history.csv) · [148 review flags](data/reporting/investigations.csv)
-
-## What would change the decision?
-
-- **Scheduling** · For 30 November–6 December, absolute block error was 4.00% of scheduled energy. Daily netting reduced the ratio to 1.75%. Request interval evidence before assigning causes.
-- **Statistical review** · Kerala's rank correlation between absolute daily error intensity and exposure per MWh was 0.575. Tamil Nadu's was 0.027. A common screen based solely on daily error would be hard to justify. [Results](data/reporting/statistics.csv)
-- **Sensitivity** · A 10% cut applied to 25% of the largest 51 daily debits per buyer moves exposure by ₹37.00 crore if every other leg holds. This is a hypothetical stress case. It does not predict the effect of a scheduling improvement.
-
-## Evidence and coverage
-
-| Authority | Source grain | Released analysis |
-|---|---|---|
-| [CEA](https://cea.nic.in/) | State, month, energy or peak, publication status | 216 concept-version rows → 69 state-months, Jan 2025–Nov 2026. November provisional. |
-| [CERC](https://www.cercind.gov.in/report_MM.html) | Monthly state volumes and national daily grid charges | 45 state-months and 455 national days, Jan 2025–Mar 2026 |
-| [SRPC](https://srpc.gov.in/en/commercials/) | Original daily statements and weekly replacements | 1,260 buyer-days, 180 originals, 35 replacements. 3,360 final-week intervals summarized into 120 buyer-hour groups. |
-| [WRPC](https://www.wrpc.gov.in/menu/DSM_342) | Western weekly settlement | Access blocked. [Source tests](docs/FEASIBILITY.md) document the boundary. |
-
-The study uses a dated snapshot of publications checked on 19 December 2026. It makes no annual comparison. Third-party publications retain their own rights. The repository contains analytical derivatives and source references. No upstream license is granted here.
-
-## Explore the project
-
-1. From **Code → Download ZIP**, extract the whole folder. Start with the two PDFs in [reports](reports). Change the two amber cells on **Scenario Assumptions** in Excel.
-2. Open [GridFlex.pbip](powerbi/GridFlex.pbip) in current Windows Power BI Desktop with project features enabled. Keep both sibling folders together. Refresh with the default blank DataRoot for the embedded imports. Desktop verification is pending.
-3. Browse the report mockups for [overview](assets/page1.png), [scheduling](assets/page2.png), [financial audit](assets/page3.png), [revision risk](assets/page4.png) and the [historical grid monitor](assets/page5.png). No live API key was available.
-4. Study [the walkthrough](docs/PROJECT_WALKTHROUGH.md), [SQL decisions](docs/SQL_QUESTIONS.md), [calculation reference](docs/METHODS.md) and [interview exercises](docs/INTERVIEW.md).
-
-## Reproduce and verify
-
-Python validates source hashes and prepares separate facts. PostgreSQL applies keys, signed roll-ups and revision windows. Pandas and SciPy compute the review screens. Excel and Power BI consume the validated results. The [source register](data/metadata/sources.json), [business requirements](docs/REQUIREMENTS.md), [build guide](docs/REPRODUCE.md) and [verification report](docs/VERIFICATION.md) document the release.
-
-On Linux with Python 3.12, run the following from the extracted root in a virtual environment. No network access is needed after dependency installation for the snapshot build.
-
-```bash
-python -m pip install -r requirements.txt
-python run_analysis.py --reports
-python -m pytest -q
-```
-
-| Folder | Purpose |
+<!-- findings -->
+| Evidence | Recommended action |
 |---|---|
-| [src](src) · [sql](sql) | Collection, extraction, validation, PostgreSQL modelling, analysis, monitoring and report builders |
-| [data](data) | Metadata, normalized analytical facts and reporting views |
-| [tests](tests) · [workflows](.github/workflows) | Controls, daily index checks and the separate weekly statement review |
-| [notebooks](notebooks) · [excel](excel) · [powerbi](powerbi) | Investigation, what-if analysis and Import model |
-| [docs](docs) · [reports](reports) · [assets](assets) | Decision evidence, learning material and previews |
+| **Settlement.** Revisions affected 31 of 180 balances. The original net was ₹1,495.92 crore and the latest was ₹1,462.99 crore. | Start with Karnataka’s 18 May reversal. The signed change was -23.81 crore. |
+| **Reconciliation.** 180 of 180 originals reconcile. The largest difference was ₹1.24 against a ₹1.605 limit per buyer-week. | Check rounding separately from revisions. Retain the full [history](data/reporting/history.csv). |
+| **Scheduling.** Absolute error was 4.00% of schedule across 3,360 blocks and 1.75% after daily netting for 30 Nov – 6 Dec 2026. | Request interval evidence before changing dispatch targets. |
+| **Western market.** Madhya Pradesh led at 1.76% gross deviation volume relative to supply over Jan 2025 – Mar 2026. | Compare common months. Keep national rates separate from state exposure. |
+
+**Sensitivity.** A 10% reduction on 25% of each buyer’s largest 51 daily debits would move the total by ₹37.00 crore with other components fixed. Actual savings are unknown.
+<!-- /findings -->
+
+## Explore the report
+
+Download the complete repository with **Code → Download ZIP**, extract it, then open **powerbi/GridFlex.pbip** in current Windows Power BI Desktop. Choose **Home → Refresh** with **DataRoot** blank. The embedded snapshot needs no database, API key or Python installation. Desktop rendering and interaction checks remain pending.
+
+| Page | Question | Exhibit |
+|---|---|---|
+| Overview | How much did offsetting changes conceal? | [Revision bridge](assets/page1.png) |
+| Scheduling | What disappears when deviations are netted daily? | [Paired errors](assets/page2.png) |
+| Reconciliation | Which original balances exceed the rounding allowance? | [Residuals](assets/page3.png) |
+| Revision risk | Which weeks switched from payable to receivable or back? | [Signed changes](assets/page4.png) |
+| Market & grid | Which states have the greatest volume per unit supplied? | [Western ranking](assets/page5.png) |
+
+Matplotlib generates these independent previews. [Desktop capture instructions](assets/powerbi/README.md) explain how to add verified screenshots.
+
+## Sources and boundaries
+
+<!-- coverage -->
+| Source | Coverage | Use |
+|---|---|---|
+| [SRPC](https://srpc.gov.in/en/commercials/) | 30 Mar – 6 Dec 2026 · 36 weeks | Southern buyer accounts, daily schedules and a final week of 15-minute observations |
+| [CEA](https://cea.nic.in/) | Jan 2025 – Nov 2026 · 69 state-months | Western energy supply, shortages and peak demand by publication status |
+| [CERC](https://www.cercind.gov.in/report_MM.html) | Jan 2025 – Mar 2026 · 455 national days | Western deviation settlement mechanism (DSM) volumes and national grid rates |
+
+The snapshot uses publications observed by **19 Dec 2026**. Statements establish obligations only. Cash transfers and legal finality were unavailable. [WRPC](https://www.wrpc.gov.in/menu/DSM_342) indexes timed out, so the western study covers volume only. The [source review](docs/FEASIBILITY.md) documents access limits and source rights.
+<!-- /coverage -->
+
+## From publication to decision
+
+[![Historical rebuild from official publications through validated Python and PostgreSQL models to the report, with separate source monitoring](assets/architecture.svg)](assets/architecture.svg)
+
+- [Source register](data/metadata/sources.json) and [extraction](src/prepare.py) preserve checksums, dates, original signs and revisions. The scanned June account uses a manually checked bridge.
+- [PostgreSQL](sql/analysis.sql) ranks statement versions and compares daily components to the original weekly balance. [Python controls](src/validate.py) independently verify the latest version, totals and key coverage. [Statistical review](src/analysis.py) uses paired block resampling for daily associations.
+- [Power Query and DAX](powerbi/Measures.md) keep monthly market volumes separate from southern obligations. The [workbook](excel/GridFlex_Financial_Analysis.xlsx) exposes two editable assumptions. The [scheduled job](.github/workflows/availability.yml) stages source checks without replacing the released snapshot.
+
+## Reproduce and inspect
+
+The [rebuild guide](docs/REPRODUCE.md) covers offline PostgreSQL reproduction, source replay and publication. See the [methods and data dictionary](docs/METHODS.md), [SQL questions](docs/SQL_QUESTIONS.md), [executed notebook](notebooks/Settlement_review.ipynb) and [verification record](docs/VERIFICATION.md). Technical exercises are in the [study guide](docs/PROJECT_WALKTHROUGH.md).

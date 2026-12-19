@@ -43,10 +43,11 @@ def main():
     analysis.analyse()
     validate.verify_exports()
     if args.reports:
-        from src import workbook, publication
+        from src import workbook, publication, release
 
         workbook.build()
         publication.build()
+        release.update()
 
 
 if __name__ == "__main__":

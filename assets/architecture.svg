@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="804" viewBox="0 0 820 804" role="img" aria-labelledby="title desc">
+  <title id="title">GridFlex India data flow</title>
+  <desc id="desc">Source documents pass through Python, data checks and PostgreSQL before statistical analysis and publication. GitHub Actions separately stages monitoring evidence for review.</desc>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#1B2126;font-size:21px}
+    .head{font-size:24px;font-weight:700}
+    .detail{fill:#4D5860;font-size:20px}
+    .step{font-weight:700;fill:#1556A4}
+    .rule{stroke:#D6D8D6;stroke-width:1.5}
+    .line{stroke:#1556A4;stroke-width:2;fill:none}
+    .cap{font-size:17px;letter-spacing:1.5px;font-weight:700}
+  </style>
+  <rect width="820" height="804" fill="#FCFBF7"/>
+  <text x="30" y="39" class="cap">GRIDFLEX INDIA</text>
+  <text x="790" y="39" class="cap" text-anchor="end">REVIEWED SNAPSHOT</text>
+  <path d="M30 57H790" stroke="#1B2126" stroke-width="2"/>
+  <path class="rule" d="M92 162H790 M92 269H790 M92 376H790 M92 483H790"/>
+  <path class="line" d="M48 111v65m-6-7 6 7 6-7 M48 218v65m-6-7 6 7 6-7 M48 325v65m-6-7 6 7 6-7 M48 432v65m-6-7 6 7 6-7"/>
+  <text x="35" y="98" class="step">01</text>
+  <text x="92" y="98" class="head">Collect official publications</text>
+  <text x="92" y="133" class="detail">SRPC accounts, CEA supply and CERC market files · URL and SHA-256</text>
+  <text x="35" y="205" class="step">02</text>
+  <text x="92" y="205" class="head">Extract and validate in Python</text>
+  <text x="92" y="240" class="detail">Clean units and signs · Check dates and keys · Save processed CSVs</text>
+  <text x="35" y="312" class="step">03</text>
+  <text x="92" y="312" class="head">Reconcile in PostgreSQL</text>
+  <text x="92" y="347" class="detail">Load facts · Rank versions · Compare daily sums with weekly accounts</text>
+  <text x="35" y="419" class="step">04</text>
+  <text x="92" y="419" class="head">Check reporting tables and analyse exposure</text>
+  <text x="92" y="454" class="detail">pandas, NumPy and SciPy · Verify totals · Flag outliers · Resample weeks</text>
+  <text x="35" y="526" class="step">05</text>
+  <text x="92" y="526" class="head">Publish the reviewed extracts</text>
+  <text x="92" y="561" class="detail">Power BI also reads the processed hourly sample for interval comparisons.</text>
+  <g text-anchor="middle">
+    <rect x="30" y="588" width="244" height="54" fill="#E7EFF9"/>
+    <rect x="288" y="588" width="244" height="54" fill="#E7EFF9"/>
+    <rect x="546" y="588" width="244" height="54" fill="#E7EFF9"/>
+    <text x="152" y="623" class="step">Power BI · DAX</text>
+    <text x="410" y="623" class="step">Excel scenarios</text>
+    <text x="668" y="623" class="step">PDFs and figures</text>
+  </g>
+  <path d="M30 672H790" stroke="#BA451C" stroke-width="2"/>
+  <text x="30" y="710" class="head">Separate source watch</text>
+  <text x="790" y="710" text-anchor="end" class="cap" style="fill:#A7401C">GITHUB ACTIONS</text>
+  <text x="30" y="745" class="detail">Check publication indexes and reconcile the newest ordinary SRPC account.</text>
+  <text x="30" y="775" class="detail">Keep review files for 14 days. The published snapshot stays unchanged.</text>
+</svg>

@@ -17,12 +17,20 @@ Tests refer to this frozen release. A source check may finish with individual wa
 | Rebuild | Clean clone, isolated packages | Linux Python 3.12 virtual environment installed requirements. Reports generated. No analytical CSV diff. Binary metadata varies. | PASS | Windows installation not tested |
 | Statistical replay | Deterministic paired resampling | Same statistics.csv on rebuild. [Method](METHODS.md) | PASS | 18 blocks per state |
 | Excel functionality | SQL tie, no formula errors, linked assumption | LibreOffice headless recalculation matched 1,462.9861505 crore. Changing B7 from 10% to 15% changed C5 from 36.999728 to 55.499592 crore. | PASS | Microsoft Excel native rendering not tested |
-| PBIP/PBIR schema | Valid project/report JSON and resolved fields | 56 definitions validated with [schema test](../tests/schemas.py). Five tables match source bytes. 45 visual bindings checked across five pages. | PASS | JSON structural validation only |
-| Desktop DAX and interaction | Refresh, render and filter | Power BI Desktop unavailable on Linux | BLOCKED | TMDL loading, DAX results and visuals require Desktop |
+| PBIP/PBIR schema | Valid project/report JSON and resolved fields | 79 definitions validated with [schema test](../tests/schemas.py). Six embedded tables match source bytes. All 58 data visuals resolve across five pages. Five text blocks and five navigators bring the total to 68. | PASS | JSON structural validation only |
+| Desktop DAX and interaction | Refresh, render and filter | Power BI Desktop unavailable on Linux | BLOCKED | Desktop load, M and DAX execution, visual layout, selections, navigation and export require Windows |
 | Publications | Readable memo, charts and notebook | Rendered two memo pages and five illustrated pages, checked layout and labels. Six executed code cells. | PASS | Illustrations rendered outside Power BI |
 | Live API | Authorized national response | Unauthenticated endpoint returned HTTP 401. Transport failure and missing-key paths tested. | BLOCKED | No key and no live readings |
-| Scheduled path | Build, check indexes, stage totals | [Dispatched run](https://github.com/nitishbuilds/GridFlex-India-Electricity-Market-Financial-Settlement-Analytics/actions/runs/50465586950) reconciled INR 221,904,177 for 30 November, max INR 0.80. Artifact upload confirmed. | PASS | WRPC and CERC index warnings. Artifact download from this cloud network returned 403. No future cron tick observed. |
+| Scheduled path | Build, check indexes, stage totals | [Dispatched run](https://github.com/nitishbuilds/GridFlex-India-Electricity-Market-Financial-Settlement-Analytics/actions/runs/50468834711) reconciled INR 221,904,177 for 30 November, max INR 0.80. Artifact upload confirmed. | PASS | WRPC and CERC index warnings. Artifact download from this cloud network returned 403. No future cron tick observed. |
 | Regional clearing pool | Balance all counterparties | Five buyers do not constitute the entire pool | NOT APPLICABLE | No regional balancing claim |
+
+## Native report validation
+
+- The [schema checker](../tests/schemas.py) validated the PBIP, PBIR and PBISM JSON, report metadata, page definitions and visual containers against the pinned Microsoft schemas. [Regression checks](../tests/test_reporting.py) also verify page bounds, pairwise overlap, regional bindings, relationship keys and source columns.
+- Microsoft.AnalysisServices 19.120.4 under .NET 8 loaded `powerbi/GridFlex.SemanticModel/definition` with `TmdlSerializer.DeserializeDatabaseFromFolder`. The model has 11 tables, 11 import partitions, 11 one-direction relationships and 74 measures.
+- Microsoft Power Query Parser 6.1.0 accepted the DataRoot expression and every partition source with `TaskUtils.tryLexParse`. This establishes syntax only. Python independently calculated the [expected filter results](../powerbi/POWERBI_SETUP.md).
+- The independent previews were inspected at 2,745 × 2,016 pixels and as vector PDF pages. A missing minus glyph found in review was fixed with a fallback font and a PDF sign test. LibreOffice rendered 12 workbook print pages. Chromium rendered the README with GitHub-style CSS at 960 and 390 pixels, including the architecture SVG.
+- Windows Desktop is the remaining runtime check. The [capture guide](../assets/powerbi/README.md) reserves names for genuine screenshots. No native screenshot or PBIX is claimed.
 
 ## Audit boundaries
 

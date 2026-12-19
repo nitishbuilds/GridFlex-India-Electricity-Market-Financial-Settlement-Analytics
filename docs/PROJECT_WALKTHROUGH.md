@@ -80,7 +80,7 @@ Start with the [memo](../reports/Executive_Memo.pdf). Keep [the executed noteboo
 
 **C — Interview.** Why use DIVIDE? A missing or zero denominator should return blank. SUMX over absolute adjustments preserves offsetting changes.
 
-**D — Verify.** Inspect [the DAX reference](../powerbi/Measures.md). Compare overall 2.00% daily WAPE with final-week interval WAPE of 4.00%. Their periods and grain differ. Native validation is still required.
+**D — Verify.** Inspect [the DAX reference](../powerbi/Measures.md). Compare final-week matched daily WAPE of 1.75% with interval WAPE of 4.00%. Overall daily WAPE of 2.00% covers a longer period. Native validation is still required.
 
 ## 9 · Automation and testing
 
@@ -94,7 +94,7 @@ Start with the [memo](../reports/Executive_Memo.pdf). Keep [the executed noteboo
 
 ## 10 · Executive reporting and delivery
 
-**A — Technical implementation.** [publication.py](../src/publication.py) uses Matplotlib and ReportLab for the five illustrated views and two-page decision memo. [Verification](VERIFICATION.md) describes independent checks.
+**A — Technical implementation.** [publication.py](../src/publication.py) uses Matplotlib for the five illustrated views and two-page decision memo. [Verification](VERIFICATION.md) describes independent checks.
 
 **B — Simple explanation.** Lead with a decision, state the affected amount, and tell the owner which evidence to inspect next.
 
