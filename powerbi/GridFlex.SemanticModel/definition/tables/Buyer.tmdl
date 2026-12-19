@@ -4,8 +4,9 @@ table Buyer
 		dataType: string
 		summarizeBy: none
 		sourceColumn: State
+		isKey
 
 	partition Buyer = m
 		mode: import
 		source =
-			Table.RenameColumns(Table.Distinct(Table.SelectColumns(Dispatch, {"state"})), {{"state","State"}})
+			Table.RenameColumns(Table.Distinct(Table.SelectColumns(Audit, {"state"})), {{"state", "State"}})

@@ -1,0 +1,28 @@
+{
+  "name": "GridFlex",
+  "dataColors": [
+    "#1556A4",
+    "#BA451C",
+    "#4D5860",
+    "#708DAA",
+    "#825744"
+  ],
+  "foreground": "#1B2126",
+  "background": "#FCFBF7",
+  "tableAccent": "#1556A4",
+  "good": "#1556A4",
+  "bad": "#BA451C",
+  "neutral": "#4D5860",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2126",
+      "fontSize": 13
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#4D5860",
+      "fontSize": 11
+    }
+  }
+}

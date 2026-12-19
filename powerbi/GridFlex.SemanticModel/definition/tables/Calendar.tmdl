@@ -17,7 +17,9 @@ table Calendar
 		mode: import
 		source =
 			let
-			    Dates = Table.FromColumns({List.Dates(#date(2025,1,1),730,#duration(1,0,0,0))},{"Date"}),
+			    First = Date.StartOfYear(Date.From(List.Min(Dispatch[day]))),
+			    Last = Date.EndOfYear(Date.From(List.Max(Dispatch[day]))),
+			    Dates = Table.FromColumns({List.Dates(First,Duration.Days(Last-First)+1,#duration(1,0,0,0))},{"Date"}),
 			    Typed = Table.TransformColumnTypes(Dates,{{"Date",type datetime}})
 			in
 			    Table.AddColumn(Typed,"Month", each DateTime.ToText([Date],"yyyy-MM"), type text)

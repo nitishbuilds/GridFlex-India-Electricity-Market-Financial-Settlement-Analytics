@@ -1,23 +1,31 @@
 table History
 
-	measure 'Step Cr' = SUM(History[step_inr])/1e7
-		formatString: #,0.00;(#,0.00);0.00
+	measure 'Step Cr' = SUM(History[step_inr])/10000000
+		displayFolder: Publication history
+		formatString: +0.00;−0.00;0.00
+
+	measure 'Observed Cr' = IF(HASONEVALUE(History[posted]),SUM(History[net_inr])/10000000)
+		displayFolder: Publication history
+		formatString: #,0.00;−#,0.00;0.00
 
 	column 'week'
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: week
+		isHidden
 		formatString: yyyy-MM-dd
 
 	column 'state'
 		dataType: string
 		summarizeBy: none
 		sourceColumn: state
+		isHidden
 
 	column 'net_inr'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: net_inr
+		isHidden
 
 	column 'vintage'
 		dataType: int64
@@ -34,22 +42,26 @@ table History
 		dataType: string
 		summarizeBy: none
 		sourceColumn: source
+		isHidden
 
 	column 'step_inr'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: step_inr
+		isHidden
 
 	column 'next_posted'
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: next_posted
+		isHidden
 		formatString: yyyy-MM-dd
 
 	column 'recency'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: recency
+		isHidden
 
 	partition History = m
 		mode: import
@@ -57,10 +69,12 @@ table History
 			let
 			    // Use the embedded release when the optional data folder is blank.
 			    Frozen = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.GZip),
-			    Bytes = if DataRoot = "" then Frozen else File.Contents(DataRoot & "/reporting/history.csv"),
+			    Bytes = if DataRoot = null or Text.Trim(DataRoot) = "" then Frozen else File.Contents(DataRoot & "/reporting/history.csv"),
 			    Parsed = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    // Honor CSV headers and preserve unavailable values as nulls.
 			    Names = Table.PromoteHeaders(Parsed),
 			    Clean = Table.ReplaceValue(Names, "", null, Replacer.ReplaceValue, Table.ColumnNames(Names)),
+			    // Parse ISO dates and decimal points independently of the Windows locale.
 			    Typed = Table.TransformColumnTypes(Clean, {{"week", type datetime}, {"state", type text}, {"net_inr", Int64.Type}, {"vintage", Int64.Type}, {"posted", type datetime}, {"source", type text}, {"step_inr", type number}, {"next_posted", type datetime}, {"recency", Int64.Type}}, "en-US")
 			in
 			    Typed

@@ -1,0 +1,117 @@
+"""Independent controls for reporting grain, interface geometry and snapshot evidence."""
+
+import json, re
+from pathlib import Path
+import pandas as pd
+import pytest
+from src.metrics import Study, TOLERANCE, CRORE
+from src.prepare import content, register, RAW
+from src.powerbi import REPORT, MODEL, RELATIONS, TABLES
+from src.validate import verify_exports
+
+
+def test_exports():
+    """Tie published cash legs and comparable grids back to lower-grain facts."""
+    verify_exports()
+
+
+def test_embedded_imports_and_relationships():
+    """Reject dangling paths and enforce one-dimensional filters with unique lookup keys."""
+    report = json.loads((REPORT / "definition.pbir").read_text())
+    assert (
+        REPORT / report["datasetReference"]["byPath"]["path"]
+    ).resolve() == MODEL.resolve()
+    folder = MODEL / "definition"
+    relationships = (folder / "relationships.tmdl").read_text()
+    assert (
+        relationships.count("crossFilteringBehavior: oneDirection")
+        == len(RELATIONS)
+        == 11
+    )
+    frames = {
+        name: pd.read_csv("data/" + path + ".csv") for name, path in TABLES.items()
+    }
+    keys = {
+        "Buyer": set(frames["Audit"].state),
+        "Settlement": set(frames["Audit"].week),
+        "MarketMonth": set(frames["West"].month),
+        "Calendar": set(frames["Dispatch"].day),
+    }
+    assert len({(fact, dim) for fact, field, dim in RELATIONS}) == len(RELATIONS)
+    for fact, field, dim in RELATIONS:
+        assert set(frames[fact][field]) <= keys[dim.split(".")[0]]
+        assert f"fromColumn: {fact}.'{field}'\n\ttoColumn: {dim}" in relationships
+    assert len(list((folder / "tables").glob("*.tmdl"))) == 11
+    for fact, path in TABLES.items():
+        text = (folder / "tables" / f"{fact}.tmdl").read_text()
+        assert "Binary.FromText" in text and f'DataRoot & "/{path}.csv"' in text
+        assert set(re.findall(r"sourceColumn: (\w+)", text)) == set(
+            frames[fact].columns
+        )
+
+
+def test_layout_and_scope():
+    """Check deterministic layout bounds and prevent incompatible cross-region bindings."""
+    pages = REPORT / "definition/pages"
+    order = json.loads((pages / "pages.json").read_text())["pageOrder"]
+    assert len(set(order)) == 5
+    for i, name in enumerate(order):
+        page = pages / name
+        config = json.loads((page / "page.json").read_text())
+        boxes = []
+        kinds = []
+        for file in (page / "visuals").glob("*/visual.json"):
+            item = json.loads(file.read_text())
+            ref = item["visual"]
+            kinds.append(ref["visualType"])
+            entities = set(re.findall(r'"Entity": "([^"]+)"', file.read_text()))
+            if i == 4:
+                assert entities <= {"National", "West", "MarketMonth"}
+            else:
+                assert not entities.intersection({"National", "West", "MarketMonth"})
+            pos = item["position"]
+            x, y = pos["x"], pos["y"]
+            r, b = x + pos["width"], y + pos["height"]
+            assert 0 <= x < r <= config["width"] and 0 <= y < b <= config["height"]
+            assert all(
+                x >= right or y >= bottom or r <= left or b <= top
+                for left, top, right, bottom in boxes
+            )
+            boxes.append((x, y, r, b))
+        assert kinds.count("pageNavigator") == 1 and kinds.count("slicer") >= 2
+        assert "tableEx" in kinds
+
+
+def test_filtered_values():
+    """Independently evaluate examples for each native filter path without a DAX engine."""
+    s = Study()
+    assert (s.to_credit.sum(), s.to_debit.sum()) == (7, 2)
+    assert (s.flips.revision_status == "To receivable").sum() == 7
+    assert s.flips.original.gt(0).sum() == 7
+    assert s.flips.state.value_counts().to_dict() == {
+        "Karnataka": 6,
+        "Telangana": 2,
+        "Tamil Nadu": 1,
+    }
+    focus = s.audit.query("state=='Karnataka' and week=='2026-05-18'").iloc[0]
+    assert (focus.original, focus.latest, focus.change_inr) == (
+        194154534,
+        -43976613,
+        -238131147,
+    )
+    assert s.western.query("month>'2026-03-01'").gross_mu.isna().all()
+    assert s.passed == 180 and s.max_error <= TOLERANCE
+    assert s.interval == pytest.approx(0.040015802, abs=1e-8)
+    assert s.daily == pytest.approx(0.017475901, abs=1e-8)
+    assert s.scenario(0.15) == pytest.approx(s.scenario(0.1) * 1.5)
+
+
+def test_corrupt_source_rejected(monkeypatch, tmp_path):
+    """A corrupted local file must not pass the original fingerprint gate."""
+    import src.prepare as prep
+
+    monkeypatch.setattr(prep, "RAW", tmp_path)
+    key = "SRPC_blocks"
+    (tmp_path / register[key]["sha256"]).write_bytes(b"")
+    with pytest.raises(ValueError):
+        content(key)

@@ -87,9 +87,13 @@ def test_model():
                 == (Path("data") / path).read_bytes()
             )
     visuals = list(root.rglob("visual.json"))
-    assert len(visuals) == 45 and len(list(root.rglob("page.json"))) == 5
+    assert len(visuals) == 68 and len(list(root.rglob("page.json"))) == 5
     for file in visuals:
-        query = json.loads(file.read_text())["visual"]["query"]["queryState"]
+        visual = json.loads(file.read_text())["visual"]
+        if visual["visualType"] in {"pageNavigator", "textbox"}:
+            assert visual.get("objects") or visual["visualType"] == "pageNavigator"
+            continue
+        query = visual["query"]["queryState"]
         for role in query.values():
             for binding in role["projections"]:
                 entity, field = binding["queryRef"].split(".")

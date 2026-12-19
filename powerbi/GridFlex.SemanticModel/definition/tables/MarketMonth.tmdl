@@ -1,0 +1,13 @@
+table MarketMonth
+
+	column 'Period'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Period
+		formatString: yyyy-MM-dd
+		isKey
+
+	partition MarketMonth = m
+		mode: import
+		source =
+			Table.RenameColumns(Table.Distinct(Table.SelectColumns(West, {"month"})), {{"month", "Period"}})

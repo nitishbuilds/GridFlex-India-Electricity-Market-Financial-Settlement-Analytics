@@ -1,39 +1,76 @@
-relationship Dispatch_state
-	fromColumn: Dispatch.'state'
-	toColumn: Buyer.State
-	crossFilteringBehavior: oneDirection
-
-relationship Dispatch_day
-	fromColumn: Dispatch.'day'
-	toColumn: Calendar.Date
-	crossFilteringBehavior: oneDirection
-
 relationship Audit_state
 	fromColumn: Audit.'state'
 	toColumn: Buyer.State
 	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
 
-relationship Audit_week
-	fromColumn: Audit.'week'
-	toColumn: Calendar.Date
+relationship Dispatch_state
+	fromColumn: Dispatch.'state'
+	toColumn: Buyer.State
 	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
 
 relationship History_state
 	fromColumn: History.'state'
 	toColumn: Buyer.State
 	crossFilteringBehavior: oneDirection
-
-relationship History_week
-	fromColumn: History.'week'
-	toColumn: Calendar.Date
-	crossFilteringBehavior: oneDirection
-
-relationship West_month
-	fromColumn: West.'month'
-	toColumn: Calendar.Date
-	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
 
 relationship Hour_state
 	fromColumn: Hour.'state'
 	toColumn: Buyer.State
 	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship Audit_week
+	fromColumn: Audit.'week'
+	toColumn: Settlement.Monday
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship Dispatch_week
+	fromColumn: Dispatch.'week'
+	toColumn: Settlement.Monday
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship History_week
+	fromColumn: History.'week'
+	toColumn: Settlement.Monday
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship Hour_week
+	fromColumn: Hour.'week'
+	toColumn: Settlement.Monday
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship Dispatch_day
+	fromColumn: Dispatch.'day'
+	toColumn: Calendar.Date
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship West_month
+	fromColumn: West.'month'
+	toColumn: MarketMonth.Period
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one
+
+relationship National_month
+	fromColumn: National.'month'
+	toColumn: MarketMonth.Period
+	crossFilteringBehavior: oneDirection
+	fromCardinality: many
+	toCardinality: one

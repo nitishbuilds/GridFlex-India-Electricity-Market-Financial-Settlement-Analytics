@@ -8,4 +8,4 @@ table Sensitivity
 	partition Sensitivity = m
 		mode: import
 		source =
-			#table(type table [ReductionPct=Int64.Type], {{5},{10},{15}})
+			#table(type table [ReductionPct=Int64.Type], {{5}, {10}, {15}})

@@ -3,6 +3,7 @@
 from pathlib import Path
 import base64, gzip, json, hashlib
 import pandas as pd
+from src.metrics import Study, TOLERANCE, ADDRESSABLE, CUTS
 
 ROOT = Path("powerbi")
 MODEL = ROOT / "GridFlex.SemanticModel"
@@ -15,6 +16,7 @@ TABLES = {
     "West": "reporting/western",
     "Hour": "processed/hourly",
     "History": "reporting/history",
+    "National": "reporting/grid",
 }
 MEASURES = {}
 
@@ -62,10 +64,12 @@ def source(name, relative):
     query = f"""let
     // Use the embedded release when the optional data folder is blank.
     Frozen = Binary.Decompress(Binary.FromText("{raw}", BinaryEncoding.Base64), Compression.GZip),
-    Bytes = if DataRoot = "" then Frozen else File.Contents(DataRoot & "/{relative}.csv"),
+    Bytes = if DataRoot = null or Text.Trim(DataRoot) = "" then Frozen else File.Contents(DataRoot & "/{relative}.csv"),
     Parsed = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    // Honor CSV headers and preserve unavailable values as nulls.
     Names = Table.PromoteHeaders(Parsed),
     Clean = Table.ReplaceValue(Names, "", null, Replacer.ReplaceValue, Table.ColumnNames(Names)),
+    // Parse ISO dates and decimal points independently of the Windows locale.
     Typed = Table.TransformColumnTypes(Clean, {{{conversions}}}, "en-US")
 in
     Typed"""
@@ -79,7 +83,11 @@ def table(name, columns, query, measures):
         lines.append("\tdataCategory: Time")
     for label, expr, fmt in measures:
         MEASURES[label] = name
-        lines.extend(["", f"\tmeasure '{label}' = {expr}", "\t\tformatString: " + fmt])
+        lines.extend(
+            ["", f"\tmeasure '{label}' = {expr}", "\t\tdisplayFolder: " + FOLDERS[name]]
+        )
+        if fmt:
+            lines.append("\t\tformatString: " + fmt)
     for field, typ in columns.items():
         lines.extend(
             [
@@ -90,9 +98,16 @@ def table(name, columns, query, measures):
                 "\t\tsourceColumn: " + field,
             ]
         )
+        if name in TABLES and field not in VISIBLE[name]:
+            lines.append("\t\tisHidden")
         if typ == "dateTime":
             lines.append("\t\tformatString: yyyy-MM-dd")
-        if name == "Calendar" and field == "Date":
+        if name in ["Calendar", "Buyer", "Settlement", "MarketMonth"] and field in [
+            "Date",
+            "State",
+            "Monday",
+            "Period",
+        ]:
             lines.append("\t\tisKey")
     lines.extend(
         ["", f"\tpartition {name} = m", "\t\tmode: import", "\t\tsource ="]
@@ -132,183 +147,579 @@ def model():
         folder / "model.tmdl",
         "model Model\n\tculture: en-US\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\tsourceQueryCulture: en-US\n\n"
         + "\n".join(
-            "ref table " + n for n in [*TABLES, "Buyer", "Calendar", "Sensitivity"]
+            "ref table " + n
+            for n in [
+                *TABLES,
+                "Buyer",
+                "Calendar",
+                "Settlement",
+                "MarketMonth",
+                "Sensitivity",
+            ]
         ),
     )
-    # Restrict cross-filtering to single-direction dimension relationships.
+    # Weekly and daily axes are independent. Western months filter national rates only by time.
     relations = []
-    for fact, col in [
-        ("Dispatch", "day"),
-        ("Audit", "week"),
-        ("History", "week"),
-        ("West", "month"),
-        ("Hour", None),
-    ]:
-        for field, target in [("state", "Buyer.State"), (col, "Calendar.Date")]:
-            if not field or (fact == "West" and field == "state"):
-                continue
-            relations.append(
-                f"relationship {fact}_{field}\n\tfromColumn: {fact}.'{field}'\n\ttoColumn: {target}\n\tcrossFilteringBehavior: oneDirection"
-            )
+    for fact, field, target in RELATIONS:
+        relations.append(
+            f"relationship {fact}_{field}\n\tfromColumn: {fact}.'{field}'\n\ttoColumn: {target}\n\tcrossFilteringBehavior: oneDirection\n\tfromCardinality: many\n\ttoCardinality: one"
+        )
     write(folder / "relationships.tmdl", "\n\n".join(relations))
-    table(
-        "Buyer",
-        {"State": "string"},
-        'Table.RenameColumns(Table.Distinct(Table.SelectColumns(Dispatch, {"state"})), {{"state","State"}})',
-        [],
-    )
+    # Build keys from the refreshed facts instead of listing buyers or fixing dates in M.
+    for name, fact, field, target in [
+        ("Buyer", "Audit", "state", "State"),
+        ("Settlement", "Audit", "week", "Monday"),
+        ("MarketMonth", "West", "month", "Period"),
+    ]:
+        query = f'Table.RenameColumns(Table.Distinct(Table.SelectColumns({fact}, {{"{field}"}})), {{{{"{field}", "{target}"}}}})'
+        table(name, {target: "string" if name == "Buyer" else "dateTime"}, query, [])
     table(
         "Calendar",
         {"Date": "dateTime", "Month": "string"},
-        'let\n    Dates = Table.FromColumns({List.Dates(#date(2025,1,1),730,#duration(1,0,0,0))},{"Date"}),\n    Typed = Table.TransformColumnTypes(Dates,{{"Date",type datetime}})\nin\n    Table.AddColumn(Typed,"Month", each DateTime.ToText([Date],"yyyy-MM"), type text)',
+        """let
+    First = Date.StartOfYear(Date.From(List.Min(Dispatch[day]))),
+    Last = Date.EndOfYear(Date.From(List.Max(Dispatch[day]))),
+    Dates = Table.FromColumns({List.Dates(First,Duration.Days(Last-First)+1,#duration(1,0,0,0))},{"Date"}),
+    Typed = Table.TransformColumnTypes(Dates,{{"Date",type datetime}})
+in
+    Table.AddColumn(Typed,"Month", each DateTime.ToText([Date],"yyyy-MM"), type text)""",
         [],
     )
     table(
         "Sensitivity",
         {"ReductionPct": "int64"},
-        "#table(type table [ReductionPct=Int64.Type], {{5},{10},{15}})",
+        "#table(type table [ReductionPct=Int64.Type], {"
+        + ", ".join("{" + str(round(c * 100)) + "}" for c in CUTS)
+        + "})",
         [],
     )
-    num = "#,0.00;(#,0.00);0.00"
+    docs = [
+        "# Measure reference",
+        "The audit is payable-positive. Cr denotes INR crore. Each percentage uses its own selected denominator. Technical source columns are hidden from the field list.",
+    ]
+    for name, relative in TABLES.items():
+        formulas = metrics()[name]
+        table(name, *source(name, relative), formulas)
+        docs.append("## " + FOLDERS[name])
+        docs.extend(
+            f"**{label}**\n\n`{expression}`" for label, expression, _ in formulas
+        )
+    write(ROOT / "Measures.md", "\n\n".join(docs))
+
+
+FOLDERS = {
+    "Audit": "Weekly settlement",
+    "History": "Publication history",
+    "Dispatch": "Scheduling",
+    "West": "Western supply and DSM",
+    "Hour": "Interval sample",
+    "National": "All-India grid",
+}
+VISIBLE = {
+    "Audit": {"revision_status", "balance", "control"},
+    "History": {"posted", "vintage"},
+    "Dispatch": set(),
+    "West": {"state", "status"},
+    "Hour": {"hour"},
+    "National": {"day"},
+}
+RELATIONS = (
+    [(t, "state", "Buyer.State") for t in ["Audit", "Dispatch", "History", "Hour"]]
+    + [
+        (t, "week", "Settlement.Monday")
+        for t in ["Audit", "Dispatch", "History", "Hour"]
+    ]
+    + [
+        ("Dispatch", "day", "Calendar.Date"),
+        ("West", "month", "MarketMonth.Period"),
+        ("National", "month", "MarketMonth.Period"),
+    ]
+)
+
+
+def metrics():
+    """Group DAX by fact. Treat missing rows separately from an observed count of zero."""
+    money = "#,0.00;−#,0.00;0.00"
+    num = "#,0"
     pct = "0.00%"
-    # Signed finance measures distinguish daily originals from observed restatements.
-    calculations = {
-        "Dispatch": {
-            "Scheduled MU": "SUM(Dispatch[schedule_mwh])/1000",
-            "Actual MU": "SUM(Dispatch[actual_mwh])/1000",
-            "Daily WAPE": "DIVIDE(SUM(Dispatch[absolute_mwh]),SUM(Dispatch[schedule_mwh]))",
-            "Over share": "DIVIDE(CALCULATE(COUNTROWS(Dispatch),Dispatch[error_mwh]>0),COUNTROWS(Dispatch))",
-            "Under share": "DIVIDE(CALCULATE(COUNTROWS(Dispatch),Dispatch[error_mwh]<0),COUNTROWS(Dispatch))",
-            "Debit Cr": "SUM(Dispatch[payable])/1e7",
-            "Credit Cr": "SUM(Dispatch[receivable])/1e7",
-            "Adjustment Cr": "SUM(Dispatch[adjustment])/1e7",
-            "Daily net Cr": "SUM(Dispatch[net])/1e7",
-            "Gross INR per MWh": "DIVIDE(SUM(Dispatch[exposure]),SUM(Dispatch[actual_mwh]))",
-            "Rolling seven days Cr": "CALCULATE([Daily net Cr],DATESINPERIOD('Calendar'[Date],MAX('Calendar'[Date]),-7,DAY))",
-            "Daily error SD": "STDEV.S(Dispatch[error_mwh])",
-            "Top days share": "DIVIDE(CALCULATE([Debit Cr],Dispatch[cost_rank]<=51),[Debit Cr])",
-            "Debit rank": "RANKX(ALLSELECTED(Buyer[State]),[Debit Cr],,DESC,Dense)",
-            "Scenario Cr": "VAR Cut = SELECTEDVALUE(Sensitivity[ReductionPct],10) RETURN CALCULATE([Debit Cr],Dispatch[cost_rank]<=51)*0.25*Cut/100",
-        },
-        "Audit": {
-            "Latest Cr": "SUM(Audit[latest])/1e7",
-            "Original Cr": "SUM(Audit[original])/1e7",
-            "Change Cr": "[Latest Cr]-[Original Cr]",
-            "Absolute Cr": "SUMX(Audit,ABS(Audit[change_inr]))/1e7",
-            "Changed weeks": "COUNTROWS(FILTER(Audit,Audit[revisions]>0))",
-            "Mean posting lag": "AVERAGEX(FILTER(Audit,Audit[revisions]>0),Audit[lag_days])",
-            "Holds": "COALESCE(COUNTROWS(FILTER(Audit,ABS(Audit[difference])>1.605)),0)",
-            "Max residual INR": "MAXX(Audit,ABS(Audit[difference]))",
-        },
-        "West": {
-            "Gross DSM MU": "SUM(West[gross_mu])",
-            "Shortage MU": "SUM(West[shortage_mu])",
-            "Peak MW": "MAX(West[peak_mw])",
-            "Peak served MW": "MAX(West[served_mw])",
-            "Supply MU": "SUM(West[supplied_mu])",
-            "Requirement MU": "SUM(West[required_mu])",
-            "Revision MU": "SUM(West[revision_mu])",
-            "DSM intensity": "DIVIDE([Gross DSM MU],SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[supplied_mu]))",
-        },
-        "Hour": {
-            "Block WAPE": "DIVIDE(SUM('Hour'[absolute_mwh]),SUM('Hour'[schedule_mwh]))"
-        },
-        "History": {"Step Cr": "SUM(History[step_inr])/1e7"},
+    signed = "+0.00;−0.00;0.00"
+
+    def count(condition):
+        """Keep an empty slice blank but show zero when a supported subset has no hits."""
+        return f"IF([Balances]>0, COALESCE(COUNTROWS(FILTER(Audit,{condition})),0))"
+
+    def caption(dimension, field, scope):
+        """Use the chosen geography, including multi-select, in chart titles."""
+        return (
+            f'"{scope}   /   " & SELECTEDVALUE({dimension}[{field}], "Selected states")'
+        )
+
+    return {
+        "Audit": [
+            ("Balances", "COUNTROWS(Audit)", num),
+            ("Gross debit Cr", "SUM(Audit[payable])/10000000", money),
+            ("Gross credit Cr", "SUM(Audit[receivable])/10000000", money),
+            ("Adjustments Cr", "SUM(Audit[adjustment])/10000000", signed),
+            ("Calculated Cr", "SUM(Audit[daily_inr])/10000000", money),
+            ("Original Cr", "SUM(Audit[original])/10000000", money),
+            ("Latest Cr", "SUM(Audit[latest])/10000000", money),
+            ("Revision Cr", "[Latest Cr]-[Original Cr]", signed),
+            (
+                "Absolute movement Cr",
+                "SUMX(Audit,ABS(Audit[change_inr]))/10000000",
+                money,
+            ),
+            ("Payable Cr", "SUMX(Audit,MAX(0,Audit[latest]))/10000000", money),
+            ("Receivable Cr", "SUMX(Audit,MAX(0,-Audit[latest]))/10000000", money),
+            ("Revised", count("Audit[revisions]>0"), num),
+            ("Revision rate", "DIVIDE([Revised],[Balances])", pct),
+            ("To receivable", count("Audit[original]>0 && Audit[latest]<0"), num),
+            ("To payable", count("Audit[original]<0 && Audit[latest]>0"), num),
+            ("Reversals", "[To receivable]+[To payable]", num),
+            (
+                "Posting lag days",
+                "AVERAGEX(FILTER(Audit,Audit[revisions]>0),Audit[lag_days])",
+                money,
+            ),
+            ("Difference INR", "SUM(Audit[difference])", signed),
+            ("Max error INR", "MAXX(Audit,ABS(Audit[difference]))", money),
+            ("Tolerance INR", str(TOLERANCE), "0.000"),
+            ("Passed", count("ABS(Audit[difference])<=[Tolerance INR]"), num),
+            ("Failures", "[Balances]-[Passed]", num),
+            ("Pass rate", "DIVIDE([Passed],[Balances])", pct),
+            # Render negative and positive endpoints separately on a shared native bar axis.
+            (
+                "Receivable endpoint",
+                "SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),MIN(Audit[original],Audit[latest]))/10000000",
+                signed,
+            ),
+            (
+                "Payable endpoint",
+                "SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),MAX(Audit[original],Audit[latest]))/10000000",
+                signed,
+            ),
+            (
+                "Reversal size Cr",
+                "SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),ABS(Audit[change_inr]))/10000000",
+                money,
+            ),
+            ("Flip original Cr", "IF([Reversals]>0,[Original Cr])", signed),
+            ("Flip latest Cr", "IF([Reversals]>0,[Latest Cr])", signed),
+            ("Latest week", "MAX(Audit[week])", "dd MMM yyyy"),
+            (
+                "Week trend title",
+                caption("Buyer", "State", "Weekly net in ₹ crore"),
+                None,
+            ),
+            (
+                "Direction title",
+                'VAR N = [Reversals] RETURN SWITCH(TRUE(),ISBLANK(N),"No balances in this selection",N=0,"No direction changes",FORMAT(N,"0") & " reversals   /   Receivable  ←  ₹ crore  →  Payable")',
+                None,
+            ),
+            (
+                "Buyer share",
+                "DIVIDE([Absolute movement Cr],CALCULATE([Absolute movement Cr],ALLSELECTED(Buyer[State])))",
+                pct,
+            ),
+        ],
+        "History": [
+            ("Step Cr", "SUM(History[step_inr])/10000000", signed),
+            (
+                "Observed Cr",
+                "IF(HASONEVALUE(History[posted]),SUM(History[net_inr])/10000000)",
+                money,
+            ),
+        ],
+        "Dispatch": [
+            ("Scheduled MU", "SUM(Dispatch[schedule_mwh])/1000", money),
+            ("Actual MU", "SUM(Dispatch[actual_mwh])/1000", money),
+            ("Absolute MWh", "SUM(Dispatch[absolute_mwh])", money),
+            ("Daily WAPE", "DIVIDE([Absolute MWh],SUM(Dispatch[schedule_mwh]))", pct),
+            (
+                "Over share",
+                "DIVIDE(COUNTROWS(FILTER(Dispatch,Dispatch[error_mwh]>0))+0,COUNTROWS(Dispatch))",
+                pct,
+            ),
+            (
+                "Under share",
+                "DIVIDE(COUNTROWS(FILTER(Dispatch,Dispatch[error_mwh]<0))+0,COUNTROWS(Dispatch))",
+                pct,
+            ),
+            ("Max error MWh", "MAX(Dispatch[absolute_mwh])", money),
+            (
+                "Daily SD MWh",
+                "IF(COUNTROWS(Dispatch)>1,STDEV.S(Dispatch[error_mwh]))",
+                money,
+            ),
+            (
+                "Gross INR per MWh",
+                "DIVIDE(SUM(Dispatch[exposure]),SUM(Dispatch[actual_mwh]))",
+                money,
+            ),
+            ("Original daily net Cr", "SUM(Dispatch[net])/10000000", money),
+            (
+                "Rolling net Cr",
+                """VAR WindowDays = DATESINPERIOD('Calendar'[Date],MAX('Calendar'[Date]),-7,DAY) RETURN IF(COUNTROWS(Dispatch)>0,CALCULATE(AVERAGEX(VALUES('Calendar'[Date]),[Original daily net Cr]),WindowDays))""",
+                money,
+            ),
+            (
+                "Tail debit Cr",
+                "SUMX(FILTER(Dispatch,Dispatch[cost_rank]<=Dispatch[tail_days]),Dispatch[payable])/10000000",
+                money,
+            ),
+            (
+                "Concentration",
+                "DIVIDE([Tail debit Cr]*10000000,SUM(Dispatch[payable]))",
+                pct,
+            ),
+            (
+                "Scenario Cr",
+                f"VAR Cut = IF(ISFILTERED(Sensitivity[ReductionPct]), SELECTEDVALUE(Sensitivity[ReductionPct]),{round(CUTS[1]*100)}) RETURN IF(NOT ISBLANK(Cut),[Tail debit Cr]*{ADDRESSABLE}*Cut/100)",
+                money,
+            ),
+            (
+                "Matched daily WAPE",
+                """VAR Weeks = VALUES('Hour'[week]) RETURN IF(COUNTROWS('Hour')>0,CALCULATE([Daily WAPE],KEEPFILTERS(TREATAS(Weeks,Dispatch[week]))))""",
+                pct,
+            ),
+            (
+                "Schedule title",
+                caption("Buyer", "State", "Schedule vs actual in MU"),
+                None,
+            ),
+        ],
+        "Hour": [
+            ("Interval MWh", "SUM('Hour'[absolute_mwh])", money),
+            ("Interval WAPE", "DIVIDE([Interval MWh],SUM('Hour'[schedule_mwh]))", pct),
+            (
+                "Interval coverage",
+                """VAR W = MAX('Hour'[week]) RETURN IF(ISBLANK(W),"No interval data for selected weeks","Interval WAPE by IST hour   /   " & FORMAT(W,"dd MMM") & " – " & FORMAT(W+6,"dd MMM yyyy"))""",
+                None,
+            ),
+        ],
+        "West": [
+            ("Gross DSM MU", "SUM(West[gross_mu])", money),
+            ("Supply MU", "SUM(West[supplied_mu])", num),
+            (
+                "Matched supply MU",
+                "SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[supplied_mu])",
+                num,
+            ),
+            ("DSM intensity", "DIVIDE([Gross DSM MU],[Matched supply MU])", pct),
+            ("Net import MU", "SUM(West[net_import_mu])", signed),
+            (
+                "Net export MU",
+                "IF(NOT ISBLANK([Net import MU]),-[Net import MU])",
+                signed,
+            ),
+            ("Requirement MU", "SUM(West[required_mu])", num),
+            ("Shortage MU", "SUM(West[shortage_mu])", num),
+            ("Shortage rate", "DIVIDE([Shortage MU],[Requirement MU])", pct),
+            ("Peak MW", "MAX(West[peak_mw])", num),
+            ("Peak served MW", "MAX(West[served_mw])", num),
+            ("Gap revision MU", "SUM(West[revision_mu])", num),
+            (
+                "Intensity rank",
+                "IF(NOT ISBLANK([DSM intensity]),RANKX(ALLSELECTED(West[state]),[DSM intensity],,DESC,Dense))",
+                num,
+            ),
+            (
+                "Matched months",
+                "CALCULATE(DISTINCTCOUNT(West[month]),FILTER(West,NOT ISBLANK(West[gross_mu])))",
+                num,
+            ),
+            ("Latest supply month", "MAX(West[month])", "MMM yyyy"),
+            (
+                "Market title",
+                'VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & " months")',
+                None,
+            ),
+            (
+                "Demand change",
+                'VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised") RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))',
+                pct,
+            ),
+        ],
+        "National": [
+            ("National daily rate", "AVERAGE(National[mean_rate])", money),
+            ("National volume MU", "SUM(National[volume_mu])", money),
+            ("Grid days", "DISTINCTCOUNT(National[day])", num),
+        ],
     }
-    for name, path in TABLES.items():
-        measures = [
-            (k, v, pct if "share" in k or "WAPE" in k or "intensity" in k else num)
-            for k, v in calculations[name].items()
-        ]
-        table(name, *source(name, path), measures)
-    write(
-        ROOT / "Measures.md",
-        "# Explicit measures\n\n"
-        + "\n".join(
-            f"## {name}\n\n"
-            + "\n".join(f"- **{k}** → `{v}`" for k, v in m.items())
-            + "\n"
-            for name, m in calculations.items()
-        ),
-    )
+
+
+INK = "#1B2126"
+SLATE = "#4D5860"
+PAPER = "#FCFBF7"
+BLUE = "#1556A4"
+RUST = "#BA451C"
+LINE = "#D6D8D6"
+PAGES = ["Overview", "Scheduling", "Reconciliation", "Revision risk", "Market & grid"]
+
+
+def literal(value):
+    """Encode report formatting as PBIR semantic literals."""
+    if isinstance(value, str):
+        value = "'" + value.replace("'", "''") + "'"
+    elif isinstance(value, bool):
+        value = str(value).lower()
+    else:
+        value = f"{value}D"
+    return {"expr": {"Literal": {"Value": value}}}
+
+
+def colour(value):
+    """Use explicit colors for financial direction instead of palette order."""
+    return {"solid": {"color": literal(value)}}
+
+
+def props(**items):
+    """Wrap unscoped native visual object properties."""
+    return [{"properties": items}]
 
 
 def binding(label):
-    """Bind each role to a model column or explicit DAX measure."""
+    """Resolve every visual role against an explicit column or measure."""
     if "." in label:
-        entity, prop = label.split(".")
+        entity, field = label.split(".")
         kind = "Column"
     else:
-        entity, prop, kind = MEASURES[label], label, "Measure"
+        entity, field, kind = MEASURES[label], label, "Measure"
+    ref = {kind: {"Expression": {"SourceRef": {"Entity": entity}}, "Property": field}}
+    nice = {
+        "revision_status": "Revision status",
+        "balance": "Buyer and week",
+        "hour": "IST hour",
+        "ReductionPct": "Reduction %",
+        "control": "Control",
+        "Monday": "Week of",
+    }
     return {
-        "field": {
-            kind: {"Expression": {"SourceRef": {"Entity": entity}}, "Property": prop}
-        },
-        "queryRef": entity + "." + prop,
-    }
-
-
-def render(folder, title, x, y, width, height, kind, axis, *values):
-    """Lay out aligned visuals with an accessible title and explicit data roles."""
-    ident = hashlib.sha1((folder.name + title).encode()).hexdigest()[:20]
-    roles = {}
-    if axis:
-        roles["Values" if kind == "slicer" else "Category"] = [axis]
-    if values:
-        roles["Values" if kind in ["tableEx", "card"] else "Y"] = values
-    query = {
-        key: {"projections": [binding(item) for item in items]}
-        for key, items in roles.items()
-    }
-
-    def literal(value):
-        """Express a PBIR literal without relying on implicit types."""
-        return {"expr": {"Literal": {"Value": value}}}
-
-    visual = {
-        "visualType": kind,
-        "query": {"queryState": query},
-        "visualContainerObjects": {
-            "title": [
-                {
-                    "properties": {
-                        "show": literal("true"),
-                        "text": literal("'" + title + "'"),
-                        "fontSize": literal("12D"),
-                    }
-                }
-            ]
-        },
-    }
-    obj(
-        folder / "visuals" / ident / "visual.json",
-        D + "visualContainer/2.2.0",
-        name=ident,
-        position=dict(
-            x=x, y=y, width=width, height=height, z=y * 100 + x, tabOrder=y * 100 + x
+        "field": ref,
+        "queryRef": entity + "." + field,
+        "nativeQueryRef": nice.get(
+            field, field.replace("_", " ").capitalize() if kind == "Column" else field
         ),
-        visual=visual,
-    )
+    }
+
+
+class Page:
+    """Compose native report elements on a 16:9 canvas with a persistent page navigator."""
+
+    def __init__(self, index, name, subtitle, filters):
+        self.key = hashlib.sha1(PAGES[index].encode()).hexdigest()[:20]
+        self.folder = REPORT / "definition/pages" / self.key
+        self.order = 0
+        obj(
+            self.folder / "page.json",
+            D + "page/2.0.0",
+            name=self.key,
+            displayName=PAGES[index],
+            displayOption="FitToPage",
+            height=900,
+            width=1600,
+            objects={"background": props(color=colour(PAPER), transparency=literal(0))},
+        )
+        self.draw((24, 12, 1552, 44), "pageNavigator", "")
+        # Text remains native and editable. The scope line identifies the source snapshot.
+        paragraphs = [
+            {
+                "textRuns": [
+                    {
+                        "value": t,
+                        "textStyle": {
+                            "fontFamily": "Segoe UI",
+                            "fontSize": f"{pt}pt",
+                            "fontWeight": weight,
+                            "color": color,
+                        },
+                    }
+                ]
+            }
+            for t, pt, weight, color in [
+                (name, 21, "bold", INK),
+                (subtitle, 12, "normal", SLATE),
+            ]
+        ]
+        self.draw(
+            (24, 66, 775, 86),
+            "textbox",
+            "",
+            objects={"general": props(paragraphs=paragraphs)},
+        )
+        width = 768 // len(filters)
+        for j, (label, field) in enumerate(filters):
+            self.draw(
+                (806 + j * width, 66, width - 10, 84),
+                "slicer",
+                label,
+                {"Values": [field]},
+                objects={
+                    "data": props(mode=literal("Dropdown")),
+                    "header": props(show=literal(False)),
+                    "selection": props(
+                        singleSelect=literal(False),
+                        selectAllCheckboxEnabled=literal(True),
+                    ),
+                },
+            )
+
+    def draw(self, box, kind, title, roles=None, objects=None, sort=None):
+        """Write a bounded visual and keep tab order in reading order."""
+        x, y, w, h = box
+        self.order += 1
+        ident = hashlib.sha1(f"{self.key}/{self.order}".encode()).hexdigest()[:20]
+        container = {
+            "background": props(show=literal(False)),
+            "border": props(show=literal(False)),
+        }
+        if title:
+            expr = (
+                {"expr": binding(title[1:])["field"]}
+                if title.startswith("@")
+                else literal(title)
+            )
+            container["title"] = props(
+                show=literal(True),
+                text=expr,
+                fontSize=literal(12),
+                fontFamily=literal("Segoe UI Semibold"),
+                fontColor=colour(INK),
+                alignment=literal("left"),
+            )
+        visual = {"visualType": kind, "visualContainerObjects": container}
+        if objects:
+            visual["objects"] = objects
+        if roles:
+            visual["query"] = {
+                "queryState": {
+                    role: {"projections": [binding(f) for f in fields]}
+                    for role, fields in roles.items()
+                    if fields
+                }
+            }
+            if sort:
+                visual["query"]["sortDefinition"] = {
+                    "sort": [{"field": binding(sort[0])["field"], "direction": sort[1]}]
+                }
+            visual["drillFilterOtherVisuals"] = True
+        obj(
+            self.folder / "visuals" / ident / "visual.json",
+            D + "visualContainer/2.2.0",
+            name=ident,
+            position=dict(
+                x=x, y=y, width=w, height=h, z=self.order, tabOrder=self.order
+            ),
+            visual=visual,
+        )
+
+    def summary(self, *items):
+        """Use a single quiet row of native numbers with unit-aware formats."""
+        size = 1560 // len(items)
+        for j, (label, field) in enumerate(items):
+            self.draw(
+                (24 + j * size, 161, size - 10, 100),
+                "card",
+                label,
+                {"Values": [field]},
+                objects={
+                    "labels": props(
+                        fontSize=literal(23),
+                        labelDisplayUnits=literal(0),
+                        color=colour(INK),
+                    ),
+                    "categoryLabels": props(show=literal(False)),
+                },
+            )
+
+    def chart(
+        self,
+        box,
+        title,
+        axis,
+        values,
+        kind="lineChart",
+        tips=(),
+        colors=(BLUE, SLATE),
+        sort=None,
+    ):
+        """Bind contextual tooltips and control series colors independently of filter order."""
+        series = [
+            {
+                "properties": {"fill": colour(c)},
+                "selector": {"metadata": binding(f)["queryRef"]},
+            }
+            for f, c in zip(values, colors)
+        ]
+        objects = {
+            "dataPoint": series,
+            "legend": props(
+                show=literal(len(values) > 1),
+                position=literal("Top"),
+                showTitle=literal(False),
+            ),
+            "categoryAxis": props(showAxisTitle=literal(False), fontSize=literal(11)),
+            "valueAxis": props(
+                showAxisTitle=literal(False),
+                fontSize=literal(10),
+                labelDisplayUnits=literal(0),
+            ),
+        }
+        self.draw(
+            box,
+            kind,
+            title,
+            {"Category": [axis], "Y": values, "Tooltips": tips},
+            objects,
+            sort or (axis, "Ascending"),
+        )
+
+    def ledger(self, box, title, fields, sort=None):
+        """Use sortable tables for exact amounts and accessible control statuses."""
+        options = {
+            "grid": props(
+                gridVertical=literal(False),
+                gridHorizontal=literal(True),
+                gridHorizontalColor=colour(LINE),
+                rowPadding=literal(5),
+            ),
+            "columnHeaders": props(
+                fontSize=literal(11), fontColor=colour(INK), backColor=colour(PAPER)
+            ),
+            "values": props(fontSize=literal(11), fontColorPrimary=colour(INK)),
+        }
+        self.draw(box, "tableEx", title, {"Values": fields}, options, sort)
 
 
 def report():
-    """Compose five question-led pages with explicit geographical and vintage scope."""
+    """Keep separate geographical questions and expose the time coverage in each header."""
+    s = Study()
     root = REPORT / "definition"
     obj(root / "version.json", D + "versionMetadata/1.0.0", version="2.0.0")
     theme = "GridFlex.json"
-    write(
-        REPORT / "StaticResources/RegisteredResources" / theme,
-        json.dumps(
-            dict(
-                name="GridFlex",
-                dataColors=["#087B78", "#193B59", "#CE753B", "#4479A1", "#866B94"],
-                foreground="#122F49",
-                background="#FFFFFF",
-                tableAccent="#087B78",
-            ),
-            indent=2,
+    content = json.dumps(
+        dict(
+            name="GridFlex",
+            dataColors=[BLUE, RUST, SLATE, "#708DAA", "#825744"],
+            foreground=INK,
+            background=PAPER,
+            tableAccent=BLUE,
+            good=BLUE,
+            bad=RUST,
+            neutral=SLATE,
+            textClasses={
+                "title": {
+                    "fontFace": "Segoe UI Semibold",
+                    "color": INK,
+                    "fontSize": 13,
+                },
+                "label": {"fontFace": "Segoe UI", "color": SLATE, "fontSize": 11},
+            },
         ),
+        indent=2,
     )
+    write(REPORT / "StaticResources/RegisteredResources" / theme, content)
+    write(ROOT / "themes" / theme, content)
     obj(
         root / "report.json",
         D + "report/2.0.0",
@@ -325,248 +736,261 @@ def report():
             )
         ],
     )
-    pages = [
-        (
-            "Executive overview",
-            ["Scheduled MU", "Actual MU", "Daily WAPE", "Latest Cr"],
-            [
-                (
-                    "Original daily flows · INR crore",
-                    "clusteredColumnChart",
-                    "Calendar.Month",
-                    "Debit Cr",
-                    "Credit Cr",
-                ),
-                (
-                    "Latest net by buyer · INR crore",
-                    "barChart",
-                    "Buyer.State",
-                    "Latest Cr",
-                ),
-                (
-                    "MP and peers · Jan 2025–Mar 2026",
-                    "tableEx",
-                    None,
-                    "West.state",
-                    "Gross DSM MU",
-                    "DSM intensity",
-                ),
-                (
-                    "Southern buyers · weekly close",
-                    "tableEx",
-                    None,
-                    "Buyer.State",
-                    "Debit Cr",
-                    "Credit Cr",
-                    "Latest Cr",
-                    "Change Cr",
-                ),
-            ],
-        ),
-        (
-            "Scheduling performance",
-            ["Daily WAPE", "Over share", "Under share", "Daily error SD"],
-            [
-                (
-                    "Scheduled and actual · MU",
-                    "lineChart",
-                    "Calendar.Month",
-                    "Scheduled MU",
-                    "Actual MU",
-                ),
-                (
-                    "Daily cancellation risk · WAPE",
-                    "barChart",
-                    "Buyer.State",
-                    "Daily WAPE",
-                ),
-                (
-                    "Interval error · 30 Nov–6 Dec · IST hour",
-                    "clusteredColumnChart",
-                    "Hour.hour",
-                    "Block WAPE",
-                ),
-                (
-                    "Daily review · INR crore",
-                    "tableEx",
-                    None,
-                    "Dispatch.day",
-                    "Daily WAPE",
-                    "Daily net Cr",
-                    "Debit Cr",
-                ),
-            ],
-        ),
-        (
-            "Financial settlement audit",
-            ["Debit Cr", "Credit Cr", "Adjustment Cr", "Max residual INR"],
-            [
-                (
-                    "Trailing 7-day net · INR crore",
-                    "lineChart",
-                    "Calendar.Date",
-                    "Rolling seven days Cr",
-                ),
-                (
-                    "51 largest debit days per buyer · share",
-                    "barChart",
-                    "Buyer.State",
-                    "Top days share",
-                ),
-                (
-                    "Weekly reconciliation · INR crore",
-                    "tableEx",
-                    None,
-                    "Audit.week",
-                    "Original Cr",
-                    "Latest Cr",
-                    "Change Cr",
-                    "Max residual INR",
-                ),
-                (
-                    "Buyer risk · normalized and ranked",
-                    "tableEx",
-                    None,
-                    "Buyer.State",
-                    "Debit rank",
-                    "Gross INR per MWh",
-                    "Top days share",
-                    "Holds",
-                ),
-            ],
-        ),
-        (
-            "Revision and risk",
-            ["Original Cr", "Latest Cr", "Change Cr", "Absolute Cr"],
-            [
-                (
-                    "Balances before and after · INR crore",
-                    "clusteredColumnChart",
-                    "Buyer.State",
-                    "Original Cr",
-                    "Latest Cr",
-                ),
-                (
-                    "Revision steps · posting date",
-                    "tableEx",
-                    None,
-                    "History.posted",
-                    "History.week",
-                    "History.state",
-                    "Step Cr",
-                ),
-                (
-                    "Changes and posting delays · days",
-                    "tableEx",
-                    None,
-                    "Buyer.State",
-                    "Changed weeks",
-                    "Mean posting lag",
-                    "Change Cr",
-                    "Holds",
-                ),
-                (
-                    "Sensitivity · 25% of top debits · INR crore",
-                    "tableEx",
-                    None,
-                    "Sensitivity.ReductionPct",
-                    "Scenario Cr",
-                ),
-            ],
-        ),
-        (
-            "Historical grid monitor",
-            ["Requirement MU", "Supply MU", "Shortage MU", "Peak MW"],
-            [
-                (
-                    "Monthly maximum across selected states · MW",
-                    "lineChart",
-                    "Calendar.Month",
-                    "Peak MW",
-                    "Peak served MW",
-                ),
-                (
-                    "Energy not supplied · MU",
-                    "clusteredColumnChart",
-                    "Calendar.Month",
-                    "Shortage MU",
-                ),
-                (
-                    "Monthly status · November provisional",
-                    "tableEx",
-                    None,
-                    "West.month",
-                    "West.status",
-                    "Shortage MU",
-                    "Revision MU",
-                ),
-                (
-                    "DSM volume through March 2026 · MU",
-                    "lineChart",
-                    "Calendar.Month",
-                    "Gross DSM MU",
-                ),
-            ],
-        ),
-    ]
-    order = []
-    for i, (name, cards, charts) in enumerate(pages):
-        key = hashlib.sha1(name.encode()).hexdigest()[:20]
-        order.append(key)
-        folder = root / "pages" / key
-        obj(
-            folder / "page.json",
-            D + "page/2.0.0",
-            name=key,
-            displayName=name,
-            displayOption="FitToPage",
-            height=780,
-            width=1320,
-        )
-        scope = (
-            "CEA · Jan 2025–Nov 2026 · historical"
-            if i == 4
-            else "SRPC · 30 Mar–6 Dec 2026"
-        )
-        render(
-            folder,
-            scope,
-            12,
-            12,
-            300,
-            136,
-            "slicer",
-            "West.state" if i == 4 else "Buyer.State",
-        )
-        for j, field in enumerate(cards):
-            if i == 3 and j == 3:
-                render(
-                    folder,
-                    "Reduction % · default 10",
-                    324 + j * 248,
-                    12,
-                    238,
-                    136,
-                    "slicer",
-                    "Sensitivity.ReductionPct",
-                )
-            else:
-                render(folder, field, 324 + j * 248, 12, 238, 136, "card", None, field)
-        for j, chart in enumerate(charts):
-            render(
-                folder,
-                chart[0],
-                12 + (j % 2) * 654,
-                160 + 310 * (j // 2),
-                642,
-                298,
-                *chart[1:],
-            )
+    scope = f"SRPC   /   Southern buyers   /   {s.south}   /   Snapshot {s.asof}"
+    filters = [("Buyer", "Buyer.State"), ("Week beginning", "Settlement.Monday")]
+    pages = []
+
+    def new(heading, caption=scope, slicers=filters):
+        """Register each page once and keep the navigator aligned with the page list."""
+        page = Page(len(pages), heading, caption, slicers)
+        pages.append(page.key)
+        return page
+
+    p = new("01    Settlement exposure")
+    p.summary(
+        ("Original · ₹ Cr", "Original Cr"),
+        ("Latest · ₹ Cr", "Latest Cr"),
+        ("Net change · ₹ Cr", "Revision Cr"),
+        ("Absolute movement · ₹ Cr", "Absolute movement Cr"),
+        ("Revised balances", "Revised"),
+        ("Sign changes", "Reversals"),
+    )
+    p.chart(
+        (24, 276, 988, 320),
+        "@Week trend title",
+        "Settlement.Monday",
+        ["Original Cr", "Latest Cr"],
+        tips=["Absolute movement Cr", "Reversals"],
+        colors=[SLATE, BLUE],
+    )
+    p.chart(
+        (1030, 276, 546, 320),
+        "Revision movement  /  ₹ Cr",
+        "Buyer.State",
+        ["Absolute movement Cr"],
+        "clusteredBarChart",
+        ["Buyer share", "Revision Cr"],
+        sort=("Absolute movement Cr", "Descending"),
+    )
+    p.ledger(
+        (24, 610, 1550, 270),
+        "From original to latest   /   positive net is payable   ·   payable and receivable columns show magnitudes",
+        [
+            "Buyer.State",
+            "Original Cr",
+            "Revision Cr",
+            "Latest Cr",
+            "Payable Cr",
+            "Receivable Cr",
+            "Absolute movement Cr",
+            "Revised",
+            "Revision rate",
+            "Reversals",
+        ],
+        ("Latest Cr", "Descending"),
+    )
+
+    p = new(
+        "02    What daily netting hides",
+        f"SRPC   /   {s.south}   /   Interval sample only {s.block_period}",
+        filters
+        + [(f"Tail cut % · default {CUTS[1]*100:.0f}", "Sensitivity.ReductionPct")],
+    )
+    p.summary(
+        ("Scheduled · MU", "Scheduled MU"),
+        ("Actual · MU", "Actual MU"),
+        ("Daily WAPE", "Daily WAPE"),
+        ("Matched daily WAPE", "Matched daily WAPE"),
+        ("Interval WAPE", "Interval WAPE"),
+        (f"Scenario · {ADDRESSABLE:.0%} tail · ₹ Cr", "Scenario Cr"),
+    )
+    p.chart(
+        (24, 276, 914, 296),
+        "@Schedule title",
+        "Calendar.Date",
+        ["Scheduled MU", "Actual MU"],
+        tips=["Absolute MWh", "Daily WAPE", "Gross INR per MWh", "Concentration"],
+        colors=[SLATE, BLUE],
+    )
+    p.chart(
+        (952, 276, 624, 296),
+        "@Interval coverage",
+        "Hour.hour",
+        ["Interval WAPE"],
+        "clusteredColumnChart",
+        ["Interval MWh"],
+    )
+    p.chart(
+        (24, 586, 677, 294),
+        "Daily absolute deviation  /  MWh",
+        "Calendar.Date",
+        ["Absolute MWh"],
+        tips=["Original daily net Cr", "Rolling net Cr"],
+    )
+    p.ledger(
+        (717, 586, 857, 294),
+        "Buyers ranked by daily error   /   inspect the largest day",
+        [
+            "Buyer.State",
+            "Daily WAPE",
+            "Over share",
+            "Under share",
+            "Max error MWh",
+            "Daily SD MWh",
+        ],
+        ("Daily WAPE", "Descending"),
+    )
+
+    p = new(
+        "03    Does the weekly account reconcile?",
+        scope,
+        filters + [("Result", "Audit.control")],
+    )
+    p.summary(
+        ("Gross debit · ₹ Cr", "Gross debit Cr"),
+        ("Gross credit · ₹ Cr", "Gross credit Cr"),
+        ("Adjustments · ₹ Cr", "Adjustments Cr"),
+        ("Calculated · ₹ Cr", "Calculated Cr"),
+        ("Published · ₹ Cr", "Original Cr"),
+    )
+    p.chart(
+        (24, 276, 742, 255),
+        "Maximum absolute residual per buyer  /  ₹",
+        "Buyer.State",
+        ["Max error INR"],
+        "clusteredBarChart",
+        ["Passed", "Tolerance INR"],
+        colors=[SLATE],
+        sort=("Max error INR", "Descending"),
+    )
+    p.ledger(
+        (782, 276, 792, 255),
+        "Control summary   /   tolerance applies per buyer-week",
+        [
+            "Audit.control",
+            "Balances",
+            "Passed",
+            "Failures",
+            "Pass rate",
+            "Max error INR",
+            "Tolerance INR",
+        ],
+    )
+    p.ledger(
+        (24, 548, 1550, 330),
+        "Settlement detail   /   calculated debit − credit + adjustment versus original   ·   difference in rupees",
+        [
+            "Buyer.State",
+            "Settlement.Monday",
+            "Gross debit Cr",
+            "Gross credit Cr",
+            "Adjustments Cr",
+            "Calculated Cr",
+            "Original Cr",
+            "Difference INR",
+            "Max error INR",
+            "Audit.control",
+        ],
+        ("Max error INR", "Descending"),
+    )
+
+    p = new(
+        "04    Which balances changed direction?",
+        scope,
+        filters + [("Revision status", "Audit.revision_status")],
+    )
+    p.summary(
+        ("To receivable", "To receivable"),
+        ("To payable", "To payable"),
+        ("Revision rate", "Revision rate"),
+        ("Absolute change · ₹ Cr", "Absolute movement Cr"),
+        ("Net change · ₹ Cr", "Revision Cr"),
+    )
+    p.chart(
+        (24, 276, 858, 602),
+        "@Direction title",
+        "Audit.balance",
+        ["Receivable endpoint", "Payable endpoint"],
+        "barChart",
+        ["Flip original Cr", "Flip latest Cr", "Reversal size Cr"],
+        [BLUE, RUST],
+        ("Reversal size Cr", "Descending"),
+    )
+    p.ledger(
+        (896, 276, 680, 602),
+        "Signed ledger  /  ₹ Cr   ·   sorted by reversal size",
+        [
+            "Audit.balance",
+            "Original Cr",
+            "Latest Cr",
+            "Revision Cr",
+            "Reversal size Cr",
+            "Audit.revision_status",
+        ],
+        ("Reversal size Cr", "Descending"),
+    )
+
+    p = new(
+        "05    DSM intensity against supply",
+        f"West   /   CEA {s.west}   /   CERC {s.matched}",
+        [
+            ("Western state", "West.state"),
+            ("Report month", "MarketMonth.Period"),
+            ("Supply status", "West.status"),
+        ],
+    )
+    p.summary(
+        ("Gross DSM · MU", "Gross DSM MU"),
+        ("Matched supply · MU", "Matched supply MU"),
+        ("DSM intensity", "DSM intensity"),
+        ("All supply · MU", "Supply MU"),
+        ("Shortage · MU", "Shortage MU"),
+        ("National grid days", "Grid days"),
+    )
+    p.chart(
+        (24, 276, 565, 278),
+        "@Market title",
+        "West.state",
+        ["DSM intensity"],
+        "clusteredBarChart",
+        ["Gross DSM MU", "Matched supply MU"],
+        sort=("DSM intensity", "Descending"),
+    )
+    p.chart(
+        (608, 276, 966, 278),
+        "Monthly supply and requirement   /   MU",
+        "MarketMonth.Period",
+        ["Supply MU", "Requirement MU"],
+        tips=["Shortage MU", "Shortage rate", "Demand change"],
+        colors=[BLUE, SLATE],
+    )
+    p.ledger(
+        (24, 570, 920, 307),
+        "Matched state volumes  /  signed net import and its inverse, MU",
+        [
+            "West.state",
+            "Intensity rank",
+            "Gross DSM MU",
+            "Matched supply MU",
+            "Net import MU",
+            "Net export MU",
+            "Shortage rate",
+        ],
+        ("Intensity rank", "Ascending"),
+    )
+    p.chart(
+        (962, 570, 612, 307),
+        "All India  /  daily mean rate averaged by month · ₹/kWh",
+        "MarketMonth.Period",
+        ["National daily rate"],
+        tips=["National volume MU", "Grid days"],
+        colors=[SLATE],
+    )
     obj(
         root / "pages/pages.json",
         D + "pagesMetadata/1.0.0",
-        pageOrder=order,
-        activePageName=order[0],
+        pageOrder=pages,
+        activePageName=pages[0],
     )
 
 

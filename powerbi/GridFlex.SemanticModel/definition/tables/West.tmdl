@@ -1,27 +1,70 @@
 table West
 
 	measure 'Gross DSM MU' = SUM(West[gross_mu])
-		formatString: #,0.00;(#,0.00);0.00
-
-	measure 'Shortage MU' = SUM(West[shortage_mu])
-		formatString: #,0.00;(#,0.00);0.00
-
-	measure 'Peak MW' = MAX(West[peak_mw])
-		formatString: #,0.00;(#,0.00);0.00
-
-	measure 'Peak served MW' = MAX(West[served_mw])
-		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Western supply and DSM
+		formatString: #,0.00;−#,0.00;0.00
 
 	measure 'Supply MU' = SUM(West[supplied_mu])
-		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Matched supply MU' = SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[supplied_mu])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'DSM intensity' = DIVIDE([Gross DSM MU],[Matched supply MU])
+		displayFolder: Western supply and DSM
+		formatString: 0.00%
+
+	measure 'Net import MU' = SUM(West[net_import_mu])
+		displayFolder: Western supply and DSM
+		formatString: +0.00;−0.00;0.00
+
+	measure 'Net export MU' = IF(NOT ISBLANK([Net import MU]),-[Net import MU])
+		displayFolder: Western supply and DSM
+		formatString: +0.00;−0.00;0.00
 
 	measure 'Requirement MU' = SUM(West[required_mu])
-		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Western supply and DSM
+		formatString: #,0
 
-	measure 'Revision MU' = SUM(West[revision_mu])
-		formatString: #,0.00;(#,0.00);0.00
+	measure 'Shortage MU' = SUM(West[shortage_mu])
+		displayFolder: Western supply and DSM
+		formatString: #,0
 
-	measure 'DSM intensity' = DIVIDE([Gross DSM MU],SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[supplied_mu]))
+	measure 'Shortage rate' = DIVIDE([Shortage MU],[Requirement MU])
+		displayFolder: Western supply and DSM
+		formatString: 0.00%
+
+	measure 'Peak MW' = MAX(West[peak_mw])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Peak served MW' = MAX(West[served_mw])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Gap revision MU' = SUM(West[revision_mu])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Intensity rank' = IF(NOT ISBLANK([DSM intensity]),RANKX(ALLSELECTED(West[state]),[DSM intensity],,DESC,Dense))
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Matched months' = CALCULATE(DISTINCTCOUNT(West[month]),FILTER(West,NOT ISBLANK(West[gross_mu])))
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Latest supply month' = MAX(West[month])
+		displayFolder: Western supply and DSM
+		formatString: MMM yyyy
+
+	measure 'Market title' = VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & " months")
+		displayFolder: Western supply and DSM
+
+	measure 'Demand change' = VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised") RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))
+		displayFolder: Western supply and DSM
 		formatString: 0.00%
 
 	column 'state'
@@ -33,6 +76,7 @@ table West
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: month
+		isHidden
 		formatString: yyyy-MM-dd
 
 	column 'status'
@@ -44,77 +88,92 @@ table West
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: required_mu
+		isHidden
 
 	column 'supplied_mu'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: supplied_mu
+		isHidden
 
 	column 'shortage_mu'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: shortage_mu
+		isHidden
 
 	column 'revision_mu'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: revision_mu
+		isHidden
 
 	column 'peak_mw'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: peak_mw
+		isHidden
 
 	column 'served_mw'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: served_mw
+		isHidden
 
 	column 'unmet_mw'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: unmet_mw
+		isHidden
 
 	column 'import_mu'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: import_mu
+		isHidden
 
 	column 'export_mu'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: export_mu
+		isHidden
 
 	column 'net_import_mu'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: net_import_mu
+		isHidden
 
 	column 'gross_mu'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: gross_mu
+		isHidden
 
 	column 'intensity'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: intensity
+		isHidden
 
 	column 'growth'
 		dataType: double
 		summarizeBy: none
 		sourceColumn: growth
+		isHidden
 
 	partition West = m
 		mode: import
 		source =
 			let
 			    // Use the embedded release when the optional data folder is blank.
-			    Frozen = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.GZip),
-			    Bytes = if DataRoot = "" then Frozen else File.Contents(DataRoot & "/reporting/western.csv"),
+			    Frozen = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.GZip),
+			    Bytes = if DataRoot = null or Text.Trim(DataRoot) = "" then Frozen else File.Contents(DataRoot & "/reporting/western.csv"),
 			    Parsed = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    // Honor CSV headers and preserve unavailable values as nulls.
 			    Names = Table.PromoteHeaders(Parsed),
 			    Clean = Table.ReplaceValue(Names, "", null, Replacer.ReplaceValue, Table.ColumnNames(Names)),
+			    // Parse ISO dates and decimal points independently of the Windows locale.
 			    Typed = Table.TransformColumnTypes(Clean, {{"state", type text}, {"month", type datetime}, {"status", type text}, {"required_mu", Int64.Type}, {"supplied_mu", Int64.Type}, {"shortage_mu", Int64.Type}, {"revision_mu", type number}, {"peak_mw", Int64.Type}, {"served_mw", Int64.Type}, {"unmet_mw", Int64.Type}, {"import_mu", type number}, {"export_mu", type number}, {"net_import_mu", type number}, {"gross_mu", type number}, {"intensity", type number}, {"growth", type number}}, "en-US")
 			in
 			    Typed

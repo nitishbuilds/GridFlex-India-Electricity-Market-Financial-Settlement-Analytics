@@ -8,6 +8,9 @@ ref table Audit
 ref table West
 ref table Hour
 ref table History
+ref table National
 ref table Buyer
 ref table Calendar
+ref table Settlement
+ref table MarketMonth
 ref table Sensitivity

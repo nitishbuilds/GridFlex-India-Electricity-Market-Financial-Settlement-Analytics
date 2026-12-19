@@ -1,0 +1,13 @@
+table Settlement
+
+	column 'Monday'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Monday
+		formatString: yyyy-MM-dd
+		isKey
+
+	partition Settlement = m
+		mode: import
+		source =
+			Table.RenameColumns(Table.Distinct(Table.SelectColumns(Audit, {"week"})), {{"week", "Monday"}})
