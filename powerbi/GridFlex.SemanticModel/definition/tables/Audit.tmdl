@@ -44,6 +44,9 @@ table Audit
 		displayFolder: Weekly settlement
 		formatString: #,0.00;−#,0.00;0.00
 
+	measure 'Revision ink' = SWITCH(TRUE(),[Revision Cr]<0,"#1556A4",[Revision Cr]>0,"#BA451C","#1B2126")
+		displayFolder: Weekly settlement
+
 	measure 'Revised' = IF([Balances]>0, COALESCE(COUNTROWS(FILTER(Audit,Audit[revisions]>0)),0))
 		displayFolder: Weekly settlement
 		formatString: #,0

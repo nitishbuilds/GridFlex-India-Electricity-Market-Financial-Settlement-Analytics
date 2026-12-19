@@ -1,8 +1,10 @@
 # Measure reference
 
-The audit is payable-positive. Cr denotes INR crore. Each percentage uses its own selected denominator. Technical source columns are hidden from the field list.
+The audit is payable-positive. Original and latest aggregate one row per buyer-week. A negative revision reduces the net payable. Blue denotes a decrease and orange an increase on the change cards. Cr denotes INR crore. Each percentage uses its own selected denominator. Technical source columns are hidden from the field list.
 
 ## Scheduling
+
+All daily ratios use the selected totals. Match daily errors to interval weeks before comparing. Debit ranks are fixed within the release, so date filters select a subset of those days. A single cut models a hypothetical change. Multiple explicit cuts leave the scenario blank.
 
 **Scheduled MU**
 
@@ -70,6 +72,8 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 
 ## Weekly settlement
 
+A version replaces the previous balance only for the named buyer and week. Compare component sums to the original. Sum absolute movements before netting across buyers. Sign changes require strictly opposite endpoints.
+
 **Balances**
 
 `COUNTROWS(Audit)`
@@ -113,6 +117,10 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 **Receivable Cr**
 
 `SUMX(Audit,MAX(0,-Audit[latest]))/10000000`
+
+**Revision ink**
+
+`SWITCH(TRUE(),[Revision Cr]<0,"#1556A4",[Revision Cr]>0,"#BA451C","#1B2126")`
 
 **Revised**
 
@@ -200,6 +208,8 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 
 ## Western supply and DSM
 
+Restrict the intensity denominator to supplied energy with matching market data. Keep total supply and shortage on full CEA coverage. Compare demand only between revised observations a year apart.
+
 **Gross DSM MU**
 
 `SUM(West[gross_mu])`
@@ -266,9 +276,11 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 
 **Demand change**
 
-`VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised") RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))`
+`VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=IF(NOT ISBLANK(MonthKey),CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised")) RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))`
 
 ## Interval sample
+
+Each row retains the sum of absolute 15-minute deviations for a buyer, week and clock hour. This preserves the effect of offsetting blocks.
 
 **Interval MWh**
 
@@ -284,6 +296,8 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 
 ## Publication history
 
+Use posting dates for tracing a revision step. Summing successive published balances would count obligations more than once.
+
 **Step Cr**
 
 `SUM(History[step_inr])/10000000`
@@ -293,6 +307,8 @@ The audit is payable-positive. Cr denotes INR crore. Each percentage uses its ow
 `IF(HASONEVALUE(History[posted]),SUM(History[net_inr])/10000000)`
 
 ## All-India grid
+
+Weight each daily mean equally. State and publication status filters have no path to the national table.
 
 **National daily rate**
 

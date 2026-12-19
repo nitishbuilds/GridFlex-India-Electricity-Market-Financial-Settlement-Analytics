@@ -87,7 +87,7 @@ WITH ranked AS (
  lag(gap) OVER(PARTITION BY state,month,kind ORDER BY version) AS prior_gap
  FROM supply
 ), panel AS (
- SELECT state,month,min(version) AS status,
+ SELECT state,month,max(version) FILTER(WHERE kind='energy') AS status,
  max(need) FILTER(WHERE kind='energy') AS required_mu,max(met) FILTER(WHERE kind='energy') AS supplied_mu,
  max(gap) FILTER(WHERE kind='energy') AS shortage_mu,max(gap-prior_gap) FILTER(WHERE kind='energy') AS revision_mu,
  max(need) FILTER(WHERE kind='peak') AS peak_mw,max(met) FILTER(WHERE kind='peak') AS served_mw,
@@ -96,8 +96,12 @@ WITH ranked AS (
 )
 SELECT p.*,m.import_mu,m.export_mu,m.net_import_mu,m.gross_mu,
  gross_mu/nullif(supplied_mu,0) AS intensity,
- required_mu::numeric/nullif(lag(required_mu,12) OVER(PARTITION BY state ORDER BY month),0)-1 AS growth
-FROM panel p LEFT JOIN market m USING(state,month);
+ -- Require the exact prior month and like-for-like revised energy publications.
+ CASE WHEN status='revised' AND lag(status,12) OVER w='revised'
+       AND lag(month,12) OVER w=(month - interval '1 year')::date
+ THEN required_mu::numeric/nullif(lag(required_mu,12) OVER w,0)-1 END AS growth
+FROM panel p LEFT JOIN market m USING(state,month)
+WINDOW w AS (PARTITION BY state ORDER BY month);
 
 -- The grid rate is a national observation. Expose its month for a time-only filter.
 CREATE TEMP VIEW grid AS

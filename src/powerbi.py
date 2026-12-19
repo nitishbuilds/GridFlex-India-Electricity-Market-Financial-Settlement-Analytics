@@ -195,12 +195,20 @@ in
     )
     docs = [
         "# Measure reference",
-        "The audit is payable-positive. Cr denotes INR crore. Each percentage uses its own selected denominator. Technical source columns are hidden from the field list.",
+        "The audit is payable-positive. Original and latest aggregate one row per buyer-week. A negative revision reduces the net payable. Blue denotes a decrease and orange an increase on the change cards. Cr denotes INR crore. Each percentage uses its own selected denominator. Technical source columns are hidden from the field list.",
     ]
+    notes = {
+        "Audit": "A version replaces the previous balance only for the named buyer and week. Compare component sums to the original. Sum absolute movements before netting across buyers. Sign changes require strictly opposite endpoints.",
+        "Dispatch": "All daily ratios use the selected totals. Match daily errors to interval weeks before comparing. Debit ranks are fixed within the release, so date filters select a subset of those days. A single cut models a hypothetical change. Multiple explicit cuts leave the scenario blank.",
+        "History": "Use posting dates for tracing a revision step. Summing successive published balances would count obligations more than once.",
+        "Hour": "Each row retains the sum of absolute 15-minute deviations for a buyer, week and clock hour. This preserves the effect of offsetting blocks.",
+        "West": "Restrict the intensity denominator to supplied energy with matching market data. Keep total supply and shortage on full CEA coverage. Compare demand only between revised observations a year apart.",
+        "National": "Weight each daily mean equally. State and publication status filters have no path to the national table.",
+    }
     for name, relative in TABLES.items():
         formulas = metrics()[name]
         table(name, *source(name, relative), formulas)
-        docs.append("## " + FOLDERS[name])
+        docs.extend(["## " + FOLDERS[name], notes[name]])
         docs.extend(
             f"**{label}**\n\n`{expression}`" for label, expression, _ in formulas
         )
@@ -271,6 +279,12 @@ def metrics():
             ),
             ("Payable Cr", "SUMX(Audit,MAX(0,Audit[latest]))/10000000", money),
             ("Receivable Cr", "SUMX(Audit,MAX(0,-Audit[latest]))/10000000", money),
+            # A signed change in net payable is distinct from the latest balance direction.
+            (
+                "Revision ink",
+                f'SWITCH(TRUE(),[Revision Cr]<0,"{BLUE}",[Revision Cr]>0,"{RUST}","{INK}")',
+                None,
+            ),
             ("Revised", count("Audit[revisions]>0"), num),
             ("Revision rate", "DIVIDE([Revised],[Balances])", pct),
             ("To receivable", count("Audit[original]>0 && Audit[latest]<0"), num),
@@ -436,7 +450,7 @@ def metrics():
             ),
             (
                 "Demand change",
-                'VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised") RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))',
+                'VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=IF(NOT ISBLANK(MonthKey),CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised")) RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))',
                 pct,
             ),
         ],
@@ -626,7 +640,19 @@ class Page:
                     "labels": props(
                         fontSize=literal(23),
                         labelDisplayUnits=literal(0),
-                        color=colour(INK),
+                        color=(
+                            {
+                                "solid": {
+                                    "color": {"expr": binding("Revision ink")["field"]}
+                                }
+                            }
+                            if field == "Revision Cr"
+                            else colour(
+                                BLUE
+                                if field == "To receivable"
+                                else RUST if field == "To payable" else INK
+                            )
+                        ),
                     ),
                     "categoryLabels": props(show=literal(False)),
                 },

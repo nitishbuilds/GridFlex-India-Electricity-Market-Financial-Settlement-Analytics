@@ -160,3 +160,16 @@ def test_financial_signs_in_publications():
         for n in range(1, len(pdf) + 1):
             with Image.open(f"assets/page{n}.png") as fig:
                 assert fig.size == (2745, 2016)
+
+
+def test_like_for_like_months():
+    """Skip year-over-year comparisons across provisional or missing months."""
+    west = Study().western.set_index(["state", "month"])
+    for (state, month), row in west.iterrows():
+        last = (state, str(int(month[:4]) - 1) + month[4:])
+        if last in west.index and row.status == west.loc[last, "status"] == "revised":
+            assert row.growth == pytest.approx(
+                row.required_mu / west.loc[last, "required_mu"] - 1
+            )
+        else:
+            assert pd.isna(row.growth)
