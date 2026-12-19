@@ -42,6 +42,12 @@ def check():
                     )
                 }
             )
+            # CEA regenerates download tokens. Compare stable report IDs and periods instead.
+            if label.startswith("CEA"):
+                links = sorted(
+                    (r["data-date"], r.get("data-report-id", ""))
+                    for r in page.select("tr[data-date]")
+                )
             if not links:
                 raise ValueError("unrecognized layout")
             report[label] = dict(

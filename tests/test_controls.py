@@ -126,3 +126,45 @@ def test_document_links():
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
                 if not link.startswith(("https:", "#")):
                     assert (doc.parent / link).exists(), link
+
+
+def test_publications():
+    """Verify page counts, executive figures and successful notebook execution."""
+    import fitz
+
+    with fitz.open("reports/Executive_Memo.pdf") as doc:
+        assert len(doc) == 2
+        amount = pd.read_csv(OUT / "audit.csv").latest.sum() / 1e7
+        assert f"{amount:,.2f}" in doc[1].get_text()
+    with fitz.open("reports/Analytical_Findings.pdf") as doc:
+        assert len(doc) == 5 and all("REPORT MOCKUP" in page.get_text() for page in doc)
+    cells = json.loads(Path("notebooks/Settlement_review.ipynb").read_text())["cells"]
+    code = [c for c in cells if c["cell_type"] == "code"]
+    assert len(code) == 6 and all(c["outputs"] and c["execution_count"] for c in code)
+    assert not any(o["output_type"] == "error" for c in code for o in c["outputs"])
+
+
+def test_dates_and_units():
+    """Check calendar continuity, vintage mapping and sign conventions."""
+    rates = pd.read_csv(INPUT / "national.csv")
+    assert (
+        rates.day.tolist()
+        == pd.date_range("2025-01-01", "2026-03-31").strftime("%Y-%m-%d").tolist()
+    )
+    assert ("CERC_" + rates.day.str[:7]).eq(rates.source).all()
+    supply = pd.read_csv(INPUT / "supply.csv")
+    assert supply.source.str[-7:].eq(supply.month.str[:7]).all()
+    assert (supply.need - supply.met - supply.gap).abs().le(1).all()
+    market = pd.read_csv(INPUT / "market.csv")
+    assert (market.gross_mu - market.export_mu - market.import_mu).abs().lt(1e-7).all()
+    assert market.import_mu.ge(0).all() and market.export_mu.ge(0).all()
+
+
+def test_provenance():
+    """Resolve every version and prevent a hidden source change."""
+    register = json.loads(Path("data/metadata/sources.json").read_text())
+    accounts = pd.read_csv("data/metadata/accounts.csv")
+    assert accounts.key.is_unique
+    assert all(register[r.key]["url"] == r.url for r in accounts.itertuples())
+    assert set(pd.read_csv(INPUT / "versions.csv").source) <= set(register)
+    assert all(re.fullmatch("[a-f0-9]{64}", r["sha256"]) for r in register.values())
