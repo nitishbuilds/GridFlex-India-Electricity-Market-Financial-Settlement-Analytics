@@ -133,5 +133,5 @@ def summaries(refresh=False):
     page = BeautifulSoup(fetch("CEA_summary", index, refresh), "html.parser")
     for tr in page.select("tr[data-date]"):
         month = tr["data-date"]
-        if "2025-01" <= month <= "2026-10":
+        if "2025-10" <= month <= "2026-10":
             fetch("CEA_summary_" + month, urljoin(index, tr.select_one("a")["href"]))

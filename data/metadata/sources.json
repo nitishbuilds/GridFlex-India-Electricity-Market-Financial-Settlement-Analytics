@@ -1,0 +1,1141 @@
+{
+  "CEA_energy": {
+    "format": "html",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:25.227259+00:00",
+    "sha256": "bf90905111ccdedc1947ec5dbbdce81c7eaf59d4310e788899d2ea6b1c70d1fc",
+    "status": "downloaded",
+    "url": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&subHeadingId=1003&subSubHeadingId=10010&title=Power+Supply+Position+-+Energy"
+  },
+  "CEA_energy_2025-01": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:11.504737+00:00",
+    "sha256": "182384ec59a9554e7cdc8628d878ceca9937eb5697f6e9e3750dd50ad16ad713",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/7d71d90d-ab38-4bf5-bbe4-b68950413830"
+  },
+  "CEA_energy_2025-02": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:09.463443+00:00",
+    "sha256": "35f108c17c57cf9cdebe9937c56fa36b57930a7a64eaf172832442de13b33377",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/5df6deff-3649-4022-b8d2-8633dea3b5df"
+  },
+  "CEA_energy_2025-03": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:07.467070+00:00",
+    "sha256": "a80845998e0748b08190409cc69bf670217b07b4d58c287588301ce5efdcd43e",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/cfcacf34-517c-4745-83b6-1c95c259d462"
+  },
+  "CEA_energy_2025-04": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:05.440998+00:00",
+    "sha256": "039bc0019f6fdb75f30929748876a906575f66806bc3510d4460f110fda0ab33",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/be78baaf-3a71-4812-9c85-6e8fc75892fa"
+  },
+  "CEA_energy_2025-05": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:03.444458+00:00",
+    "sha256": "d0b8e2b581f1310da79a1851d4f00c393e0fb7379114de5285b46e10caf8e82a",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/7115ba95-94da-4271-8866-c2e675b6479e"
+  },
+  "CEA_energy_2025-06": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:01.427131+00:00",
+    "sha256": "96a7f9d328afafec07c537ba179305fd09728bba66ef12be7e7425a9c1625f2f",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/51a74897-3131-40fa-bb42-1cbcf738f724"
+  },
+  "CEA_energy_2025-07": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:59.395723+00:00",
+    "sha256": "8ffc1a32d4abc8403fe4822955f9f4a84accf96f6e89d6816d27b07469cc96c6",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/ce9782b0-971f-4a07-bcc1-ca101074eb60"
+  },
+  "CEA_energy_2025-08": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:57.355453+00:00",
+    "sha256": "2d6082751aa2fba9e16d7e2346f0f275f9483312724a25db96050acb5f57889f",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/ada4072e-c903-460a-964a-73ab63a315d5"
+  },
+  "CEA_energy_2025-09": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:55.343683+00:00",
+    "sha256": "a08745ed0424cc18d77b98e7b39b72b7f7c8cab307cd5d1ca3c25793586b4901",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/f06d20c4-3c67-4751-ab66-927ba01c1a6e"
+  },
+  "CEA_energy_2025-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:53.280075+00:00",
+    "sha256": "ba90fe5d05b0f353fcbf29ce8d4826102fbd6fe8b657d23feebe0cc9b066d442",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/6d2c0ceb-9d86-4962-954d-5eab6ab229b2"
+  },
+  "CEA_energy_2025-11": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:51.255956+00:00",
+    "sha256": "8f3fe69f1ea421cfdd4401f2052851d36dcfe4e8dafce3438aa0bdfc5e87205a",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/8594cc19-67ee-419f-b490-46bd3e489eb9"
+  },
+  "CEA_energy_2025-12": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:49.223520+00:00",
+    "sha256": "bb03e2b9f8eb9edd4d93a2cd2cb3ec98afb17696af1c1328eb06eb21c3054204",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/2ad2f76c-0804-4023-b708-64769e1bfcfb"
+  },
+  "CEA_energy_2026-01": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:46.947739+00:00",
+    "sha256": "83fd015ab37a55c9630b83616610c027a474a51d0b289976f99ea7805858acb3",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/6d898b1d-7d04-46ec-b8ac-63b6c7df443e"
+  },
+  "CEA_energy_2026-02": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:44.577529+00:00",
+    "sha256": "ba4c75a7444791aa3adc4f467a9ae0a98404b7ad5dcd0134f05009ebe4012f92",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/00368bca-3d38-4793-8f03-6b8f3ee47d3b"
+  },
+  "CEA_energy_2026-03": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:42.360590+00:00",
+    "sha256": "b029cefd1370937c4dcd6923e98e08b622f1d85ae7c8077806012db32c0bcf4c",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/26118427-b98a-43a6-af5f-b313f4d7f264"
+  },
+  "CEA_energy_2026-04": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:40.116872+00:00",
+    "sha256": "15e041ffec0c1683bd8fdb17ed383a3137f5c5eb89bd9d432e0d30a6d4d69a43",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/66613c38-2582-43d6-a74d-c4e2bc2091c6"
+  },
+  "CEA_energy_2026-05": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:38.239085+00:00",
+    "sha256": "ec01263af60fcf6e879a039824b622178b918f49a6aaae15bdd686f8522bc3c7",
+    "status": "wrong chart, recovered from CEA summary p39",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/87aab1d9-83fd-4137-b290-f528382cdeb2"
+  },
+  "CEA_energy_2026-06": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:36.253397+00:00",
+    "sha256": "e949004e0b156cf119155fd4b7cc8b3202ccd4f7d27dd6fe41a153033c0a5192",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/01e1fce6-2231-4c79-a904-f0d1973f43ef"
+  },
+  "CEA_energy_2026-07": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:34.481901+00:00",
+    "sha256": "8d9902d014bbb87796529c78a50c36815dd18b1646cb4590681bd3ccd8c34573",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/676feb41-0d83-42d5-bd14-a031ae59f96c"
+  },
+  "CEA_energy_2026-08": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:32.700171+00:00",
+    "sha256": "1e65977cecb75c2dd64c981b5b20bb4968ceab172554c8a0aabb1fbfb58903d4",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/07fe79e9-df48-4c7d-85c6-75eba83e4f3a"
+  },
+  "CEA_energy_2026-09": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:30.886165+00:00",
+    "sha256": "ad6391a07ee6c578264139f3576d74ff49af8195b54c82e2083945e3aebecd11",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/302793d5-fedc-40fa-a7e9-8d27131df91f"
+  },
+  "CEA_energy_2026-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:29.073669+00:00",
+    "sha256": "bc31508cfcdcc5eaf796119a2612aa3d2926c78ad91392d8c66ca7e101b9a375",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/53528e11-92b8-4b70-8b14-0fb72470cb99"
+  },
+  "CEA_energy_2026-11": {
+    "format": "html",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:13:27.018933+00:00",
+    "sha256": "78608be262bd6d592f1a28d4f342b217a4568eca1d2f6a24cedc82dc2db0e715",
+    "status": "parsed",
+    "url": "https://cea.nic.in/energy-peak-monthly-pdf?month=2026-11&type=ENERGY"
+  },
+  "CEA_peak": {
+    "format": "html",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:13.409181+00:00",
+    "sha256": "fd82b7c4b3ba2da60b12892c325db62f9b434b098cf1d7d92cf2cb09dfc62235",
+    "status": "downloaded",
+    "url": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&source=archive&subHeadingId=1003&subSubHeadingId=10011&title=Power+Supply+Position+-+Peak"
+  },
+  "CEA_peak_2025-01": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:15:01.079211+00:00",
+    "sha256": "01d6b3d80867e37051c139916d55212cbbf12dc2dd8f507f5c5111d9256b0ab3",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/89540cd7-e144-4b71-9d37-0dbca64cb151"
+  },
+  "CEA_peak_2025-02": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:58.921378+00:00",
+    "sha256": "6eda5d43d1ecaaf21818d50b224a1f792d83a492153633fa4590d8c51d0ba71a",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/93854b0e-dd92-40bf-ab5a-d44596238286"
+  },
+  "CEA_peak_2025-03": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:56.827677+00:00",
+    "sha256": "435cb310ddc3632389df8da5314668c0b3ad6888519563998efc1d0b2dc2df0b",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/5ac281fd-08cf-418d-8e59-a7c25cbb59fb"
+  },
+  "CEA_peak_2025-04": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:54.813928+00:00",
+    "sha256": "87ca4d69143c5752281950f58157aa1db13bc7f5aa586bfb0680552c0394bcc6",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/23f3004a-6dfc-4264-9cb5-d443ff0319c1"
+  },
+  "CEA_peak_2025-05": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:52.410600+00:00",
+    "sha256": "5c54aac9a306e5dcdd231ef299035558a7ba2b91e0e7351c0284413125b0fc55",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/06d6dade-ae8a-4b6a-8cbf-c34c8b2948ed"
+  },
+  "CEA_peak_2025-06": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:50.427138+00:00",
+    "sha256": "7531f3d3a1230cca3eb329c2d4ea52dbc5935a34612d693c9afda1aca471a12b",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/910dcd47-53a3-4109-937b-037f1c5759bf"
+  },
+  "CEA_peak_2025-07": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:48.251883+00:00",
+    "sha256": "3ae0e1da7c2b8946371a3ed83a1c32f711f791b001cc7c24e4e08a13bd38f979",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/f9e119fd-8f21-44f6-8e0a-1ce1eb13b154"
+  },
+  "CEA_peak_2025-08": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:46.222481+00:00",
+    "sha256": "219284d9f57c1b0dd13e004e878035299b59049e50307cc40ffb9bbf085f20d9",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/60ceddd2-1e74-40c8-92eb-a9a73425aaca"
+  },
+  "CEA_peak_2025-09": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:44.192821+00:00",
+    "sha256": "02e33f6c63d230fdb766c4e1a596e4b4cf13db3a41767b1797cf3f594bc1717d",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/bfec2cc7-64ce-4363-9b84-0c999e34d9aa"
+  },
+  "CEA_peak_2025-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:41.958977+00:00",
+    "sha256": "aca1b6b3f3cd9ad943fa6c77ff31b217842a141098e289a0df50f9b94ca3a22f",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/c8813426-2177-480d-86a4-8413a9ad23fc"
+  },
+  "CEA_peak_2025-11": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:39.971095+00:00",
+    "sha256": "133c0d5d4837dc6bc380724a3363afe9070fda2cedbdc6eff5769fd0a7d06321",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/07b3b918-910a-4a3e-ab14-688c33e34a99"
+  },
+  "CEA_peak_2025-12": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:37.456726+00:00",
+    "sha256": "ccf8a95eb0cd990a27f17542d42c32ac199ba0daf29ad4e90b20e4de3acbaf5f",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/254d6341-026d-4936-a6d9-10daee3174af"
+  },
+  "CEA_peak_2026-01": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:35.234158+00:00",
+    "sha256": "48a7703066ad53fb216bd6c077cd43e950de4f635d80012f999969aa9e343da6",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/e55fcd1f-3d78-4d87-b13d-410f735fa064"
+  },
+  "CEA_peak_2026-02": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:33.002685+00:00",
+    "sha256": "e7e78bec5724b7d51d84dec48ec7606cd1b3c5c7b6f35fe559a21baf9fe4faf4",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/1b4c4798-8c86-4c2f-8f4b-29bccd3c845e"
+  },
+  "CEA_peak_2026-03": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:30.780592+00:00",
+    "sha256": "3db0ddbded81d30e259d8746d3663febab2f53992bd8389de5d17f07fb1b4e26",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/d2c09ff1-8114-48c9-8e09-0d3dff4586b7"
+  },
+  "CEA_peak_2026-04": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:28.515541+00:00",
+    "sha256": "29caec078c22368c0644a7923d3d779f7f696621a89d5367d753fa90c6c34e01",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/5392d5b4-4df2-45ca-8849-6f69a5755647"
+  },
+  "CEA_peak_2026-05": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:26.718542+00:00",
+    "sha256": "bdf6c1e7da92ac095451fc070f36faf5e55173e63bdd5ecae72dd2ef74c87144",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/f58ab790-0581-43e2-a197-0fdfe5fd1f1b"
+  },
+  "CEA_peak_2026-06": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:24.494553+00:00",
+    "sha256": "73d114d65c4b7b9b913c8991ffc63191df7bf362bb058b9401f5c331d5633b90",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/26c1dd59-0571-4af4-9c40-21b70ba99226"
+  },
+  "CEA_peak_2026-07": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:22.751356+00:00",
+    "sha256": "651a428e449cbb15c429333eb2f886c3c1c8b4115cf8e0fbb509be406f18c94c",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/2d1cafcc-b1c4-4b18-b5a4-23f9d0fbab5e"
+  },
+  "CEA_peak_2026-08": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:20.943438+00:00",
+    "sha256": "e08b0a78cd84eebe7dcee1f9346288397414584c0fae5cd6f30b1d46aa1837e6",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/3d134d8a-b77a-49d9-8435-58956e285363"
+  },
+  "CEA_peak_2026-09": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:19.138225+00:00",
+    "sha256": "d0babbdba80a9c2b8b915fedee7db69826a7dbedc696a2a792d8012eb52dadd5",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/3d68176e-0573-493e-9d82-91ddb2e77969"
+  },
+  "CEA_peak_2026-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:17.304732+00:00",
+    "sha256": "3443e63abb538a7d8d707be1cb762fc3b97db5752965d034957bf55e2ac2bd3b",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/086e5f33-71d5-42f5-9808-6516ace9311d"
+  },
+  "CEA_peak_2026-11": {
+    "format": "html",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:14:15.556772+00:00",
+    "sha256": "24972110b427e80d83f0939835f0d1d9e3ae9afaa7e79377fba541249bb76ced",
+    "status": "parsed",
+    "url": "https://cea.nic.in/energy-peak-monthly-pdf?month=2026-11&type=PEAK"
+  },
+  "CEA_summary": {
+    "format": "html",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:18:37.588031+00:00",
+    "sha256": "60bd5fe1fecc28d7e9ed72d61020a26e329a26054805e2323d541ff9e6b432e0",
+    "status": "downloaded",
+    "url": "https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10071&title=Executive%20Summary&lang=en"
+  },
+  "CEA_summary_2025-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:20:05.663889+00:00",
+    "sha256": "ab764323b904657cb9ff2798b3c8a552b3f4e96becabae2077a4174f7b42a1b7",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/32b647dd-ae83-4f8a-9323-30a188311b22"
+  },
+  "CEA_summary_2025-11": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:58.415659+00:00",
+    "sha256": "4242f7e6b08ea1c8b7c655c6c83f3136de1fcb3cad79db71dec762735bc1b031",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/ce921a0b-05f4-469d-a298-2b9f7566870d"
+  },
+  "CEA_summary_2025-12": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:49.639958+00:00",
+    "sha256": "ac614929812108b253f7ff9f763fdb77f6c77f8621e31e67d8c5592cdd9b7f59",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/b42aa50f-f54a-445c-9819-d74cbd15f41a"
+  },
+  "CEA_summary_2026-01": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:37.199214+00:00",
+    "sha256": "05eeb107acca4b0df69191f98b50baa53f4c1dd0fedce12f9fc846777173c67d",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/1da0a8ff-728f-4a5c-9f10-5a15c14d4f10"
+  },
+  "CEA_summary_2026-02": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:27.312983+00:00",
+    "sha256": "aa3e4f8c190e09cfd8568bc8b747c62cab63128934e4d37d83b19cb911852a68",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/f1e11296-ff54-4fc9-bca0-115e495c8ecb"
+  },
+  "CEA_summary_2026-03": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:20.971029+00:00",
+    "sha256": "c444a4a92b38bfb2d5c6c11f5e0a14d5934823a29b9ac8a59d6cbd11a078527f",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/80d94340-66d0-496f-bfec-31940a0db48b"
+  },
+  "CEA_summary_2026-04": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:21:14.000811+00:00",
+    "sha256": "ccfe3ece17a695d13c00c12a12c214255f266d313971a3998a726725075a8ced",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/25cc63b6-6bb1-4a09-883b-6083e6899f37"
+  },
+  "CEA_summary_2026-05": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:08.536453+00:00",
+    "sha256": "86f976ec29d0fddd633a956eeb59aae04972d41ff4b7b3fc217ea71cc01b2383",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/6629a88e-ef06-4bd8-b155-cf0dc17ddd83"
+  },
+  "CEA_summary_2026-06": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:19:04.821551+00:00",
+    "sha256": "d7d4837264d46da66e15c1379e8a85bd60daf76d8c44dc253d5637d76b01db05",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/d4548247-352a-4eb9-92ef-319633fb679d"
+  },
+  "CEA_summary_2026-07": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:18:59.502696+00:00",
+    "sha256": "e3db3561c833ed0692afdf9140fb825b399fbc11172b9cd4f0a12e1129adc46a",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/6dcadf00-4dec-458f-8afa-06d4af603919"
+  },
+  "CEA_summary_2026-08": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:18:54.365054+00:00",
+    "sha256": "9813d94460414c90ebd488efcd1f58107ef53dd64779316c9f8f104262039529",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/013740bb-73d8-4c50-9dff-5db918f3b092"
+  },
+  "CEA_summary_2026-09": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:18:48.109743+00:00",
+    "sha256": "4958f4d69a89436fabc1cf0c20374d0e087718c23e2db58f72d70fa0f8f39a73",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/59aa1a80-d016-4c4d-a8f7-2025c6eb093b"
+  },
+  "CEA_summary_2026-10": {
+    "format": "pdf",
+    "modified": null,
+    "organization": "CEA",
+    "retrieved": "2026-12-19T08:18:42.922976+00:00",
+    "sha256": "52f193e148f562295af3211e7bea94a7ecff49cd61a35a991b20aa99f032e3eb",
+    "status": "parsed",
+    "url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/ba1046da-7eb7-4e79-bc40-ce9103073dda"
+  },
+  "CERC_2025": {
+    "format": "html",
+    "modified": "Fri, 17 Apr 2026 12:29:51 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:05.028543+00:00",
+    "sha256": "9e1ade01d62cfceab9d2f94529b87b25ac4167c9198fa0de0ff10dc9029c3636",
+    "status": "downloaded",
+    "url": "https://www.cercind.gov.in/report_MM-2025.html"
+  },
+  "CERC_2025-01": {
+    "format": "xlsx",
+    "modified": "Mon, 28 Apr 2025 05:36:18 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:07.572735+00:00",
+    "sha256": "41fc30de2fbe6e9d8a808d3995be1997ee4d223b8193949af0e3f51ae08f5434",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Jan 2025.xlsx"
+  },
+  "CERC_2025-02": {
+    "format": "xlsx",
+    "modified": "Tue, 13 May 2025 05:43:36 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:09.714000+00:00",
+    "sha256": "8702548b384bd240dfeb2b279c0e96d73903aadb9a1e49ca7840b0aa92291a5f",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Feb 2025.xlsx"
+  },
+  "CERC_2025-03": {
+    "format": "xlsx",
+    "modified": "Thu, 05 Jun 2025 08:47:09 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:11.558699+00:00",
+    "sha256": "7d46921f307b5e358f59fd0ff1b0a8c837d82eceaf0e787e0564341f14a7ff5c",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Mar 2025.xlsx"
+  },
+  "CERC_2025-04": {
+    "format": "xlsx",
+    "modified": "Wed, 09 Jul 2025 11:31:07 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:13.146382+00:00",
+    "sha256": "645948c4419532075b6b9d4951b4877b207065127c71c513d0c2f2d139d33bc1",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report APRIL 2025.xlsx"
+  },
+  "CERC_2025-05": {
+    "format": "xlsx",
+    "modified": "Tue, 12 Aug 2025 09:00:41 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:15.052408+00:00",
+    "sha256": "adcd67bce25b88050a3c9a8de518cc41f256cb291b78a7a69856e14022bb601f",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report May 2025.xlsx"
+  },
+  "CERC_2025-06": {
+    "format": "xlsx",
+    "modified": "Wed, 17 Sep 2025 08:20:16 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:16.628567+00:00",
+    "sha256": "2a5b3d7ab607e6990e4a582c4f5751277ad43afbbe53f3228caf7de4c2bdede2",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report June 2025.xlsx"
+  },
+  "CERC_2025-07": {
+    "format": "xlsx",
+    "modified": "Fri, 10 Oct 2025 09:26:18 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:18.242793+00:00",
+    "sha256": "40084b215db8458ed65b614662909d5aba2cff65ca1ecff7bd93acd43ead5349",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report July 2025.xlsx"
+  },
+  "CERC_2025-08": {
+    "format": "xlsx",
+    "modified": "Mon, 22 Dec 2025 09:39:11 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:19.931547+00:00",
+    "sha256": "6df0e4cbb2aa3386659f36ab1fa7d03c0e34b6701e678db5f210e39758ef4c1d",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Aug 2025.xlsx"
+  },
+  "CERC_2025-09": {
+    "format": "xlsx",
+    "modified": "Wed, 05 Aug 2026 11:16:24 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:21.548372+00:00",
+    "sha256": "ab087c98f9995df50a140831f9da5a3a4d25207aa342855ccf4963d83fbde601",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Sep 2025.xlsx"
+  },
+  "CERC_2025-10": {
+    "format": "xlsx",
+    "modified": "Mon, 09 Mar 2026 06:53:23 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:23.535253+00:00",
+    "sha256": "555761e210bf4b3347be8527faf25011ee1f611dac1591931357f63592498d2d",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report October 2025.xlsx"
+  },
+  "CERC_2025-11": {
+    "format": "xlsx",
+    "modified": "Fri, 27 Mar 2026 05:02:01 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:25.153835+00:00",
+    "sha256": "cfc82918bd400bef6b93365c45b07b982b14d3a94227b01a98a85bb3868cde9c",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Nov 2025.xlsx"
+  },
+  "CERC_2025-12": {
+    "format": "xlsx",
+    "modified": "Fri, 17 Apr 2026 12:25:58 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:27.051803+00:00",
+    "sha256": "959f0d288569d9893db20917c51f7a43a481692829b6886fa2a751ef85008fff",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2025/market_monitoring/MMC Report Dec2025.xlsx"
+  },
+  "CERC_2026": {
+    "format": "html",
+    "modified": "Tue, 01 Sep 2026 04:49:19 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:28.605370+00:00",
+    "sha256": "a2904172a1554386bcdb846fe89b1d6589bb4c2f8b7d3f39ea072b3dd685ff21",
+    "status": "downloaded",
+    "url": "https://www.cercind.gov.in/report_MM-2026.html"
+  },
+  "CERC_2026-01": {
+    "format": "xlsx",
+    "modified": "Mon, 18 May 2026 10:10:05 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:30.398598+00:00",
+    "sha256": "36255428ae6c37850c023f3ea80d5d17a09f42603d63118df9a97457831c923d",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2026/market_monitoring/MMC Report Jan 2026.xlsx"
+  },
+  "CERC_2026-02": {
+    "format": "xlsx",
+    "modified": "Wed, 17 Jun 2026 06:30:09 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:31.965835+00:00",
+    "sha256": "7aacd37dbbcfc2fbad83203d044d9d982f969634e6821b1642a79a23ebaf5e19",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2026/market_monitoring/MMC Report Feb 2026.xlsx"
+  },
+  "CERC_2026-03": {
+    "format": "xlsx",
+    "modified": "Tue, 01 Sep 2026 04:43:23 GMT",
+    "organization": "CERC",
+    "retrieved": "2026-12-19T08:15:33.826640+00:00",
+    "sha256": "9b734f903bf62043d0fa05ec0f21f839cf61dd5982049cdddbe253678aed8195",
+    "status": "parsed",
+    "url": "https://www.cercind.gov.in/2026/market_monitoring/MMC Report Mar 2026.xlsx"
+  },
+  "SRPC_2026-03-30": {
+    "format": "pdf",
+    "modified": "Wed, 01 Jul 2026 09:04:00 GMT",
+    "organization": "SRPC",
+    "period": "30 Mar 2026 to 05 Apr 2026",
+    "posted": "2026-05-14",
+    "retrieved": "2026-12-19T08:18:05.135712+00:00",
+    "sha256": "8022ee8e430045801d7f80e95a2b2a9b8c797196e54dee058592f0e61ea8b3c3",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/website/2026/commercial/dsm30mar-05apr26.pdf"
+  },
+  "SRPC_2026-04-06": {
+    "format": "pdf",
+    "modified": "Wed, 01 Jul 2026 09:03:31 GMT",
+    "organization": "SRPC",
+    "period": "06 Apr 2026 to 12 Apr 2026",
+    "posted": "2026-05-14",
+    "retrieved": "2026-12-19T08:18:01.999885+00:00",
+    "sha256": "2694c8c13b4b67ebed19d16be59b872705cf23c69677948aca003bfabff88a41",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/website/2026/commercial/dsm06apr-12apr26.pdf"
+  },
+  "SRPC_2026-04-13": {
+    "format": "zip",
+    "organization": "SRPC",
+    "period": "13 Apr 2026 to 19 Apr 2026",
+    "posted": "2026-05-14",
+    "retrieved": "2026-12-19T08:19:54.246279+00:00",
+    "sha256": "4df4d442a66730fe06e6ea33401437db5fafae3e46594aa17cd2ff0f6dad89e1",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/website/2026/commercial/200426.zip"
+  },
+  "SRPC_2026-04-20": {
+    "format": "pdf",
+    "modified": "Wed, 01 Jul 2026 09:03:56 GMT",
+    "organization": "SRPC",
+    "period": "20 Apr 2026 to 26 Apr 2026",
+    "posted": "2026-05-14",
+    "retrieved": "2026-12-19T08:17:58.409929+00:00",
+    "sha256": "b5a4b9702c7cf902c4c7a3a6fd9af23e7fbb8fd8845dc11824e7c5fbf38724d5",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/website/2026/commercial/dsm20apr-26apr26.pdf"
+  },
+  "SRPC_2026-04-27": {
+    "format": "pdf",
+    "modified": "Wed, 01 Jul 2026 09:03:59 GMT",
+    "organization": "SRPC",
+    "period": "27 Apr 2026 to 03 May 2026",
+    "posted": "2026-05-14",
+    "retrieved": "2026-12-19T08:17:55.501496+00:00",
+    "sha256": "c1d2e3e89c097594238ea10fcfb116952d420a716b14942857efdd49ce8b7059",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/website/2026/commercial/dsm27apr-03may26.pdf"
+  },
+  "SRPC_2026-05-04": {
+    "format": "pdf",
+    "modified": "Tue, 19 May 2026 12:10:58 GMT",
+    "organization": "SRPC",
+    "period": "04 May 2026 to 10 May 2026",
+    "posted": "2026-05-19",
+    "retrieved": "2026-12-19T08:17:52.641079+00:00",
+    "sha256": "2f13edd2153455adfcc1dea19981739737739ade7479196fd2ee7e6174794331",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/05/dsm04may-10may26.pdf"
+  },
+  "SRPC_2026-05-11": {
+    "format": "pdf",
+    "modified": "Tue, 26 May 2026 12:10:37 GMT",
+    "organization": "SRPC",
+    "period": "11 May 2026 to 17 May 2026",
+    "posted": "2026-05-26",
+    "retrieved": "2026-12-19T08:17:49.039772+00:00",
+    "sha256": "3779896c444128bf67b0c6f33e84f098888ea222a6b63116b4acaf71cbd918fe",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/05/dsm11may-17may26.pdf"
+  },
+  "SRPC_2026-05-18": {
+    "format": "pdf",
+    "modified": "Tue, 02 Jun 2026 12:53:34 GMT",
+    "organization": "SRPC",
+    "period": "18 May 2026 to 24 May 2026",
+    "posted": "2026-06-02",
+    "retrieved": "2026-12-19T08:17:46.409266+00:00",
+    "sha256": "70cad27e7512fd39ad51b4e00333a8c0864933cc001ba80eef2d7d39f466f424",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm18may-24may26.pdf"
+  },
+  "SRPC_2026-05-25": {
+    "format": "pdf",
+    "modified": "Tue, 09 Jun 2026 11:31:12 GMT",
+    "organization": "SRPC",
+    "period": "25 May 2026 to 31 May 2026",
+    "posted": "2026-06-09",
+    "retrieved": "2026-12-19T08:17:42.527110+00:00",
+    "sha256": "55bb182a4c7b189608ac117e85c4672a935eb950990b4cc4990afba608ab1b8b",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm25may-31may26.pdf"
+  },
+  "SRPC_2026-06-01": {
+    "format": "pdf",
+    "modified": "Tue, 16 Jun 2026 12:43:34 GMT",
+    "organization": "SRPC",
+    "period": "01 Jun 2026 to 07 Jun 2026",
+    "posted": "2026-06-16",
+    "retrieved": "2026-12-19T08:17:39.449785+00:00",
+    "sha256": "e6b8726445abeda3488f2c68d0a03e3a5e71dd6ccdd92df3a47cbab1ff199fb3",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm01jun-07jun26.pdf"
+  },
+  "SRPC_2026-06-08": {
+    "format": "pdf",
+    "modified": "Wed, 24 Jun 2026 03:37:31 GMT",
+    "organization": "SRPC",
+    "period": "08 Jun 2026 to 14 Jun 2026",
+    "posted": "2026-06-24",
+    "retrieved": "2026-12-19T08:17:29.227246+00:00",
+    "sha256": "9d8d57ee3287a2c73cce97e77a1412a6c99c9707270d1c3a09511bfe1fd81cd2",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm08jun-14jun26.pdf"
+  },
+  "SRPC_2026-06-15": {
+    "format": "pdf",
+    "modified": "Tue, 30 Jun 2026 16:18:22 GMT",
+    "organization": "SRPC",
+    "period": "15 Jun 2026 to 21 Jun 2026",
+    "posted": "2026-06-30",
+    "retrieved": "2026-12-19T08:17:26.097231+00:00",
+    "sha256": "8c01a5b7a920e68c06d131d8173943fc358ac03dad7a8a34a7707a2517837ecf",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm15jun-21jun26.pdf"
+  },
+  "SRPC_2026-06-22": {
+    "format": "pdf",
+    "modified": "Tue, 07 Jul 2026 12:00:21 GMT",
+    "organization": "SRPC",
+    "period": "22 Jun 2026 to 28 Jun 2026",
+    "posted": "2026-07-07",
+    "retrieved": "2026-12-19T08:17:23.017233+00:00",
+    "sha256": "65bf822995698bc4418666808583b82278abe5e45ecda70c6eb4f80ee4815fa1",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/07/dsm22jun-28jun26.pdf"
+  },
+  "SRPC_2026-06-29": {
+    "format": "pdf",
+    "modified": "Tue, 14 Jul 2026 13:40:24 GMT",
+    "organization": "SRPC",
+    "period": "29 Jun 2026 to 05 July 2026",
+    "posted": "2026-07-14",
+    "retrieved": "2026-12-19T08:17:19.902271+00:00",
+    "sha256": "143fbf869d7f7e4900443c7cffac6fd8aef9357de76ac1414c725926912a20c1",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/07/dsm29jun-05july26.pdf"
+  },
+  "SRPC_2026-07-06": {
+    "format": "pdf",
+    "modified": "Tue, 21 Jul 2026 13:34:15 GMT",
+    "organization": "SRPC",
+    "period": "06 July 2026 to 12 July 2026",
+    "posted": "2026-07-21",
+    "retrieved": "2026-12-19T08:17:16.527086+00:00",
+    "sha256": "fd21b34f123bb50666f2143abb2fc8fbf33ff01446d53f9f9cd9e740e630123f",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/07/dsm06july-12july26.pdf"
+  },
+  "SRPC_2026-07-13": {
+    "format": "pdf",
+    "modified": "Tue, 28 Jul 2026 11:40:29 GMT",
+    "organization": "SRPC",
+    "period": "13 July 2026 to 19 July 2026",
+    "posted": "2026-07-28",
+    "retrieved": "2026-12-19T08:17:13.148298+00:00",
+    "sha256": "48b97a2806a1bd5c035a84dae4270015c2300278d407489b86b4edb1459ae91c",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/07/dsm13july-19july26.pdf"
+  },
+  "SRPC_2026-07-20": {
+    "format": "pdf",
+    "modified": "Tue, 04 Aug 2026 13:51:17 GMT",
+    "organization": "SRPC",
+    "period": "20 July 2026 to 26 July 2026",
+    "posted": "2026-08-04",
+    "retrieved": "2026-12-19T08:17:09.767150+00:00",
+    "sha256": "43672be59ed3bf88c6ce0645547f07f74d86a22af6af110add458fd9aa530ffa",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/08/dsm20july-26july26.pdf"
+  },
+  "SRPC_2026-07-27": {
+    "format": "pdf",
+    "modified": "Tue, 11 Aug 2026 14:13:44 GMT",
+    "organization": "SRPC",
+    "period": "27 July 2026 to 02 August 2026",
+    "posted": "2026-08-11",
+    "retrieved": "2026-12-19T08:17:06.408834+00:00",
+    "sha256": "32073ecf8cf655dbe9f685ca558dcf7999f290da8cb98f47acfe5d37600bb573",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/08/dsm26july-02aug26_UPDATED.pdf"
+  },
+  "SRPC_2026-08-03": {
+    "format": "pdf",
+    "modified": "Tue, 18 Aug 2026 14:53:45 GMT",
+    "organization": "SRPC",
+    "period": "03 August 2026 to 09 August 2026",
+    "posted": "2026-08-18",
+    "retrieved": "2026-12-19T08:17:03.211351+00:00",
+    "sha256": "7e8dac953b4eaa6f1f0547dadca06a9b6252b04fb3a89e33004c15dbaa257ed9",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/08/dsm03aug-09aug26.pdf"
+  },
+  "SRPC_2026-08-10": {
+    "format": "pdf",
+    "modified": "Tue, 25 Aug 2026 11:45:50 GMT",
+    "organization": "SRPC",
+    "period": "10 August 2026 to 16 August 2026",
+    "posted": "2026-08-25",
+    "retrieved": "2026-12-19T08:18:30.246834+00:00",
+    "sha256": "ff69584ac70db3ea35234870033358fee0f3ee0c96017422b3f9399711b3d26f",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/08/dsm10aug-16aug26.pdf"
+  },
+  "SRPC_2026-08-17": {
+    "format": "pdf",
+    "modified": "Tue, 01 Sep 2026 12:16:30 GMT",
+    "organization": "SRPC",
+    "period": "17 August 2026 to 23 August 2026",
+    "posted": "2026-09-01",
+    "retrieved": "2026-12-19T08:16:58.189596+00:00",
+    "sha256": "ad144a7bdda892f57bf5ec1f260dc6033f160bbde0d372e222d43f0f28c53964",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/09/dsm17aug-23aug26.pdf"
+  },
+  "SRPC_2026-08-24": {
+    "format": "pdf",
+    "modified": "Tue, 08 Sep 2026 11:45:19 GMT",
+    "organization": "SRPC",
+    "period": "24 August 2026 to 30 August 2026",
+    "posted": "2026-09-08",
+    "retrieved": "2026-12-19T08:16:54.843018+00:00",
+    "sha256": "0023e0c526572fb6d6433e77f62507af45818834a2dd851c816cb86ddd6c9d05",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/09/dsm24aug-30aug26.pdf"
+  },
+  "SRPC_2026-08-31": {
+    "format": "pdf",
+    "modified": "Tue, 15 Sep 2026 15:14:59 GMT",
+    "organization": "SRPC",
+    "period": "31 August 2026 to 06 September 2026",
+    "posted": "2026-09-15",
+    "retrieved": "2026-12-19T08:16:51.478495+00:00",
+    "sha256": "4ff7b6a094f54e7e0b1df815759b81fdbc9b60e1e331d14f76d4b1ed0ddecaa5",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/09/dsm31aug-06sep26.pdf"
+  },
+  "SRPC_2026-09-07": {
+    "format": "pdf",
+    "modified": "Tue, 22 Sep 2026 13:35:19 GMT",
+    "organization": "SRPC",
+    "period": "07 September 2026 to 13 September 2026",
+    "posted": "2026-09-22",
+    "retrieved": "2026-12-19T08:16:48.073702+00:00",
+    "sha256": "579ed5432dc5d06f0a7c1ad59110286aa94008a4cdb2f32c6659a388c560296c",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/09/dsm07sep-13sep26.pdf"
+  },
+  "SRPC_2026-09-14": {
+    "format": "pdf",
+    "modified": "Tue, 29 Sep 2026 16:05:24 GMT",
+    "organization": "SRPC",
+    "period": "14 September 2026 to 20 September 2026",
+    "posted": "2026-09-29",
+    "retrieved": "2026-12-19T08:16:44.684824+00:00",
+    "sha256": "f1b3ed329f3a622cd9577007595dd9b6014a469e6c612fc706a31acc34215c72",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/09/dsm14sep-20sep26.pdf"
+  },
+  "SRPC_2026-09-21": {
+    "format": "pdf",
+    "modified": "Mon, 19 Oct 2026 13:55:32 GMT",
+    "organization": "SRPC",
+    "period": "21 September 2026 to 27 September 2026",
+    "posted": "2026-10-06",
+    "retrieved": "2026-12-19T08:16:41.571028+00:00",
+    "sha256": "2e3e508515c613ffa59de4bcd336e4ff8f2651262f097aa2e4e1d203c1d1b4e8",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/10/dsm21sep-27sep26.pdf"
+  },
+  "SRPC_2026-09-28": {
+    "format": "pdf",
+    "modified": "Tue, 13 Oct 2026 14:13:35 GMT",
+    "organization": "SRPC",
+    "period": "28 September 2026 to 04 October 2026",
+    "posted": "2026-10-13",
+    "retrieved": "2026-12-19T08:18:28.311075+00:00",
+    "sha256": "a9392bb31b4e9dd4a34fb7ea8d414786bef769200ac95e8c28ad98b7336732b3",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/10/dsm28sep-04oct26.pdf"
+  },
+  "SRPC_2026-10-05": {
+    "format": "pdf",
+    "modified": "Wed, 21 Oct 2026 12:01:48 GMT",
+    "organization": "SRPC",
+    "period": "05 October 2026 to 11 October 2026",
+    "posted": "2026-10-21",
+    "retrieved": "2026-12-19T08:16:38.185605+00:00",
+    "sha256": "cda2c3be83a763dd1eea40ef03b49d81c3dea157981576e4261e16d5e9ed6b98",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/10/dsm05oct-11oct26.pdf"
+  },
+  "SRPC_2026-10-12": {
+    "format": "pdf",
+    "modified": "Wed, 28 Oct 2026 04:38:26 GMT",
+    "organization": "SRPC",
+    "period": "12 October 2026 to 18 October 2026",
+    "posted": "2026-10-28",
+    "retrieved": "2026-12-19T08:16:36.062913+00:00",
+    "sha256": "908d0b18edcf74471226cb6b4e492d14ff349a9f753d861916850ddedc1353bf",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/10/dsm12oct-18oct26.pdf"
+  },
+  "SRPC_2026-10-19": {
+    "format": "pdf",
+    "modified": "Wed, 04 Nov 2026 13:30:55 GMT",
+    "organization": "SRPC",
+    "period": "19 October 2026 to 25 October 2026",
+    "posted": "2026-11-04",
+    "retrieved": "2026-12-19T08:16:32.684673+00:00",
+    "sha256": "d416e5de888b9e888f5991c6ee819d1d7f0d83c663bb310ddd221a58e70538d7",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/11/dsm19oct-25oct26.pdf"
+  },
+  "SRPC_2026-10-26": {
+    "format": "pdf",
+    "modified": "Tue, 10 Nov 2026 13:51:25 GMT",
+    "organization": "SRPC",
+    "period": "26 October 2026 to 01 November 2026",
+    "posted": "2026-11-10",
+    "retrieved": "2026-12-19T08:16:29.066880+00:00",
+    "sha256": "2883da5e322b2f97deae80fe652503e27b09cab274f7160cae282a1e28136285",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/11/dsm26oct-01nov26.pdf"
+  },
+  "SRPC_2026-11-02": {
+    "format": "pdf",
+    "modified": "Wed, 18 Nov 2026 03:36:38 GMT",
+    "organization": "SRPC",
+    "period": "02 November 2026 to 08 November 2026",
+    "posted": "2026-11-18",
+    "retrieved": "2026-12-19T08:16:26.743870+00:00",
+    "sha256": "4ea26c3d984a4a81ede062b9cd2476c7221fb5c6d4afb8ffe184b7674a4fec7f",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/11/dsm02nov-08nov26.pdf"
+  },
+  "SRPC_2026-11-09": {
+    "format": "pdf",
+    "modified": "Thu, 10 Dec 2026 07:14:54 GMT",
+    "organization": "SRPC",
+    "period": "09 November 2026 to 15 November 2026",
+    "posted": "2026-12-10",
+    "retrieved": "2026-12-19T08:16:23.081271+00:00",
+    "sha256": "0562d8ae7083b98c12d0b25a76e00e3d3b8b39561547dbf26ff56fc89ca529b8",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/dsm09nov-15nov26.pdf"
+  },
+  "SRPC_2026-11-16": {
+    "format": "pdf",
+    "modified": "Thu, 10 Dec 2026 07:42:17 GMT",
+    "organization": "SRPC",
+    "period": "16 November 2026 to 22 November 2026",
+    "posted": "2026-12-10",
+    "retrieved": "2026-12-19T08:16:19.735345+00:00",
+    "sha256": "2f155d64c93697473ab7b1640ae0dafb82865cfb1e75dbeefbb60ea70a0ea7bc",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/dsm16nov-22nov26.pdf"
+  },
+  "SRPC_2026-11-23": {
+    "format": "pdf",
+    "modified": "Thu, 10 Dec 2026 09:43:36 GMT",
+    "organization": "SRPC",
+    "period": "23 November 2026 to 29 November 2026",
+    "posted": "2026-12-10",
+    "retrieved": "2026-12-19T08:16:16.614674+00:00",
+    "sha256": "03b3bb0f0d5504c2dd74e79f04c9aa833f24aa9c105997016131baa37226f841",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/dsm23nov-29nov26.pdf"
+  },
+  "SRPC_2026-11-30": {
+    "format": "pdf",
+    "modified": "Tue, 15 Dec 2026 15:45:41 GMT",
+    "organization": "SRPC",
+    "period": "30 November 2026 to 06 December 2026",
+    "posted": "2026-12-15",
+    "retrieved": "2026-12-19T08:15:57.017780+00:00",
+    "sha256": "9ab0e387c71b3aa78e4506650fdfd35b0ff93c5530edfe406c06873982ee2f73",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/dsm30nov-06dec26.pdf"
+  },
+  "SRPC_blocks": {
+    "format": "zip",
+    "modified": "Tue, 15 Dec 2026 16:22:47 GMT",
+    "organization": "SRPC",
+    "period": "30 November 2026 to 06 December 2026",
+    "posted": "2026-12-15",
+    "retrieved": "2026-12-19T08:16:10.358850+00:00",
+    "sha256": "7dd4afc5d5fb89de7a7d096df8d5a321cf019d2099e71ba2c0ab61da6b088fa5",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/071226.zip"
+  },
+  "SRPC_revision_2026-06-23": {
+    "format": "pdf",
+    "modified": "Wed, 24 Jun 2026 08:42:35 GMT",
+    "organization": "SRPC",
+    "period": "Revised(R2) DSM statements for the period from 28.04.2025 to 31.05.2026",
+    "posted": "2026-06-23",
+    "retrieved": "2026-12-19T08:17:36.320439+00:00",
+    "sha256": "911ac274f614524db581e3f3b48d5b712b029be5f17e989e31e4dc11cb78a3d9",
+    "status": "image bridge reviewed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/06/dsm28apr25-31may26_r2-1.pdf"
+  },
+  "SRPC_revision_2026-12-11": {
+    "format": "pdf",
+    "modified": "Thu, 10 Dec 2026 13:40:16 GMT",
+    "organization": "SRPC",
+    "period": "Revised Weekly Account Statements for the week from 30.03.2026 to 30.08.2026",
+    "posted": "2026-12-11",
+    "retrieved": "2026-12-19T08:16:13.047467+00:00",
+    "sha256": "f01b687233adf2fd2f44e3758dc8832f49ca1455d12af153b8775fa7c6d82504",
+    "status": "parsed",
+    "url": "https://srpc.gov.in/wp-content/uploads/2026/12/rev_30mar-30aug26_allweeklyaccounts.pdf"
+  }
+}

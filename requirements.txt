@@ -1,0 +1,18 @@
+beautifulsoup4==4.15.0
+requests==2.34.2
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+PyMuPDF==1.26.6
+openpyxl==3.1.5
+psycopg[binary]==3.3.10
+pgserver==0.1.4; sys_platform == "linux"
+xlsxwriter==3.2.9
+reportlab==4.4.9
+matplotlib==3.10.8
+pytest==9.2.0
+nbformat==5.10.4
+nbclient==0.11.0
+ipykernel==7.4.0
+jsonschema==4.26.0
+PyYAML==6.0.3

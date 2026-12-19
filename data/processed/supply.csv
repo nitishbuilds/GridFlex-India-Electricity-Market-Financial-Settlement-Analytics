@@ -1,0 +1,217 @@
+month,state,kind,version,need,met,gap,residual,source,page
+2025-01-01,Madhya Pradesh,energy,revised,10124,10108,16,0,CEA_energy_2025-01,1
+2025-01-01,Gujarat,energy,revised,12537,12537,0,0,CEA_energy_2025-01,1
+2025-01-01,Maharashtra,energy,revised,17649,17648,1,0,CEA_energy_2025-01,1
+2025-02-01,Madhya Pradesh,energy,revised,9761,9748,13,0,CEA_energy_2025-02,1
+2025-02-01,Gujarat,energy,revised,12007,12007,0,0,CEA_energy_2025-02,1
+2025-02-01,Maharashtra,energy,revised,16914,16914,0,0,CEA_energy_2025-02,1
+2025-03-01,Madhya Pradesh,energy,revised,9111,9102,10,-1,CEA_energy_2025-03,1
+2025-03-01,Gujarat,energy,revised,13637,13634,3,0,CEA_energy_2025-03,1
+2025-03-01,Maharashtra,energy,revised,19361,19361,0,0,CEA_energy_2025-03,1
+2025-04-01,Madhya Pradesh,energy,revised,9199,9199,0,0,CEA_energy_2025-04,1
+2025-04-01,Gujarat,energy,revised,14834,14834,0,0,CEA_energy_2025-04,1
+2025-04-01,Maharashtra,energy,revised,19769,19769,0,0,CEA_energy_2025-04,1
+2025-05-01,Madhya Pradesh,energy,revised,8525,8523,2,0,CEA_energy_2025-05,1
+2025-05-01,Gujarat,energy,revised,13828,13828,0,0,CEA_energy_2025-05,1
+2025-05-01,Maharashtra,energy,revised,17029,17027,2,0,CEA_energy_2025-05,1
+2025-06-01,Madhya Pradesh,energy,revised,7444,7444,0,0,CEA_energy_2025-06,1
+2025-06-01,Gujarat,energy,revised,13091,13091,0,0,CEA_energy_2025-06,1
+2025-06-01,Maharashtra,energy,revised,15597,15597,0,0,CEA_energy_2025-06,1
+2025-07-01,Madhya Pradesh,energy,revised,7294,7294,0,0,CEA_energy_2025-07,1
+2025-07-01,Gujarat,energy,revised,12522,12522,0,0,CEA_energy_2025-07,1
+2025-07-01,Maharashtra,energy,revised,17772,17772,0,0,CEA_energy_2025-07,1
+2025-08-01,Madhya Pradesh,energy,revised,8051,8051,0,0,CEA_energy_2025-08,1
+2025-08-01,Gujarat,energy,revised,13243,13243,0,0,CEA_energy_2025-08,1
+2025-08-01,Maharashtra,energy,revised,15601,15601,0,0,CEA_energy_2025-08,1
+2025-09-01,Madhya Pradesh,energy,revised,7834,7834,0,0,CEA_energy_2025-09,1
+2025-09-01,Gujarat,energy,revised,13003,13003,0,0,CEA_energy_2025-09,1
+2025-09-01,Maharashtra,energy,revised,15020,15014,6,0,CEA_energy_2025-09,1
+2025-10-01,Madhya Pradesh,energy,revised,7476,7476,0,0,CEA_energy_2025-10,1
+2025-10-01,Gujarat,energy,revised,12065,12065,0,0,CEA_energy_2025-10,1
+2025-10-01,Maharashtra,energy,revised,15399,15399,0,0,CEA_energy_2025-10,1
+2025-11-01,Madhya Pradesh,energy,revised,8499,8499,0,0,CEA_energy_2025-11,1
+2025-11-01,Gujarat,energy,revised,11890,11890,0,0,CEA_energy_2025-11,1
+2025-11-01,Maharashtra,energy,revised,15494,15494,0,0,CEA_energy_2025-11,1
+2025-12-01,Madhya Pradesh,energy,revised,10759,10754,5,0,CEA_energy_2025-12,1
+2025-12-01,Gujarat,energy,revised,12889,12889,0,0,CEA_energy_2025-12,1
+2025-12-01,Maharashtra,energy,revised,17166,17166,0,0,CEA_energy_2025-12,1
+2026-01-01,Madhya Pradesh,energy,revised,10599,10597,2,0,CEA_energy_2026-01,1
+2026-01-01,Gujarat,energy,revised,13088,13088,0,0,CEA_energy_2026-01,1
+2026-01-01,Maharashtra,energy,revised,17544,17544,0,0,CEA_energy_2026-01,1
+2026-02-01,Madhya Pradesh,energy,revised,9211,9209,2,0,CEA_energy_2026-02,1
+2026-02-01,Gujarat,energy,revised,12518,12518,0,0,CEA_energy_2026-02,1
+2026-02-01,Maharashtra,energy,revised,17063,17063,0,0,CEA_energy_2026-02,1
+2026-03-01,Madhya Pradesh,energy,revised,8822,8817,5,0,CEA_energy_2026-03,1
+2026-03-01,Gujarat,energy,revised,13619,13619,0,0,CEA_energy_2026-03,1
+2026-03-01,Maharashtra,energy,revised,19412,19408,4,0,CEA_energy_2026-03,1
+2026-04-01,Madhya Pradesh,energy,revised,8841,8841,0,0,CEA_energy_2026-04,1
+2026-04-01,Gujarat,energy,revised,14049,14049,0,0,CEA_energy_2026-04,1
+2026-04-01,Maharashtra,energy,revised,18933,18923,10,0,CEA_energy_2026-04,1
+2026-06-01,Madhya Pradesh,energy,revised,8429,8419,10,0,CEA_energy_2026-06,1
+2026-06-01,Gujarat,energy,revised,16225,16204,21,0,CEA_energy_2026-06,1
+2026-06-01,Maharashtra,energy,revised,18552,18531,21,0,CEA_energy_2026-06,1
+2026-07-01,Madhya Pradesh,energy,revised,8501,8501,0,0,CEA_energy_2026-07,1
+2026-07-01,Gujarat,energy,revised,14415,14415,0,0,CEA_energy_2026-07,1
+2026-07-01,Maharashtra,energy,revised,16723,16716,7,0,CEA_energy_2026-07,1
+2026-08-01,Madhya Pradesh,energy,revised,8107,8107,0,0,CEA_energy_2026-08,1
+2026-08-01,Gujarat,energy,revised,14767,14758,9,0,CEA_energy_2026-08,1
+2026-08-01,Maharashtra,energy,revised,16448,16427,21,0,CEA_energy_2026-08,1
+2026-09-01,Madhya Pradesh,energy,revised,7919,7919,0,0,CEA_energy_2026-09,1
+2026-09-01,Gujarat,energy,revised,14488,14488,0,0,CEA_energy_2026-09,1
+2026-09-01,Maharashtra,energy,revised,18222,18179,43,0,CEA_energy_2026-09,1
+2026-10-01,Madhya Pradesh,energy,revised,10153,10153,0,0,CEA_energy_2026-10,1
+2026-10-01,Gujarat,energy,revised,16475,16422,53,0,CEA_energy_2026-10,1
+2026-10-01,Maharashtra,energy,revised,20272,20245,27,0,CEA_energy_2026-10,1
+2026-11-01,Madhya Pradesh,energy,provisional,10566,10566,0,0,CEA_energy_2026-11,1
+2026-11-01,Gujarat,energy,provisional,13063,13063,0,0,CEA_energy_2026-11,1
+2026-11-01,Maharashtra,energy,provisional,17219,17219,0,0,CEA_energy_2026-11,1
+2025-01-01,Madhya Pradesh,peak,revised,18593,18580,13,0,CEA_peak_2025-01,1
+2025-01-01,Gujarat,peak,revised,23929,23929,0,0,CEA_peak_2025-01,1
+2025-01-01,Maharashtra,peak,revised,29836,29826,10,0,CEA_peak_2025-01,1
+2025-02-01,Madhya Pradesh,peak,revised,18596,18596,0,0,CEA_peak_2025-02,1
+2025-02-01,Gujarat,peak,revised,23780,23780,0,0,CEA_peak_2025-02,1
+2025-02-01,Maharashtra,peak,revised,30151,30151,0,0,CEA_peak_2025-02,1
+2025-03-01,Madhya Pradesh,peak,revised,16622,16622,0,0,CEA_peak_2025-03,1
+2025-03-01,Gujarat,peak,revised,24395,24378,17,0,CEA_peak_2025-03,1
+2025-03-01,Maharashtra,peak,revised,30675,30675,0,0,CEA_peak_2025-03,1
+2025-04-01,Madhya Pradesh,peak,revised,14527,14486,41,0,CEA_peak_2025-04,1
+2025-04-01,Gujarat,peak,revised,26430,26421,9,0,CEA_peak_2025-04,1
+2025-04-01,Maharashtra,peak,revised,30659,30659,0,0,CEA_peak_2025-04,1
+2025-05-01,Madhya Pradesh,peak,revised,13844,13844,0,0,CEA_peak_2025-05,1
+2025-05-01,Gujarat,peak,revised,25699,25681,18,0,CEA_peak_2025-05,1
+2025-05-01,Maharashtra,peak,revised,29124,29124,0,0,CEA_peak_2025-05,1
+2025-06-01,Madhya Pradesh,peak,revised,12733,12733,0,0,CEA_peak_2025-06,1
+2025-06-01,Gujarat,peak,revised,26457,26457,0,0,CEA_peak_2025-06,1
+2025-06-01,Maharashtra,peak,revised,25604,25604,0,0,CEA_peak_2025-06,1
+2025-07-01,Madhya Pradesh,peak,revised,12584,12584,0,0,CEA_peak_2025-07,1
+2025-07-01,Gujarat,peak,revised,20751,20751,0,0,CEA_peak_2025-07,1
+2025-07-01,Maharashtra,peak,revised,26426,26426,0,0,CEA_peak_2025-07,1
+2025-08-01,Madhya Pradesh,peak,revised,12869,12869,0,0,CEA_peak_2025-08,1
+2025-08-01,Gujarat,peak,revised,25059,24998,61,0,CEA_peak_2025-08,1
+2025-08-01,Maharashtra,peak,revised,26890,26731,159,0,CEA_peak_2025-08,1
+2025-09-01,Madhya Pradesh,peak,revised,13116,13116,0,0,CEA_peak_2025-09,1
+2025-09-01,Gujarat,peak,revised,24291,24274,17,0,CEA_peak_2025-09,1
+2025-09-01,Maharashtra,peak,revised,26267,26267,0,0,CEA_peak_2025-09,1
+2025-10-01,Madhya Pradesh,peak,revised,13518,13518,0,0,CEA_peak_2025-10,1
+2025-10-01,Gujarat,peak,revised,21822,21822,0,0,CEA_peak_2025-10,1
+2025-10-01,Maharashtra,peak,revised,27286,27286,0,0,CEA_peak_2025-10,1
+2025-11-01,Madhya Pradesh,peak,revised,18323,18323,0,0,CEA_peak_2025-11,1
+2025-11-01,Gujarat,peak,revised,23296,23296,0,0,CEA_peak_2025-11,1
+2025-11-01,Maharashtra,peak,revised,27345,27326,19,0,CEA_peak_2025-11,1
+2025-12-01,Madhya Pradesh,peak,revised,19849,19849,0,0,CEA_peak_2025-12,1
+2025-12-01,Gujarat,peak,revised,24369,24369,0,0,CEA_peak_2025-12,1
+2025-12-01,Maharashtra,peak,revised,28605,28605,0,0,CEA_peak_2025-12,1
+2026-01-01,Madhya Pradesh,peak,revised,19902,19895,7,0,CEA_peak_2026-01,1
+2026-01-01,Gujarat,peak,revised,25495,25495,0,0,CEA_peak_2026-01,1
+2026-01-01,Maharashtra,peak,revised,30782,30782,0,0,CEA_peak_2026-01,1
+2026-02-01,Madhya Pradesh,peak,revised,19221,19187,34,0,CEA_peak_2026-02,1
+2026-02-01,Gujarat,peak,revised,24764,24764,0,0,CEA_peak_2026-02,1
+2026-02-01,Maharashtra,peak,revised,30630,30630,0,0,CEA_peak_2026-02,1
+2026-03-01,Madhya Pradesh,peak,revised,16965,16953,12,0,CEA_peak_2026-03,1
+2026-03-01,Gujarat,peak,revised,23843,23843,0,0,CEA_peak_2026-03,1
+2026-03-01,Maharashtra,peak,revised,31128,31128,0,0,CEA_peak_2026-03,1
+2026-04-01,Madhya Pradesh,peak,revised,14375,14375,0,0,CEA_peak_2026-04,1
+2026-04-01,Gujarat,peak,revised,25795,25786,9,0,CEA_peak_2026-04,1
+2026-04-01,Maharashtra,peak,revised,32161,32161,0,0,CEA_peak_2026-04,1
+2026-05-01,Madhya Pradesh,peak,revised,15519,15492,27,0,CEA_peak_2026-05,1
+2026-05-01,Gujarat,peak,revised,26455,26418,37,0,CEA_peak_2026-05,1
+2026-05-01,Maharashtra,peak,revised,32430,32317,113,0,CEA_peak_2026-05,1
+2026-06-01,Madhya Pradesh,peak,revised,13441,13432,9,0,CEA_peak_2026-06,1
+2026-06-01,Gujarat,peak,revised,28853,28833,20,0,CEA_peak_2026-06,1
+2026-06-01,Maharashtra,peak,revised,31273,31273,0,0,CEA_peak_2026-06,1
+2026-07-01,Madhya Pradesh,peak,revised,13818,13818,0,0,CEA_peak_2026-07,1
+2026-07-01,Gujarat,peak,revised,25611,25611,0,0,CEA_peak_2026-07,1
+2026-07-01,Maharashtra,peak,revised,28861,28750,111,0,CEA_peak_2026-07,1
+2026-08-01,Madhya Pradesh,peak,revised,13390,13390,0,0,CEA_peak_2026-08,1
+2026-08-01,Gujarat,peak,revised,28400,28390,10,0,CEA_peak_2026-08,1
+2026-08-01,Maharashtra,peak,revised,29497,29477,20,0,CEA_peak_2026-08,1
+2026-09-01,Madhya Pradesh,peak,revised,13818,13818,0,0,CEA_peak_2026-09,1
+2026-09-01,Gujarat,peak,revised,29601,29601,0,0,CEA_peak_2026-09,1
+2026-09-01,Maharashtra,peak,revised,30725,30725,0,0,CEA_peak_2026-09,1
+2026-10-01,Madhya Pradesh,peak,revised,17671,17671,0,0,CEA_peak_2026-10,1
+2026-10-01,Gujarat,peak,revised,29822,29822,0,0,CEA_peak_2026-10,1
+2026-10-01,Maharashtra,peak,revised,33063,33051,12,0,CEA_peak_2026-10,1
+2026-11-01,Madhya Pradesh,peak,provisional,20314,20314,0,0,CEA_peak_2026-11,1
+2026-11-01,Gujarat,peak,provisional,27412,27412,0,0,CEA_peak_2026-11,1
+2026-11-01,Maharashtra,peak,provisional,30941,30941,0,0,CEA_peak_2026-11,1
+2025-10-01,Madhya Pradesh,energy,provisional,7466,7466,0,0,CEA_summary_2025-10,36
+2025-10-01,Gujarat,energy,provisional,12210,12210,0,0,CEA_summary_2025-10,36
+2025-10-01,Maharashtra,energy,provisional,16206,16206,0,0,CEA_summary_2025-10,36
+2025-10-01,Madhya Pradesh,peak,provisional,13518,13518,0,0,CEA_summary_2025-10,37
+2025-10-01,Gujarat,peak,provisional,21822,21822,0,0,CEA_summary_2025-10,37
+2025-10-01,Maharashtra,peak,provisional,27286,27286,0,0,CEA_summary_2025-10,37
+2025-11-01,Madhya Pradesh,energy,provisional,8441,8441,0,0,CEA_summary_2025-11,36
+2025-11-01,Gujarat,energy,provisional,12143,12143,0,0,CEA_summary_2025-11,36
+2025-11-01,Maharashtra,energy,provisional,15905,15905,0,0,CEA_summary_2025-11,36
+2025-11-01,Madhya Pradesh,peak,provisional,18323,18323,0,0,CEA_summary_2025-11,37
+2025-11-01,Gujarat,peak,provisional,23296,23296,0,0,CEA_summary_2025-11,37
+2025-11-01,Maharashtra,peak,provisional,27326,27326,0,0,CEA_summary_2025-11,37
+2025-12-01,Madhya Pradesh,energy,provisional,10703,10698,5,0,CEA_summary_2025-12,36
+2025-12-01,Gujarat,energy,provisional,13591,13591,0,0,CEA_summary_2025-12,36
+2025-12-01,Maharashtra,energy,provisional,17657,17657,0,0,CEA_summary_2025-12,36
+2025-12-01,Madhya Pradesh,peak,provisional,19851,19851,0,0,CEA_summary_2025-12,37
+2025-12-01,Gujarat,peak,provisional,24369,24369,0,0,CEA_summary_2025-12,37
+2025-12-01,Maharashtra,peak,provisional,28605,28605,0,0,CEA_summary_2025-12,37
+2026-01-01,Madhya Pradesh,energy,provisional,10539,10538,1,0,CEA_summary_2026-01,36
+2026-01-01,Gujarat,energy,provisional,13340,13340,0,0,CEA_summary_2026-01,36
+2026-01-01,Maharashtra,energy,provisional,18338,18338,0,0,CEA_summary_2026-01,36
+2026-01-01,Madhya Pradesh,peak,provisional,19895,19895,0,0,CEA_summary_2026-01,37
+2026-01-01,Gujarat,peak,provisional,25495,25495,0,0,CEA_summary_2026-01,37
+2026-01-01,Maharashtra,peak,provisional,30782,30782,0,0,CEA_summary_2026-01,37
+2026-02-01,Madhya Pradesh,energy,provisional,9143,9142,1,0,CEA_summary_2026-02,36
+2026-02-01,Gujarat,energy,provisional,12785,12785,0,0,CEA_summary_2026-02,36
+2026-02-01,Maharashtra,energy,provisional,17585,17585,0,0,CEA_summary_2026-02,36
+2026-02-01,Madhya Pradesh,peak,provisional,19187,19187,0,0,CEA_summary_2026-02,37
+2026-02-01,Gujarat,peak,provisional,24764,24764,0,0,CEA_summary_2026-02,37
+2026-02-01,Maharashtra,peak,provisional,30630,30630,0,0,CEA_summary_2026-02,37
+2026-03-01,Madhya Pradesh,energy,provisional,8791,8786,5,0,CEA_summary_2026-03,38
+2026-03-01,Gujarat,energy,provisional,13920,13920,0,0,CEA_summary_2026-03,38
+2026-03-01,Maharashtra,energy,provisional,20107,20102,5,0,CEA_summary_2026-03,38
+2026-03-01,Madhya Pradesh,peak,provisional,16953,16953,0,0,CEA_summary_2026-03,39
+2026-03-01,Gujarat,peak,provisional,23843,23843,0,0,CEA_summary_2026-03,39
+2026-03-01,Maharashtra,peak,provisional,32419,32419,0,0,CEA_summary_2026-03,39
+2026-04-01,Madhya Pradesh,energy,provisional,8770,8770,0,0,CEA_summary_2026-04,37
+2026-04-01,Gujarat,energy,provisional,14338,14338,0,0,CEA_summary_2026-04,37
+2026-04-01,Maharashtra,energy,provisional,19737,19728,9,0,CEA_summary_2026-04,37
+2026-04-01,Madhya Pradesh,peak,provisional,14375,14375,0,0,CEA_summary_2026-04,38
+2026-04-01,Gujarat,peak,provisional,25786,25786,0,0,CEA_summary_2026-04,38
+2026-04-01,Maharashtra,peak,provisional,32161,32161,0,0,CEA_summary_2026-04,38
+2026-05-01,Madhya Pradesh,energy,provisional,9601,9601,0,0,CEA_summary_2026-05,37
+2026-05-01,Gujarat,energy,provisional,15983,15983,0,0,CEA_summary_2026-05,37
+2026-05-01,Maharashtra,energy,provisional,20959,20940,19,0,CEA_summary_2026-05,37
+2026-05-01,Madhya Pradesh,peak,provisional,15471,15471,0,0,CEA_summary_2026-05,38
+2026-05-01,Gujarat,peak,provisional,26622,26622,0,0,CEA_summary_2026-05,38
+2026-05-01,Maharashtra,peak,provisional,32317,32317,0,0,CEA_summary_2026-05,38
+2026-05-01,Madhya Pradesh,energy,revised,9670,9643,27,0,CEA_summary_2026-05,39
+2026-05-01,Gujarat,energy,revised,15519,15482,37,0,CEA_summary_2026-05,39
+2026-05-01,Maharashtra,energy,revised,20235,20102,133,0,CEA_summary_2026-05,39
+2026-06-01,Madhya Pradesh,energy,provisional,8400,8400,0,0,CEA_summary_2026-06,37
+2026-06-01,Gujarat,energy,provisional,16543,16543,0,0,CEA_summary_2026-06,37
+2026-06-01,Maharashtra,energy,provisional,19371,19349,22,0,CEA_summary_2026-06,37
+2026-06-01,Madhya Pradesh,peak,provisional,13439,13439,0,0,CEA_summary_2026-06,38
+2026-06-01,Gujarat,peak,provisional,28833,28833,0,0,CEA_summary_2026-06,38
+2026-06-01,Maharashtra,peak,provisional,31273,31273,0,0,CEA_summary_2026-06,38
+2026-07-01,Madhya Pradesh,energy,provisional,8464,8464,0,0,CEA_summary_2026-07,38
+2026-07-01,Gujarat,energy,provisional,14678,14678,0,0,CEA_summary_2026-07,38
+2026-07-01,Maharashtra,energy,provisional,17451,17444,7,0,CEA_summary_2026-07,38
+2026-07-01,Madhya Pradesh,peak,provisional,13818,13818,0,0,CEA_summary_2026-07,39
+2026-07-01,Gujarat,peak,provisional,25611,25611,0,0,CEA_summary_2026-07,39
+2026-07-01,Maharashtra,peak,provisional,28861,28750,111,0,CEA_summary_2026-07,39
+2026-08-01,Madhya Pradesh,energy,provisional,8169,8169,0,0,CEA_summary_2026-08,37
+2026-08-01,Gujarat,energy,provisional,14834,14834,0,0,CEA_summary_2026-08,37
+2026-08-01,Maharashtra,energy,provisional,17682,17681,1,0,CEA_summary_2026-08,37
+2026-08-01,Madhya Pradesh,peak,provisional,13390,13390,0,0,CEA_summary_2026-08,38
+2026-08-01,Gujarat,peak,provisional,28390,28390,0,0,CEA_summary_2026-08,38
+2026-08-01,Maharashtra,peak,provisional,29477,29477,0,0,CEA_summary_2026-08,38
+2026-09-01,Madhya Pradesh,energy,provisional,7855,7855,0,0,CEA_summary_2026-09,37
+2026-09-01,Gujarat,energy,provisional,14798,14778,20,0,CEA_summary_2026-09,37
+2026-09-01,Maharashtra,energy,provisional,18311,18268,43,0,CEA_summary_2026-09,37
+2026-09-01,Madhya Pradesh,peak,provisional,13818,13818,0,0,CEA_summary_2026-09,38
+2026-09-01,Gujarat,peak,provisional,29601,29601,0,0,CEA_summary_2026-09,38
+2026-09-01,Maharashtra,peak,provisional,30725,30725,0,0,CEA_summary_2026-09,38
+2026-10-01,Madhya Pradesh,energy,provisional,10085,10085,0,0,CEA_summary_2026-10,37
+2026-10-01,Gujarat,energy,provisional,16324,16271,53,0,CEA_summary_2026-10,37
+2026-10-01,Maharashtra,energy,provisional,20372,20356,16,0,CEA_summary_2026-10,37
+2026-10-01,Madhya Pradesh,peak,provisional,17671,17671,0,0,CEA_summary_2026-10,38
+2026-10-01,Gujarat,peak,provisional,29822,29822,0,0,CEA_summary_2026-10,38
+2026-10-01,Maharashtra,peak,provisional,33625,33625,0,0,CEA_summary_2026-10,38
