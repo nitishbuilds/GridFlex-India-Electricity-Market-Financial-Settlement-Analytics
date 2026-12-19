@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "bcceb72d3fa186f5f375",
   "position": {
-    "x": 952,
-    "y": 276,
-    "width": 624,
-    "height": 296,
+    "x": 24,
+    "y": 324,
+    "width": 813,
+    "height": 255,
     "z": 13,
     "tabOrder": 13
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -53,10 +53,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Hour"
+                      "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Interval coverage"
+                  "Property": "Schedule title"
                 }
               }
             },
@@ -105,6 +105,24 @@
                 "color": {
                   "expr": {
                     "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dispatch.Scheduled MU"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
                       "Value": "'#1556A4'"
                     }
                   }
@@ -113,7 +131,7 @@
             }
           },
           "selector": {
-            "metadata": "Hour.Interval WAPE"
+            "metadata": "Dispatch.Actual MU"
           }
         }
       ],
@@ -123,7 +141,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -140,6 +158,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -154,10 +190,28 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
                 }
               }
             }
@@ -174,17 +228,118 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E4E2'"
+                    }
+                  }
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "selector": {
+            "metadata": "Dispatch.Scheduled MU"
+          },
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Dispatch.Actual MU"
+          },
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }
@@ -201,14 +356,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Hour"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "hour"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "Hour.hour",
-              "nativeQueryRef": "IST hour"
+              "queryRef": "Calendar.Date",
+              "nativeQueryRef": "Date",
+              "displayName": "Date"
             }
           ]
         },
@@ -219,14 +375,30 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Hour"
+                      "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Interval WAPE"
+                  "Property": "Scheduled MU"
                 }
               },
-              "queryRef": "Hour.Interval WAPE",
-              "nativeQueryRef": "Interval WAPE"
+              "queryRef": "Dispatch.Scheduled MU",
+              "nativeQueryRef": "Scheduled MU",
+              "displayName": "Scheduled (MU)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Actual MU"
+                }
+              },
+              "queryRef": "Dispatch.Actual MU",
+              "nativeQueryRef": "Actual MU",
+              "displayName": "Actual (MU)"
             }
           ]
         },
@@ -237,14 +409,75 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Hour"
+                      "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Interval MWh"
+                  "Property": "Variance MWh"
                 }
               },
-              "queryRef": "Hour.Interval MWh",
-              "nativeQueryRef": "Interval MWh"
+              "queryRef": "Dispatch.Variance MWh",
+              "nativeQueryRef": "Variance MWh",
+              "displayName": "Variance (MWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Absolute MWh"
+                }
+              },
+              "queryRef": "Dispatch.Absolute MWh",
+              "nativeQueryRef": "Absolute MWh",
+              "displayName": "Absolute Error (MWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Daily WAPE"
+                }
+              },
+              "queryRef": "Dispatch.Daily WAPE",
+              "nativeQueryRef": "Daily WAPE",
+              "displayName": "Daily WAPE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Gross INR per MWh"
+                }
+              },
+              "queryRef": "Dispatch.Gross INR per MWh",
+              "nativeQueryRef": "Gross INR per MWh",
+              "displayName": "Gross (\u20b9/MWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Concentration"
+                }
+              },
+              "queryRef": "Dispatch.Concentration",
+              "nativeQueryRef": "Concentration",
+              "displayName": "Concentration"
             }
           ]
         }
@@ -256,10 +489,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Hour"
+                    "Entity": "Calendar"
                   }
                 },
-                "Property": "hour"
+                "Property": "Date"
               }
             },
             "direction": "Ascending"

@@ -3,9 +3,9 @@
   "name": "a69085f4840d46f93ee1",
   "position": {
     "x": 1272,
-    "y": 161,
-    "width": 302,
-    "height": 100,
+    "y": 154,
+    "width": 304,
+    "height": 94,
     "z": 10,
     "tabOrder": 10
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net change \u00b7 \u20b9 Cr'"
+                  "Value": "'Net change (\u20b9 Cr)'"
                 }
               }
             },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,14 +98,28 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             },
@@ -158,7 +172,8 @@
                 }
               },
               "queryRef": "Audit.Revision Cr",
-              "nativeQueryRef": "Revision Cr"
+              "nativeQueryRef": "Revision Cr",
+              "displayName": "Change (\u20b9 Cr)"
             }
           ]
         }

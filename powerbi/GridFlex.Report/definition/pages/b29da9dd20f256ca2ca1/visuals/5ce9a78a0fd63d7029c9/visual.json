@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "5ce9a78a0fd63d7029c9",
   "position": {
-    "x": 1062,
+    "x": 1066,
     "y": 66,
-    "width": 246,
-    "height": 84,
+    "width": 250,
+    "height": 82,
     "z": 4,
     "tabOrder": 4
   },
@@ -118,6 +118,30 @@
           }
         }
       ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2126'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "selection": [
         {
           "properties": {
@@ -155,7 +179,8 @@
                 }
               },
               "queryRef": "Settlement.Monday",
-              "nativeQueryRef": "Week of"
+              "nativeQueryRef": "Monday",
+              "displayName": "Week of"
             }
           ]
         }

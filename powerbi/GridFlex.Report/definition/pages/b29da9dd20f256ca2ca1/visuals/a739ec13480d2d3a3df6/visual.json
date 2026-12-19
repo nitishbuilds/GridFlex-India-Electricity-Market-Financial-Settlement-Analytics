@@ -47,7 +47,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "03    Does the weekly account reconcile?",
+                    "value": "03    Weekly reconciliation",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "21pt",

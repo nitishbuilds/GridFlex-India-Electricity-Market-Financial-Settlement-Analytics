@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "b8153c265f9b8da5cc0b",
   "position": {
-    "x": 24,
-    "y": 586,
-    "width": 677,
-    "height": 294,
+    "x": 853,
+    "y": 324,
+    "width": 723,
+    "height": 255,
     "z": 14,
     "tabOrder": 14
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -50,8 +50,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Daily absolute deviation  /  MWh'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Hour"
+                    }
+                  },
+                  "Property": "Interval coverage"
                 }
               }
             },
@@ -108,7 +113,7 @@
             }
           },
           "selector": {
-            "metadata": "Dispatch.Absolute MWh"
+            "metadata": "Hour.Interval WAPE"
           }
         }
       ],
@@ -135,6 +140,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -149,10 +172,35 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
                 }
               }
             }
@@ -169,17 +217,46 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E4E2'"
+                    }
+                  }
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             }
@@ -196,14 +273,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendar"
+                      "Entity": "Hour"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "hour"
                 }
               },
-              "queryRef": "Calendar.Date",
-              "nativeQueryRef": "Date"
+              "queryRef": "Hour.hour",
+              "nativeQueryRef": "hour",
+              "displayName": "Hour (IST)"
             }
           ]
         },
@@ -214,14 +292,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dispatch"
+                      "Entity": "Hour"
                     }
                   },
-                  "Property": "Absolute MWh"
+                  "Property": "Interval WAPE"
                 }
               },
-              "queryRef": "Dispatch.Absolute MWh",
-              "nativeQueryRef": "Absolute MWh"
+              "queryRef": "Hour.Interval WAPE",
+              "nativeQueryRef": "Interval WAPE",
+              "displayName": "Interval WAPE"
             }
           ]
         },
@@ -232,28 +311,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dispatch"
+                      "Entity": "Hour"
                     }
                   },
-                  "Property": "Original daily net Cr"
+                  "Property": "Interval MWh"
                 }
               },
-              "queryRef": "Dispatch.Original daily net Cr",
-              "nativeQueryRef": "Original daily net Cr"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Rolling net Cr"
-                }
-              },
-              "queryRef": "Dispatch.Rolling net Cr",
-              "nativeQueryRef": "Rolling net Cr"
+              "queryRef": "Hour.Interval MWh",
+              "nativeQueryRef": "Interval MWh",
+              "displayName": "Interval Error (MWh)"
             }
           ]
         }
@@ -265,10 +331,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendar"
+                    "Entity": "Hour"
                   }
                 },
-                "Property": "Date"
+                "Property": "hour"
               }
             },
             "direction": "Ascending"

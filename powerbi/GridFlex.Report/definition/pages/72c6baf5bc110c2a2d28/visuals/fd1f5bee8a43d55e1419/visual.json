@@ -3,14 +3,14 @@
   "name": "fd1f5bee8a43d55e1419",
   "position": {
     "x": 24,
-    "y": 276,
-    "width": 565,
-    "height": 278,
+    "y": 256,
+    "width": 1552,
+    "height": 54,
     "z": 12,
     "tabOrder": 12
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "card",
     "visualContainerObjects": {
       "background": [
         {
@@ -18,7 +18,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF0F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -37,33 +55,16 @@
             }
           }
         }
-      ],
-      "title": [
+      ]
+    },
+    "objects": {
+      "labels": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Market title"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
@@ -74,7 +75,7 @@
                 }
               }
             },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
@@ -84,107 +85,30 @@
                   }
                 }
               }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
             }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1556A4'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "West.DSM intensity"
           }
         }
       ],
-      "legend": [
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -194,25 +118,7 @@
     },
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "state"
-                }
-              },
-              "queryRef": "West.state",
-              "nativeQueryRef": "State"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -222,63 +128,15 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "DSM intensity"
+                  "Property": "Market coverage"
                 }
               },
-              "queryRef": "West.DSM intensity",
-              "nativeQueryRef": "DSM intensity"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Gross DSM MU"
-                }
-              },
-              "queryRef": "West.Gross DSM MU",
-              "nativeQueryRef": "Gross DSM MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Matched supply MU"
-                }
-              },
-              "queryRef": "West.Matched supply MU",
-              "nativeQueryRef": "Matched supply MU"
+              "queryRef": "West.Market coverage",
+              "nativeQueryRef": "Market coverage",
+              "displayName": "Market coverage"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "West"
-                  }
-                },
-                "Property": "DSM intensity"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true

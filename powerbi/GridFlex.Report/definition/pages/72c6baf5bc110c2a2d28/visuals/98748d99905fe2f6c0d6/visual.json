@@ -47,7 +47,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "05    DSM intensity against supply",
+                    "value": "05    Deviation intensity and supply",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "21pt",

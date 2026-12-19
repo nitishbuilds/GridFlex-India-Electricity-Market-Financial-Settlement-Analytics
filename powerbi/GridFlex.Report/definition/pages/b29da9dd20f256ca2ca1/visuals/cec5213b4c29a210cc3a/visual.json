@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "cec5213b4c29a210cc3a",
   "position": {
-    "x": 24,
-    "y": 548,
-    "width": 1550,
-    "height": 330,
+    "x": 700,
+    "y": 324,
+    "width": 876,
+    "height": 262,
     "z": 13,
     "tabOrder": 13
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Settlement detail   /   calculated debit \u2212 credit + adjustment versus original   \u00b7   difference in rupees'"
+                  "Value": "'Checks by buyer   /   Each week is tested separately'"
                 }
               }
             },
@@ -123,7 +123,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "4D"
                 }
               }
             }
@@ -133,6 +133,13 @@
       "columnHeaders": [
         {
           "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -156,9 +163,23 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FCFBF7'"
+                      "Value": "'#E9ECEA'"
                     }
                   }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -168,6 +189,13 @@
       "values": [
         {
           "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -183,6 +211,516 @@
                       "Value": "'#1B2126'"
                     }
                   }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2126'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F6F7F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2126'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E9EFF6'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "selector": {
+            "metadata": "Buyer.State"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "147D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Balances"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Passed"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Failures"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Pass rate"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "104D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Max error INR"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "166D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Tolerance INR"
+          },
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "107D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "selector": {
+            "metadata": "Buyer.State"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Balances"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Passed"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Failures"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Audit"
+                        }
+                      },
+                      "Property": "Control ink"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Pass rate"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Max error INR"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Audit"
+                        }
+                      },
+                      "Property": "Control ink"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "metadata": "Audit.Tolerance INR"
+          },
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleValues": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -206,21 +744,8 @@
                 }
               },
               "queryRef": "Buyer.State",
-              "nativeQueryRef": "State"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Settlement"
-                    }
-                  },
-                  "Property": "Monday"
-                }
-              },
-              "queryRef": "Settlement.Monday",
-              "nativeQueryRef": "Week of"
+              "nativeQueryRef": "State",
+              "displayName": "Buyer"
             },
             {
               "field": {
@@ -230,11 +755,12 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Gross debit Cr"
+                  "Property": "Balances"
                 }
               },
-              "queryRef": "Audit.Gross debit Cr",
-              "nativeQueryRef": "Gross debit Cr"
+              "queryRef": "Audit.Balances",
+              "nativeQueryRef": "Balances",
+              "displayName": "Balances"
             },
             {
               "field": {
@@ -244,11 +770,12 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Gross credit Cr"
+                  "Property": "Passed"
                 }
               },
-              "queryRef": "Audit.Gross credit Cr",
-              "nativeQueryRef": "Gross credit Cr"
+              "queryRef": "Audit.Passed",
+              "nativeQueryRef": "Passed",
+              "displayName": "Passed"
             },
             {
               "field": {
@@ -258,11 +785,12 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Adjustments Cr"
+                  "Property": "Failures"
                 }
               },
-              "queryRef": "Audit.Adjustments Cr",
-              "nativeQueryRef": "Adjustments Cr"
+              "queryRef": "Audit.Failures",
+              "nativeQueryRef": "Failures",
+              "displayName": "Failures"
             },
             {
               "field": {
@@ -272,39 +800,12 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Calculated Cr"
+                  "Property": "Pass rate"
                 }
               },
-              "queryRef": "Audit.Calculated Cr",
-              "nativeQueryRef": "Calculated Cr"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Original Cr"
-                }
-              },
-              "queryRef": "Audit.Original Cr",
-              "nativeQueryRef": "Original Cr"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Difference INR"
-                }
-              },
-              "queryRef": "Audit.Difference INR",
-              "nativeQueryRef": "Difference INR"
+              "queryRef": "Audit.Pass rate",
+              "nativeQueryRef": "Pass rate",
+              "displayName": "Pass Rate"
             },
             {
               "field": {
@@ -318,21 +819,23 @@
                 }
               },
               "queryRef": "Audit.Max error INR",
-              "nativeQueryRef": "Max error INR"
+              "nativeQueryRef": "Max error INR",
+              "displayName": "Maximum Residual (\u20b9)"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "control"
+                  "Property": "Tolerance INR"
                 }
               },
-              "queryRef": "Audit.control",
-              "nativeQueryRef": "Control"
+              "queryRef": "Audit.Tolerance INR",
+              "nativeQueryRef": "Tolerance INR",
+              "displayName": "Limit (\u20b9)"
             }
           ]
         }

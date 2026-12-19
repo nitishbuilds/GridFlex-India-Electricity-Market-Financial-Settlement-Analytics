@@ -303,7 +303,7 @@ def metrics():
             ),
             ("Difference INR", "SUM(Audit[difference])", signed),
             ("Max error INR", "MAXX(Audit,ABS(Audit[difference]))", money),
-            ("Tolerance INR", str(TOLERANCE), "0.000"),
+            ("Tolerance INR", f"IF([Balances]>0,{TOLERANCE})", "0.000"),
             ("Passed", count("ABS(Audit[difference])<=[Tolerance INR]"), num),
             ("Failures", "[Balances]-[Passed]", num),
             ("Pass rate", "DIVIDE([Passed],[Balances])", pct),
@@ -358,7 +358,7 @@ def metrics():
             ("Control ink", f'IF([Failures]>0,"{RUST}","{BLUE}")', None),
             (
                 "Reversal direction",
-                'IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Pay → Receive",[To payable]>0,"Receive → Pay"))',
+                'IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Payable → Receivable",[To payable]>0,"Receivable → Payable"))',
                 None,
             ),
             (
@@ -501,7 +501,7 @@ def metrics():
             ("Requirement MU", "SUM(West[required_mu])", num),
             ("Shortage MU", "SUM(West[shortage_mu])", num),
             ("Shortage rate", "DIVIDE([Shortage MU],[Requirement MU])", pct),
-            # Use the identical availability predicate for all three matched denominators.
+            # Use the identical availability predicate for each matched sum.
             (
                 "Matched shortage MU",
                 "SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[shortage_mu])",
@@ -601,28 +601,156 @@ def props(**items):
     return [{"properties": items}]
 
 
+# PBIR uses displayName for visible captions. nativeQueryRef identifies a calculation.
+CAPTIONS = {
+    "Audit.balance": "Buyer and Settlement Week",
+    "Audit.revision_status": "Revision Status",
+    "Audit.control": "Reconciliation Status",
+    "Settlement.Monday": "Week of",
+    "MarketMonth.Period": "Report Month",
+    "Sensitivity.ReductionPct": "Reduction (%)",
+    "Hour.hour": "Hour (IST)",
+    "Buyer.State": "Buyer",
+    "West.state": "State",
+    "West.status": "Supply Status",
+    "Gross debit Cr": "Debit (₹ Cr)",
+    "Gross credit Cr": "Credit (₹ Cr)",
+    "Adjustments Cr": "Adjustment (₹ Cr)",
+    "Calculated Cr": "Calculated (₹ Cr)",
+    "Original Cr": "Original (₹ Cr)",
+    "Latest Cr": "Latest (₹ Cr)",
+    "Revision Cr": "Change (₹ Cr)",
+    "Absolute movement Cr": "Absolute Change (₹ Cr)",
+    "Payable Cr": "Payable (₹ Cr)",
+    "Receivable Cr": "Receivable (₹ Cr)",
+    "Buyer share": "Absolute Share",
+    "Revision rate": "Revision Rate",
+    "Max error INR": "Maximum Residual (₹)",
+    "Difference INR": "Residual (₹)",
+    "Tolerance INR": "Limit (₹)",
+    "Pass rate": "Pass Rate",
+    "Flip original Cr": "Original (₹ Cr)",
+    "Flip latest Cr": "Latest (₹ Cr)",
+    "Reversal direction": "Direction",
+    "Reversal size Cr": "Size (₹ Cr)",
+    "Receivable endpoint": "Receivable",
+    "Payable endpoint": "Payable",
+    "Revision increase Cr": "Increase",
+    "Revision decrease Cr": "Decrease",
+    "Scheduled MU": "Scheduled (MU)",
+    "Actual MU": "Actual (MU)",
+    "Variance MWh": "Variance (MWh)",
+    "Absolute MWh": "Absolute Error (MWh)",
+    "Above schedule MWh": "Above Schedule",
+    "Below schedule MWh": "Below Schedule",
+    "Over share": "Above Schedule",
+    "Under share": "Below Schedule",
+    "Max error MWh": "Largest Error (MWh)",
+    "Daily SD MWh": "Daily SD (MWh)",
+    "Interval MWh": "Interval Error (MWh)",
+    "Original daily net Cr": "Daily Net (₹ Cr)",
+    "Rolling net Cr": "7-Day Mean (₹ Cr)",
+    "Gross INR per MWh": "Gross (₹/MWh)",
+    "Intensity rank": "Rank",
+    "Gross DSM MU": "Gross DSM (MU)",
+    "Matched supply MU": "Supply (MU)",
+    "DSM intensity": "DSM Intensity",
+    "Net import MU": "Net Import (MU)",
+    "Matched shortage MU": "Shortage (MU)",
+    "Matched shortage rate": "Shortage Rate",
+    "Matched requirement MU": "Requirement (MU)",
+    "Supply MU": "Supply (MU)",
+    "Requirement MU": "Requirement (MU)",
+    "Shortage MU": "Published Shortage (MU)",
+    "Supply gap MU": "Requirement Less Supply (MU)",
+    "Demand change": "Annual Demand Change",
+    "Shortage rate": "Shortage Rate",
+    "National daily rate": "Mean Daily Rate (₹/kWh)",
+    "National volume MU": "National Volume (MU)",
+}
+
+
 def binding(label):
-    """Resolve every visual role against an explicit column or measure."""
+    """Preserve technical references and give the visual a separate business label."""
     if "." in label:
         entity, field = label.split(".")
         kind = "Column"
     else:
         entity, field, kind = MEASURES[label], label, "Measure"
     ref = {kind: {"Expression": {"SourceRef": {"Entity": entity}}, "Property": field}}
-    nice = {
-        "revision_status": "Revision status",
-        "balance": "Buyer and week",
-        "hour": "IST hour",
-        "ReductionPct": "Reduction %",
-        "control": "Control",
-        "Monday": "Week of",
-    }
     return {
         "field": ref,
         "queryRef": entity + "." + field,
-        "nativeQueryRef": nice.get(
-            field, field.replace("_", " ").capitalize() if kind == "Column" else field
-        ),
+        "nativeQueryRef": field,
+        "displayName": CAPTIONS.get(label, field[0].upper() + field[1:]),
+    }
+
+
+def ink(measure):
+    """Use the measure in the active row or selection, including table totals."""
+    return {"solid": {"color": {"expr": binding(measure)["field"]}}}
+
+
+def navigation():
+    """Keep active, inactive and hover positions distinguishable without outlines."""
+    result = {"layout": props(orientation=literal(2), cellPadding=literal(4))}
+    for state, bg, fg in [
+        ("default", "#F0F1EF", SLATE),
+        ("hover", "#E0EAF6", BLUE),
+        ("selected", INK, "#FFFFFF"),
+    ]:
+        for group, values in [
+            (
+                "text",
+                dict(
+                    fontFamily=literal("Segoe UI Semibold"),
+                    fontSize=literal(12),
+                    fontColor=colour(fg),
+                ),
+            ),
+            (
+                "fill",
+                dict(show=literal(True), fillColor=colour(bg), transparency=literal(0)),
+            ),
+            ("outline", dict(show=literal(False))),
+        ]:
+            result.setdefault(group, []).append(
+                {"selector": {"id": state}, "properties": values}
+            )
+    return result
+
+
+def reversal_filter():
+    """Constrain just the investigation table. Page cards retain the entire selection."""
+    column = {
+        "Column": {
+            "Expression": {"SourceRef": {"Source": "a"}},
+            "Property": "revision_status",
+        }
+    }
+    condition = {
+        "In": {
+            "Expressions": [column],
+            "Values": [
+                [literal(status)["expr"]] for status in ["To receivable", "To payable"]
+            ],
+        }
+    }
+    return {
+        "filters": [
+            {
+                "name": "b7d08b02b63d46fba00a",
+                "displayName": "Reversal directions",
+                "field": binding("Audit.revision_status")["field"],
+                "type": "Categorical",
+                "howCreated": "User",
+                "filter": {
+                    "Version": 2,
+                    "From": [{"Name": "a", "Entity": "Audit", "Type": 0}],
+                    "Where": [{"Condition": condition}],
+                },
+            }
+        ]
     }
 
 
@@ -643,7 +771,7 @@ class Page:
             width=1600,
             objects={"background": props(color=colour(PAPER), transparency=literal(0))},
         )
-        self.draw((24, 12, 1552, 44), "pageNavigator", "")
+        self.draw((24, 12, 1552, 44), "pageNavigator", "", objects=navigation())
         # Text remains native and editable. The scope line identifies the source snapshot.
         paragraphs = [
             {
@@ -670,16 +798,17 @@ class Page:
             "",
             objects={"general": props(paragraphs=paragraphs)},
         )
-        width = 768 // len(filters)
+        width = 780 // len(filters)
         for j, (label, field) in enumerate(filters):
             self.draw(
-                (806 + j * width, 66, width - 10, 84),
+                (806 + j * width, 66, width - 10, 82),
                 "slicer",
                 label,
                 {"Values": [field]},
                 objects={
                     "data": props(mode=literal("Dropdown")),
                     "header": props(show=literal(False)),
+                    "items": props(textSize=literal(11), fontColor=colour(INK)),
                     "selection": props(
                         singleSelect=literal(False),
                         selectAllCheckboxEnabled=literal(True),
@@ -687,7 +816,9 @@ class Page:
                 },
             )
 
-    def draw(self, box, kind, title, roles=None, objects=None, sort=None):
+    def draw(
+        self, box, kind, title, roles=None, objects=None, sort=None, filter_config=None
+    ):
         """Write a bounded visual and keep tab order in reading order."""
         x, y, w, h = box
         self.order += 1
@@ -696,6 +827,10 @@ class Page:
             "background": props(show=literal(False)),
             "border": props(show=literal(False)),
         }
+        if kind == "card" and not title:
+            container["background"] = props(
+                show=literal(True), color=colour("#EAF0F5"), transparency=literal(0)
+            )
         if title:
             expr = (
                 {"expr": binding(title[1:])["field"]}
@@ -708,7 +843,7 @@ class Page:
                 fontSize=literal(12),
                 fontFamily=literal("Segoe UI Semibold"),
                 fontColor=colour(INK),
-                alignment=literal("left"),
+                alignment=literal("center" if kind == "card" else "left"),
             )
         visual = {"visualType": kind, "visualContainerObjects": container}
         if objects:
@@ -734,38 +869,67 @@ class Page:
                 x=x, y=y, width=w, height=h, z=self.order, tabOrder=self.order
             ),
             visual=visual,
+            **({"filterConfig": filter_config} if filter_config else {}),
         )
 
     def summary(self, *items):
-        """Use a single quiet row of native numbers with unit-aware formats."""
-        size = 1560 // len(items)
+        """The classic card defines 0 as Auto and 1 as None. Preserve numeric measures."""
+        counts = {
+            "Revised",
+            "Reversals",
+            "To receivable",
+            "To payable",
+            "Matched supply MU",
+            "Supply MU",
+            "Shortage MU",
+            "Grid days",
+            "Passed",
+            "Failures",
+        }
+        step = 1560 // len(items)
         for j, (label, field) in enumerate(items):
+            color = {
+                "Revision Cr": ink("Revision ink"),
+                "To receivable": colour(BLUE),
+                "To payable": colour(RUST),
+                "Failures": ink("Control ink"),
+            }.get(field, colour(INK))
             self.draw(
-                (24 + j * size, 161, size - 10, 100),
+                (24 + j * step, 154, step - 8, 94),
                 "card",
                 label,
                 {"Values": [field]},
                 objects={
                     "labels": props(
-                        fontSize=literal(23),
-                        labelDisplayUnits=literal(0),
-                        color=(
-                            {
-                                "solid": {
-                                    "color": {"expr": binding("Revision ink")["field"]}
-                                }
-                            }
-                            if field == "Revision Cr"
-                            else colour(
-                                BLUE
-                                if field == "To receivable"
-                                else RUST if field == "To payable" else INK
-                            )
-                        ),
+                        fontSize=literal(22),
+                        fontFamily=literal("Segoe UI Semibold"),
+                        labelDisplayUnits=literal(1),
+                        labelPrecision=literal(0 if field in counts else 2),
+                        color=color,
                     ),
                     "categoryLabels": props(show=literal(False)),
                 },
             )
+
+    def insight(self, field):
+        """A single filter-aware sentence gets its own row below the KPIs."""
+        self.draw(
+            (24, 256, 1552, 54),
+            "card",
+            "",
+            {"Values": [field]},
+            objects={
+                "labels": props(
+                    fontSize=literal(14),
+                    fontFamily=literal("Segoe UI Semibold"),
+                    color=(
+                        ink("Control ink") if field == "Control note" else colour(INK)
+                    ),
+                ),
+                "wordWrap": props(show=literal(True)),
+                "categoryLabels": props(show=literal(False)),
+            },
+        )
 
     def chart(
         self,
@@ -778,7 +942,7 @@ class Page:
         colors=(BLUE, SLATE),
         sort=None,
     ):
-        """Bind contextual tooltips and control series colors independently of filter order."""
+        """Use a common scale per plot and scope series styling by measure identity."""
         series = [
             {
                 "properties": {"fill": colour(c)},
@@ -786,20 +950,49 @@ class Page:
             }
             for f, c in zip(values, colors)
         ]
+        axis_style = dict(
+            showAxisTitle=literal(False),
+            fontFamily=literal("Segoe UI"),
+            fontSize=literal(11),
+            labelColor=colour(SLATE),
+        )
+        category = axis_style.copy()
+        if kind != "lineChart":
+            category.update(innerPadding=literal(45 if axis == "Audit.balance" else 32))
+            if axis == "Audit.balance":
+                category.update(maxMarginFactor=literal(42))
         objects = {
             "dataPoint": series,
             "legend": props(
                 show=literal(len(values) > 1),
                 position=literal("Top"),
                 showTitle=literal(False),
-            ),
-            "categoryAxis": props(showAxisTitle=literal(False), fontSize=literal(11)),
-            "valueAxis": props(
-                showAxisTitle=literal(False),
                 fontSize=literal(10),
-                labelDisplayUnits=literal(0),
+                labelColor=colour(SLATE),
+            ),
+            "categoryAxis": props(**category),
+            "valueAxis": props(
+                **axis_style,
+                gridlineColor=colour("#E1E4E2"),
+                labelDisplayUnits=literal(1),
             ),
         }
+        if kind == "lineChart":
+            # Give an isolated date a visible marker even if there are no adjacent points.
+            objects["lineStyles"] = [
+                {
+                    "selector": {"metadata": binding(f)["queryRef"]},
+                    "properties": dict(
+                        strokeWidth=literal(2),
+                        lineStyle=literal(
+                            "dashed" if i == 0 and len(values) > 1 else "solid"
+                        ),
+                        showMarker=literal(True),
+                        markerSize=literal(4),
+                    ),
+                }
+                for i, f in enumerate(values)
+            ]
         self.draw(
             box,
             kind,
@@ -809,21 +1002,75 @@ class Page:
             sort or (axis, "Ascending"),
         )
 
-    def ledger(self, box, title, fields, sort=None):
-        """Use sortable tables for exact amounts and accessible control statuses."""
+    def ledger(self, box, title, columns, sort=None, *, reversals=False, totals=True):
+        """Reserve room for scrollbars, wrap long labels and align amounts by column."""
+        fields = list(columns)
+        if sum(columns.values()) > box[2] - 24:
+            raise ValueError(f"Column widths exceed the viewport: {title}")
         options = {
             "grid": props(
                 gridVertical=literal(False),
                 gridHorizontal=literal(True),
                 gridHorizontalColor=colour(LINE),
-                rowPadding=literal(5),
+                rowPadding=literal(4),
             ),
             "columnHeaders": props(
-                fontSize=literal(11), fontColor=colour(INK), backColor=colour(PAPER)
+                fontFamily=literal("Segoe UI Semibold"),
+                fontSize=literal(11),
+                fontColor=colour(INK),
+                backColor=colour("#E9ECEA"),
+                wordWrap=literal(True),
+                autoSizeColumnWidth=literal(False),
             ),
-            "values": props(fontSize=literal(11), fontColorPrimary=colour(INK)),
+            "values": props(
+                fontFamily=literal("Segoe UI"),
+                fontSize=literal(11),
+                fontColorPrimary=colour(INK),
+                fontColorSecondary=colour(INK),
+                backColorPrimary=colour("#FFFFFF"),
+                backColorSecondary=colour("#F6F7F5"),
+                wordWrap=literal(True),
+            ),
+            "total": props(
+                totals=literal(totals),
+                bold=literal(True),
+                fontColor=colour(INK),
+                backColor=colour("#E9EFF6"),
+                fontSize=literal(11),
+            ),
+            "columnWidth": [],
+            "columnFormatting": [],
         }
-        self.draw(box, "tableEx", title, {"Values": fields}, options, sort)
+        for field, width in columns.items():
+            selector = {"metadata": binding(field)["queryRef"]}
+            options["columnWidth"].append(
+                {"selector": selector, "properties": {"value": literal(width)}}
+            )
+            numeric = "." not in field and field != "Reversal direction"
+            style = dict(
+                alignment=literal("Right" if numeric else "Left"),
+                styleHeader=literal(True),
+                styleValues=literal(True),
+                styleTotal=literal(True),
+            )
+            if numeric:
+                style["labelDisplayUnits"] = literal(1)
+            if field == "Revision Cr":
+                style["fontColor"] = ink("Revision ink")
+            if field in ["Failures", "Max error INR"]:
+                style["fontColor"] = ink("Control ink")
+            options["columnFormatting"].append(
+                {"selector": selector, "properties": style}
+            )
+        self.draw(
+            box,
+            "tableEx",
+            title,
+            {"Values": fields},
+            options,
+            sort,
+            filter_config=reversal_filter() if reversals else None,
+        )
 
 
 def report():
@@ -842,6 +1089,14 @@ def report():
             good=BLUE,
             bad=RUST,
             neutral=SLATE,
+            visualStyles={
+                "card": {
+                    "*": {
+                        "labels": [{"labelDisplayUnits": 1}],
+                        "categoryLabels": [{"show": False}],
+                    }
+                }
+            },
             textClasses={
                 "title": {
                     "fontFace": "Segoe UI Semibold",
@@ -883,24 +1138,35 @@ def report():
 
     p = new("01    Settlement exposure")
     p.summary(
-        ("Original · ₹ Cr", "Original Cr"),
-        ("Latest · ₹ Cr", "Latest Cr"),
-        ("Net change · ₹ Cr", "Revision Cr"),
-        ("Absolute movement · ₹ Cr", "Absolute movement Cr"),
+        ("Original (₹ Cr)", "Original Cr"),
+        ("Latest (₹ Cr)", "Latest Cr"),
+        ("Net change (₹ Cr)", "Revision Cr"),
+        ("Absolute change (₹ Cr)", "Absolute movement Cr"),
         ("Revised balances", "Revised"),
-        ("Sign changes", "Reversals"),
+        ("Reversals", "Reversals"),
     )
+    p.insight("Revision focus")
+    # A dedicated change axis reveals revisions even when the level lines coincide.
     p.chart(
-        (24, 276, 988, 320),
+        (24, 324, 572, 252),
         "@Week trend title",
         "Settlement.Monday",
         ["Original Cr", "Latest Cr"],
-        tips=["Absolute movement Cr", "Reversals"],
+        tips=["Revision Cr", "Absolute movement Cr", "Reversals"],
         colors=[SLATE, BLUE],
     )
     p.chart(
-        (1030, 276, 546, 320),
-        "Revision movement  /  ₹ Cr",
+        (612, 324, 451, 252),
+        "Weekly change (₹ Cr)",
+        "Settlement.Monday",
+        ["Revision decrease Cr", "Revision increase Cr"],
+        "columnChart",
+        ["Original Cr", "Latest Cr"],
+        [BLUE, RUST],
+    )
+    p.chart(
+        (1079, 324, 497, 252),
+        "Absolute change by buyer (₹ Cr)",
         "Buyer.State",
         ["Absolute movement Cr"],
         "clusteredBarChart",
@@ -908,47 +1174,57 @@ def report():
         sort=("Absolute movement Cr", "Descending"),
     )
     p.ledger(
-        (24, 610, 1550, 270),
-        "From original to latest   /   positive net is payable   ·   payable and receivable columns show magnitudes",
-        [
-            "Buyer.State",
-            "Original Cr",
-            "Revision Cr",
-            "Latest Cr",
-            "Payable Cr",
-            "Receivable Cr",
-            "Absolute movement Cr",
-            "Revised",
-            "Revision rate",
-            "Reversals",
-        ],
-        ("Latest Cr", "Descending"),
+        (24, 588, 1552, 295),
+        "Buyer exposure   /   Positive net is payable. Payable and receivable columns show magnitudes.",
+        {
+            "Buyer.State": 164,
+            "Original Cr": 127,
+            "Revision Cr": 118,
+            "Latest Cr": 120,
+            "Payable Cr": 119,
+            "Receivable Cr": 132,
+            "Absolute movement Cr": 163,
+            "Buyer share": 139,
+            "Revised": 99,
+            "Revision rate": 123,
+            "Reversals": 105,
+        },
+        ("Absolute movement Cr", "Descending"),
     )
 
     p = new(
-        "02    What daily netting hides",
+        "02    Scheduling and daily netting",
         f"SRPC   /   {s.south}   /   Interval sample only {s.block_period}",
         filters
-        + [(f"Tail cut % · default {CUTS[1]*100:.0f}", "Sensitivity.ReductionPct")],
+        + [
+            (f"Assumed cut (%) · default {CUTS[1]*100:.0f}", "Sensitivity.ReductionPct")
+        ],
     )
     p.summary(
-        ("Scheduled · MU", "Scheduled MU"),
-        ("Actual · MU", "Actual MU"),
-        ("Daily WAPE", "Daily WAPE"),
-        ("Matched daily WAPE", "Matched daily WAPE"),
+        ("Scheduled (MU)", "Scheduled MU"),
+        ("Actual (MU)", "Actual MU"),
+        ("Daily WAPE · selection", "Daily WAPE"),
+        ("Daily WAPE · matched", "Matched daily WAPE"),
         ("Interval WAPE", "Interval WAPE"),
-        (f"Scenario · {ADDRESSABLE:.0%} tail · ₹ Cr", "Scenario Cr"),
+        ("Hypothetical cut (₹ Cr)", "Scenario Cr"),
     )
+    p.insight("Scheduling focus")
     p.chart(
-        (24, 276, 914, 296),
+        (24, 324, 813, 255),
         "@Schedule title",
         "Calendar.Date",
         ["Scheduled MU", "Actual MU"],
-        tips=["Absolute MWh", "Daily WAPE", "Gross INR per MWh", "Concentration"],
+        tips=[
+            "Variance MWh",
+            "Absolute MWh",
+            "Daily WAPE",
+            "Gross INR per MWh",
+            "Concentration",
+        ],
         colors=[SLATE, BLUE],
     )
     p.chart(
-        (952, 276, 624, 296),
+        (853, 324, 723, 255),
         "@Interval coverage",
         "Hour.hour",
         ["Interval WAPE"],
@@ -956,81 +1232,92 @@ def report():
         ["Interval MWh"],
     )
     p.chart(
-        (24, 586, 677, 294),
-        "Daily absolute deviation  /  MWh",
+        (24, 598, 708, 285),
+        "Actual less scheduled (MWh)",
         "Calendar.Date",
-        ["Absolute MWh"],
-        tips=["Original daily net Cr", "Rolling net Cr"],
+        ["Below schedule MWh", "Above schedule MWh"],
+        "columnChart",
+        [
+            "Absolute MWh",
+            "Original daily net Cr",
+            "Rolling net Cr",
+            "Scheduled MU",
+            "Actual MU",
+        ],
+        [BLUE, RUST],
     )
     p.ledger(
-        (717, 586, 857, 294),
-        "Buyers ranked by daily error   /   inspect the largest day",
-        [
-            "Buyer.State",
-            "Daily WAPE",
-            "Over share",
-            "Under share",
-            "Max error MWh",
-            "Daily SD MWh",
-        ],
+        (748, 598, 828, 285),
+        f"Buyer errors   /   Hypothetical cut applies to {ADDRESSABLE:.0%} of debits on the top fifth of days",
+        {
+            "Buyer.State": 144,
+            "Daily WAPE": 109,
+            "Over share": 118,
+            "Under share": 118,
+            "Max error MWh": 150,
+            "Daily SD MWh": 146,
+        },
         ("Daily WAPE", "Descending"),
     )
 
     p = new(
-        "03    Does the weekly account reconcile?",
-        scope,
-        filters + [("Result", "Audit.control")],
+        "03    Weekly reconciliation", scope, filters + [("Result", "Audit.control")]
     )
     p.summary(
-        ("Gross debit · ₹ Cr", "Gross debit Cr"),
-        ("Gross credit · ₹ Cr", "Gross credit Cr"),
-        ("Adjustments · ₹ Cr", "Adjustments Cr"),
-        ("Calculated · ₹ Cr", "Calculated Cr"),
-        ("Published · ₹ Cr", "Original Cr"),
+        ("Debit (₹ Cr)", "Gross debit Cr"),
+        ("Less credit (₹ Cr)", "Gross credit Cr"),
+        ("Plus adjustment (₹ Cr)", "Adjustments Cr"),
+        ("Calculated (₹ Cr)", "Calculated Cr"),
+        ("Published (₹ Cr)", "Original Cr"),
     )
+    p.insight("Control note")
     p.chart(
-        (24, 276, 742, 255),
-        "Maximum absolute residual per buyer  /  ₹",
+        (24, 324, 660, 262),
+        "Largest absolute residual against the limit (₹)",
         "Buyer.State",
-        ["Max error INR"],
+        ["Max error INR", "Tolerance INR"],
         "clusteredBarChart",
-        ["Passed", "Tolerance INR"],
-        colors=[SLATE],
-        sort=("Max error INR", "Descending"),
+        ["Passed", "Failures"],
+        [BLUE, "#A7B2B7"],
+        ("Max error INR", "Descending"),
     )
     p.ledger(
-        (782, 276, 792, 255),
-        "Control summary   /   tolerance applies per buyer-week",
-        [
-            "Audit.control",
-            "Balances",
-            "Passed",
-            "Failures",
-            "Pass rate",
-            "Max error INR",
-            "Tolerance INR",
-        ],
+        (700, 324, 876, 262),
+        "Checks by buyer   /   Each week is tested separately",
+        {
+            "Buyer.State": 147,
+            "Balances": 94,
+            "Passed": 83,
+            "Failures": 90,
+            "Pass rate": 104,
+            "Max error INR": 166,
+            "Tolerance INR": 107,
+        },
+        ("Max error INR", "Descending"),
     )
     p.ledger(
-        (24, 548, 1550, 330),
-        "Settlement detail   /   calculated debit − credit + adjustment versus original   ·   difference in rupees",
-        [
-            "Buyer.State",
-            "Settlement.Monday",
-            "Gross debit Cr",
-            "Gross credit Cr",
-            "Adjustments Cr",
-            "Calculated Cr",
-            "Original Cr",
-            "Difference INR",
-            "Max error INR",
-            "Audit.control",
-        ],
+        (24, 602, 1552, 281),
+        "Complete ledger   /   Residual = debit − credit + adjustment − original, in rupees. Revisions are separate.",
+        {
+            "Buyer.State": 143,
+            "Settlement.Monday": 113,
+            "Gross debit Cr": 94,
+            "Gross credit Cr": 94,
+            "Adjustments Cr": 108,
+            "Calculated Cr": 112,
+            "Original Cr": 100,
+            "Difference INR": 95,
+            "Max error INR": 120,
+            "Audit.control": 133,
+            "Latest Cr": 97,
+            "Revision Cr": 99,
+            "Audit.revision_status": 119,
+        },
         ("Max error INR", "Descending"),
     )
 
     p = new(
-        "04    Which balances changed direction?",
+        "04    Reversals and revision risk",
         scope,
         filters + [("Revision status", "Audit.revision_status")],
     )
@@ -1038,11 +1325,12 @@ def report():
         ("To receivable", "To receivable"),
         ("To payable", "To payable"),
         ("Revision rate", "Revision rate"),
-        ("Absolute change · ₹ Cr", "Absolute movement Cr"),
-        ("Net change · ₹ Cr", "Revision Cr"),
+        ("Absolute change (₹ Cr)", "Absolute movement Cr"),
+        ("Net change (₹ Cr)", "Revision Cr"),
     )
+    p.insight("Reversal focus")
     p.chart(
-        (24, 276, 858, 602),
+        (24, 330, 672, 549),
         "@Direction title",
         "Audit.balance",
         ["Receivable endpoint", "Payable endpoint"],
@@ -1052,21 +1340,23 @@ def report():
         ("Reversal size Cr", "Descending"),
     )
     p.ledger(
-        (896, 276, 680, 602),
-        "Signed ledger  /  ₹ Cr   ·   sorted by reversal size",
-        [
-            "Audit.balance",
-            "Original Cr",
-            "Latest Cr",
-            "Revision Cr",
-            "Reversal size Cr",
-            "Audit.revision_status",
-        ],
+        (716, 330, 860, 549),
+        "Reversals only   /   Largest first   ·   All balances appear in Reconciliation",
+        {
+            "Audit.balance": 217,
+            "Flip original Cr": 112,
+            "Flip latest Cr": 104,
+            "Revision Cr": 106,
+            "Reversal size Cr": 99,
+            "Reversal direction": 193,
+        },
         ("Reversal size Cr", "Descending"),
+        reversals=True,
+        totals=False,
     )
 
     p = new(
-        "05    DSM intensity against supply",
+        "05    Deviation intensity and supply",
         f"West   /   CEA {s.west}   /   CERC {s.matched}",
         [
             ("Western state", "West.state"),
@@ -1075,47 +1365,56 @@ def report():
         ],
     )
     p.summary(
-        ("Gross DSM · MU", "Gross DSM MU"),
-        ("Matched supply · MU", "Matched supply MU"),
+        ("Gross DSM (MU)", "Gross DSM MU"),
+        ("Matched supply (MU)", "Matched supply MU"),
         ("DSM intensity", "DSM intensity"),
-        ("All supply · MU", "Supply MU"),
-        ("Shortage · MU", "Shortage MU"),
+        ("CEA supply (MU)", "Supply MU"),
+        ("CEA shortage (MU)", "Shortage MU"),
         ("National grid days", "Grid days"),
     )
+    p.insight("Market coverage")
     p.chart(
-        (24, 276, 565, 278),
+        (24, 324, 614, 265),
         "@Market title",
         "West.state",
         ["DSM intensity"],
         "clusteredBarChart",
-        ["Gross DSM MU", "Matched supply MU"],
+        ["Gross DSM MU", "Matched supply MU", "Matched shortage rate"],
         sort=("DSM intensity", "Descending"),
     )
     p.chart(
-        (608, 276, 966, 278),
-        "Monthly supply and requirement   /   MU",
+        (654, 324, 922, 265),
+        "CEA   /   Monthly requirement less supply (MU)",
         "MarketMonth.Period",
-        ["Supply MU", "Requirement MU"],
-        tips=["Shortage MU", "Shortage rate", "Demand change"],
-        colors=[BLUE, SLATE],
+        ["Supply gap MU"],
+        "clusteredColumnChart",
+        [
+            "Supply MU",
+            "Requirement MU",
+            "Shortage MU",
+            "Shortage rate",
+            "Demand change",
+        ],
+        [SLATE],
     )
     p.ledger(
-        (24, 570, 920, 307),
-        "Matched state volumes  /  signed net import and its inverse, MU",
-        [
-            "West.state",
-            "Intensity rank",
-            "Gross DSM MU",
-            "Matched supply MU",
-            "Net import MU",
-            "Net export MU",
-            "Shortage rate",
-        ],
+        (24, 609, 940, 270),
+        "Matched months only   /   Negative net import indicates export",
+        {
+            "West.state": 146,
+            "Intensity rank": 68,
+            "Gross DSM MU": 119,
+            "Matched supply MU": 110,
+            "DSM intensity": 102,
+            "Net import MU": 125,
+            "Matched shortage MU": 112,
+            "Matched shortage rate": 106,
+        },
         ("Intensity rank", "Ascending"),
     )
     p.chart(
-        (962, 570, 612, 307),
-        "All India  /  daily mean rate averaged by month · ₹/kWh",
+        (980, 609, 596, 270),
+        "All India   /   Monthly mean of daily rates (₹/kWh)",
         "MarketMonth.Period",
         ["National daily rate"],
         tips=["National volume MU", "Grid days"],

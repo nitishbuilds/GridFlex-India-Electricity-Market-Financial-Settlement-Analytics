@@ -3,14 +3,14 @@
   "name": "186eef65999307695c24",
   "position": {
     "x": 24,
-    "y": 276,
-    "width": 742,
-    "height": 255,
+    "y": 256,
+    "width": 1552,
+    "height": 54,
     "z": 11,
     "tabOrder": 11
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "card",
     "visualContainerObjects": {
       "background": [
         {
@@ -18,7 +18,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF0F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -37,28 +55,16 @@
             }
           }
         }
-      ],
-      "title": [
+      ]
+    },
+    "objects": {
+      "labels": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Maximum absolute residual per buyer  /  \u20b9'"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
@@ -69,117 +75,45 @@
                 }
               }
             },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1B2126'"
-                    }
-                  }
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4D5860'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Audit"
+                        }
+                      },
+                      "Property": "Control ink"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Audit.Max error INR"
           }
         }
       ],
-      "legend": [
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -189,25 +123,7 @@
     },
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Buyer"
-                    }
-                  },
-                  "Property": "State"
-                }
-              },
-              "queryRef": "Buyer.State",
-              "nativeQueryRef": "State"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -217,63 +133,15 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Max error INR"
+                  "Property": "Control note"
                 }
               },
-              "queryRef": "Audit.Max error INR",
-              "nativeQueryRef": "Max error INR"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Passed"
-                }
-              },
-              "queryRef": "Audit.Passed",
-              "nativeQueryRef": "Passed"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Tolerance INR"
-                }
-              },
-              "queryRef": "Audit.Tolerance INR",
-              "nativeQueryRef": "Tolerance INR"
+              "queryRef": "Audit.Control note",
+              "nativeQueryRef": "Control note",
+              "displayName": "Control note"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Audit"
-                  }
-                },
-                "Property": "Max error INR"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true

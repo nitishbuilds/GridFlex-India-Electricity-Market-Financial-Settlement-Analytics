@@ -3,14 +3,14 @@
   "name": "ebde18dda7c270ec006e",
   "position": {
     "x": 24,
-    "y": 276,
-    "width": 914,
-    "height": 296,
+    "y": 256,
+    "width": 1552,
+    "height": 54,
     "z": 12,
     "tabOrder": 12
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "visualContainerObjects": {
       "background": [
         {
@@ -18,7 +18,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF0F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -37,33 +55,16 @@
             }
           }
         }
-      ],
-      "title": [
+      ]
+    },
+    "objects": {
+      "labels": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Schedule title"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
@@ -74,7 +75,7 @@
                 }
               }
             },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
@@ -84,58 +85,11 @@
                   }
                 }
               }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
             }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4D5860'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Dispatch.Scheduled MU"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1556A4'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Dispatch.Actual MU"
           }
         }
       ],
-      "legend": [
+      "wordWrap": [
         {
           "properties": {
             "show": {
@@ -144,65 +98,17 @@
                   "Value": "true"
                 }
               }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "categoryLabels": [
         {
           "properties": {
-            "showAxisTitle": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -212,133 +118,25 @@
     },
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendar"
-                    }
-                  },
-                  "Property": "Date"
-                }
-              },
-              "queryRef": "Calendar.Date",
-              "nativeQueryRef": "Date"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dispatch"
+                      "Entity": "Hour"
                     }
                   },
-                  "Property": "Scheduled MU"
+                  "Property": "Scheduling focus"
                 }
               },
-              "queryRef": "Dispatch.Scheduled MU",
-              "nativeQueryRef": "Scheduled MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Actual MU"
-                }
-              },
-              "queryRef": "Dispatch.Actual MU",
-              "nativeQueryRef": "Actual MU"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Absolute MWh"
-                }
-              },
-              "queryRef": "Dispatch.Absolute MWh",
-              "nativeQueryRef": "Absolute MWh"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Daily WAPE"
-                }
-              },
-              "queryRef": "Dispatch.Daily WAPE",
-              "nativeQueryRef": "Daily WAPE"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Gross INR per MWh"
-                }
-              },
-              "queryRef": "Dispatch.Gross INR per MWh",
-              "nativeQueryRef": "Gross INR per MWh"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dispatch"
-                    }
-                  },
-                  "Property": "Concentration"
-                }
-              },
-              "queryRef": "Dispatch.Concentration",
-              "nativeQueryRef": "Concentration"
+              "queryRef": "Hour.Scheduling focus",
+              "nativeQueryRef": "Scheduling focus",
+              "displayName": "Scheduling focus"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Calendar"
-                  }
-                },
-                "Property": "Date"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true

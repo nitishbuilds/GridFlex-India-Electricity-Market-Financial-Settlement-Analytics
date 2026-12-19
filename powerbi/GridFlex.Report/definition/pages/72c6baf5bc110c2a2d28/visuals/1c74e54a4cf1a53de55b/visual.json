@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "1c74e54a4cf1a53de55b",
   "position": {
-    "x": 24,
-    "y": 570,
-    "width": 920,
-    "height": 307,
+    "x": 654,
+    "y": 324,
+    "width": 922,
+    "height": 265,
     "z": 14,
     "tabOrder": 14
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matched state volumes  /  signed net import and its inverse, MU'"
+                  "Value": "'CEA   /   Monthly requirement less supply (MU)'"
                 }
               }
             },
@@ -92,71 +92,63 @@
       ]
     },
     "objects": {
-      "grid": [
+      "dataPoint": [
         {
           "properties": {
-            "gridVertical": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "West.Supply gap MU"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "gridHorizontal": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Top'"
                 }
               }
             },
-            "gridHorizontalColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D6D8D6'"
-                    }
-                  }
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "5D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
-            "fontColor": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2126'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FCFBF7'"
+                      "Value": "'#4D5860'"
                     }
                   }
                 }
@@ -165,9 +157,23 @@
           }
         }
       ],
-      "values": [
+      "categoryAxis": [
         {
           "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -175,14 +181,77 @@
                 }
               }
             },
-            "fontColorPrimary": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2126'"
+                      "Value": "'#4D5860'"
                     }
                   }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E4E2'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -192,21 +261,60 @@
     },
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "MarketMonth"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "MarketMonth.Period",
+              "nativeQueryRef": "Period",
+              "displayName": "Report Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "West"
                     }
                   },
-                  "Property": "state"
+                  "Property": "Supply gap MU"
                 }
               },
-              "queryRef": "West.state",
-              "nativeQueryRef": "State"
+              "queryRef": "West.Supply gap MU",
+              "nativeQueryRef": "Supply gap MU",
+              "displayName": "Requirement Less Supply (MU)"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "Supply MU"
+                }
+              },
+              "queryRef": "West.Supply MU",
+              "nativeQueryRef": "Supply MU",
+              "displayName": "Supply (MU)"
             },
             {
               "field": {
@@ -216,11 +324,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Intensity rank"
+                  "Property": "Requirement MU"
                 }
               },
-              "queryRef": "West.Intensity rank",
-              "nativeQueryRef": "Intensity rank"
+              "queryRef": "West.Requirement MU",
+              "nativeQueryRef": "Requirement MU",
+              "displayName": "Requirement (MU)"
             },
             {
               "field": {
@@ -230,53 +339,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Gross DSM MU"
+                  "Property": "Shortage MU"
                 }
               },
-              "queryRef": "West.Gross DSM MU",
-              "nativeQueryRef": "Gross DSM MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Matched supply MU"
-                }
-              },
-              "queryRef": "West.Matched supply MU",
-              "nativeQueryRef": "Matched supply MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Net import MU"
-                }
-              },
-              "queryRef": "West.Net import MU",
-              "nativeQueryRef": "Net import MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Net export MU"
-                }
-              },
-              "queryRef": "West.Net export MU",
-              "nativeQueryRef": "Net export MU"
+              "queryRef": "West.Shortage MU",
+              "nativeQueryRef": "Shortage MU",
+              "displayName": "Published Shortage (MU)"
             },
             {
               "field": {
@@ -290,7 +358,23 @@
                 }
               },
               "queryRef": "West.Shortage rate",
-              "nativeQueryRef": "Shortage rate"
+              "nativeQueryRef": "Shortage rate",
+              "displayName": "Shortage Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "Demand change"
+                }
+              },
+              "queryRef": "West.Demand change",
+              "nativeQueryRef": "Demand change",
+              "displayName": "Annual Demand Change"
             }
           ]
         }
@@ -299,13 +383,13 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "West"
+                    "Entity": "MarketMonth"
                   }
                 },
-                "Property": "Intensity rank"
+                "Property": "Period"
               }
             },
             "direction": "Ascending"

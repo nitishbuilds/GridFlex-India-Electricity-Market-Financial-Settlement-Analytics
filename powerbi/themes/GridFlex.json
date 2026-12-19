@@ -13,6 +13,22 @@
   "good": "#1556A4",
   "bad": "#BA451C",
   "neutral": "#4D5860",
+  "visualStyles": {
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "labelDisplayUnits": 1
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  },
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",

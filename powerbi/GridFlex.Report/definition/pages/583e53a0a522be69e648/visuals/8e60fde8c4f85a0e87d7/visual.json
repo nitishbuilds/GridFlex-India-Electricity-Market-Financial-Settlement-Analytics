@@ -3,14 +3,14 @@
   "name": "8e60fde8c4f85a0e87d7",
   "position": {
     "x": 24,
-    "y": 276,
-    "width": 858,
-    "height": 602,
+    "y": 256,
+    "width": 1552,
+    "height": 54,
     "z": 11,
     "tabOrder": 11
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "card",
     "visualContainerObjects": {
       "background": [
         {
@@ -18,7 +18,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF0F5'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -37,33 +55,16 @@
             }
           }
         }
-      ],
-      "title": [
+      ]
+    },
+    "objects": {
+      "labels": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Direction title"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
                 }
               }
             },
@@ -74,7 +75,7 @@
                 }
               }
             },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
@@ -84,58 +85,11 @@
                   }
                 }
               }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
             }
-          }
-        }
-      ]
-    },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1556A4'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Audit.Receivable endpoint"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#BA451C'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Audit.Payable endpoint"
           }
         }
       ],
-      "legend": [
+      "wordWrap": [
         {
           "properties": {
             "show": {
@@ -144,65 +98,17 @@
                   "Value": "true"
                 }
               }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "categoryLabels": [
         {
           "properties": {
-            "showAxisTitle": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -212,25 +118,7 @@
     },
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "balance"
-                }
-              },
-              "queryRef": "Audit.balance",
-              "nativeQueryRef": "Buyer and week"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -240,91 +128,15 @@
                       "Entity": "Audit"
                     }
                   },
-                  "Property": "Receivable endpoint"
+                  "Property": "Reversal focus"
                 }
               },
-              "queryRef": "Audit.Receivable endpoint",
-              "nativeQueryRef": "Receivable endpoint"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Payable endpoint"
-                }
-              },
-              "queryRef": "Audit.Payable endpoint",
-              "nativeQueryRef": "Payable endpoint"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Flip original Cr"
-                }
-              },
-              "queryRef": "Audit.Flip original Cr",
-              "nativeQueryRef": "Flip original Cr"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Flip latest Cr"
-                }
-              },
-              "queryRef": "Audit.Flip latest Cr",
-              "nativeQueryRef": "Flip latest Cr"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Audit"
-                    }
-                  },
-                  "Property": "Reversal size Cr"
-                }
-              },
-              "queryRef": "Audit.Reversal size Cr",
-              "nativeQueryRef": "Reversal size Cr"
+              "queryRef": "Audit.Reversal focus",
+              "nativeQueryRef": "Reversal focus",
+              "displayName": "Reversal focus"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Audit"
-                  }
-                },
-                "Property": "Reversal size Cr"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true

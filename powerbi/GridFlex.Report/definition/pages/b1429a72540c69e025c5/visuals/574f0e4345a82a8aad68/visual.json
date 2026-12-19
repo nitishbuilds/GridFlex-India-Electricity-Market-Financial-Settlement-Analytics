@@ -4,8 +4,8 @@
   "position": {
     "x": 806,
     "y": 66,
-    "width": 246,
-    "height": 84,
+    "width": 250,
+    "height": 82,
     "z": 3,
     "tabOrder": 3
   },
@@ -118,6 +118,30 @@
           }
         }
       ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2126'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "selection": [
         {
           "properties": {
@@ -155,7 +179,8 @@
                 }
               },
               "queryRef": "Buyer.State",
-              "nativeQueryRef": "State"
+              "nativeQueryRef": "State",
+              "displayName": "Buyer"
             }
           ]
         }

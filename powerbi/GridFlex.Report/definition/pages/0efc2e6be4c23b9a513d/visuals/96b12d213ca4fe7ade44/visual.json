@@ -3,9 +3,9 @@
   "name": "96b12d213ca4fe7ade44",
   "position": {
     "x": 804,
-    "y": 161,
-    "width": 250,
-    "height": 100,
+    "y": 154,
+    "width": 252,
+    "height": 94,
     "z": 8,
     "tabOrder": 8
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Absolute movement \u00b7 \u20b9 Cr'"
+                  "Value": "'Absolute change (\u20b9 Cr)'"
                 }
               }
             },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,14 +98,28 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             },
@@ -153,7 +167,8 @@
                 }
               },
               "queryRef": "Audit.Absolute movement Cr",
-              "nativeQueryRef": "Absolute movement Cr"
+              "nativeQueryRef": "Absolute movement Cr",
+              "displayName": "Absolute Change (\u20b9 Cr)"
             }
           ]
         }

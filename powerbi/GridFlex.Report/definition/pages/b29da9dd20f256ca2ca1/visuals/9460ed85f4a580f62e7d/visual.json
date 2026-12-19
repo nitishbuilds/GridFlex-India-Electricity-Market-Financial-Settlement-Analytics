@@ -3,9 +3,9 @@
   "name": "9460ed85f4a580f62e7d",
   "position": {
     "x": 336,
-    "y": 161,
-    "width": 302,
-    "height": 100,
+    "y": 154,
+    "width": 304,
+    "height": 94,
     "z": 7,
     "tabOrder": 7
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross credit \u00b7 \u20b9 Cr'"
+                  "Value": "'Less credit (\u20b9 Cr)'"
                 }
               }
             },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,14 +98,28 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             },
@@ -153,7 +167,8 @@
                 }
               },
               "queryRef": "Audit.Gross credit Cr",
-              "nativeQueryRef": "Gross credit Cr"
+              "nativeQueryRef": "Gross credit Cr",
+              "displayName": "Credit (\u20b9 Cr)"
             }
           ]
         }

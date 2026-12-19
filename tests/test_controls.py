@@ -87,7 +87,7 @@ def test_model():
                 == (Path("data") / path).read_bytes()
             )
     visuals = list(root.rglob("visual.json"))
-    assert len(visuals) == 68 and len(list(root.rglob("page.json"))) == 5
+    assert len(visuals) == 74 and len(list(root.rglob("page.json"))) == 5
     for file in visuals:
         visual = json.loads(file.read_text())["visual"]
         if visual["visualType"] in {"pageNavigator", "textbox"}:

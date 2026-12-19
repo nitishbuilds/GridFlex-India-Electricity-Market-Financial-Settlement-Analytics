@@ -3,9 +3,9 @@
   "name": "f841d9c3580741109498",
   "position": {
     "x": 1064,
-    "y": 161,
-    "width": 250,
-    "height": 100,
+    "y": 154,
+    "width": 252,
+    "height": 94,
     "z": 10,
     "tabOrder": 10
   },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,14 +98,28 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             },
@@ -153,7 +167,8 @@
                 }
               },
               "queryRef": "Hour.Interval WAPE",
-              "nativeQueryRef": "Interval WAPE"
+              "nativeQueryRef": "Interval WAPE",
+              "displayName": "Interval WAPE"
             }
           ]
         }

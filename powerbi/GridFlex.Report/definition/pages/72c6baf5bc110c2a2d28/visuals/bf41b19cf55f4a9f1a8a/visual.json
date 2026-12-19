@@ -3,9 +3,9 @@
   "name": "bf41b19cf55f4a9f1a8a",
   "position": {
     "x": 1064,
-    "y": 161,
-    "width": 250,
-    "height": 100,
+    "y": 154,
+    "width": 252,
+    "height": 94,
     "z": 10,
     "tabOrder": 10
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shortage \u00b7 MU'"
+                  "Value": "'CEA shortage (MU)'"
                 }
               }
             },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,11 +98,25 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
@@ -153,7 +167,8 @@
                 }
               },
               "queryRef": "West.Shortage MU",
-              "nativeQueryRef": "Shortage MU"
+              "nativeQueryRef": "Shortage MU",
+              "displayName": "Published Shortage (MU)"
             }
           ]
         }

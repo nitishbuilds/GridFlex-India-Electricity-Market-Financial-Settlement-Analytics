@@ -3,9 +3,9 @@
   "name": "bf6ece303b5c9d8df1ed",
   "position": {
     "x": 804,
-    "y": 161,
-    "width": 250,
-    "height": 100,
+    "y": 154,
+    "width": 252,
+    "height": 94,
     "z": 9,
     "tabOrder": 9
   },
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All supply \u00b7 MU'"
+                  "Value": "'CEA supply (MU)'"
                 }
               }
             },
@@ -83,7 +83,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
@@ -98,11 +98,25 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "23D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
                 }
               }
             },
             "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
               "expr": {
                 "Literal": {
                   "Value": "0D"
@@ -153,7 +167,8 @@
                 }
               },
               "queryRef": "West.Supply MU",
-              "nativeQueryRef": "Supply MU"
+              "nativeQueryRef": "Supply MU",
+              "displayName": "Supply (MU)"
             }
           ]
         }

@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "f5f79a51cc3e9e65a31c",
   "position": {
-    "x": 717,
-    "y": 586,
-    "width": 857,
-    "height": 294,
+    "x": 24,
+    "y": 598,
+    "width": 708,
+    "height": 285,
     "z": 15,
     "tabOrder": 15
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "columnChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -51,7 +51,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Buyers ranked by daily error   /   inspect the largest day'"
+                  "Value": "'Actual less scheduled (MWh)'"
                 }
               }
             },
@@ -92,71 +92,81 @@
       ]
     },
     "objects": {
-      "grid": [
+      "dataPoint": [
         {
           "properties": {
-            "gridVertical": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1556A4'"
+                    }
+                  }
                 }
               }
-            },
-            "gridHorizontal": {
+            }
+          },
+          "selector": {
+            "metadata": "Dispatch.Below schedule MWh"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BA451C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dispatch.Above schedule MWh"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "gridHorizontalColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D6D8D6'"
-                    }
-                  }
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             },
-            "rowPadding": {
+            "showTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
-            "fontColor": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2126'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FCFBF7'"
+                      "Value": "'#4D5860'"
                     }
                   }
                 }
@@ -165,9 +175,23 @@
           }
         }
       ],
-      "values": [
+      "categoryAxis": [
         {
           "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -175,14 +199,77 @@
                 }
               }
             },
-            "fontColorPrimary": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B2126'"
+                      "Value": "'#4D5860'"
                     }
                   }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E4E2'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -192,21 +279,41 @@
     },
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Buyer"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "Buyer.State",
-              "nativeQueryRef": "State"
+              "queryRef": "Calendar.Date",
+              "nativeQueryRef": "Date",
+              "displayName": "Date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Below schedule MWh"
+                }
+              },
+              "queryRef": "Dispatch.Below schedule MWh",
+              "nativeQueryRef": "Below schedule MWh",
+              "displayName": "Below Schedule"
             },
             {
               "field": {
@@ -216,11 +323,31 @@
                       "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Daily WAPE"
+                  "Property": "Above schedule MWh"
                 }
               },
-              "queryRef": "Dispatch.Daily WAPE",
-              "nativeQueryRef": "Daily WAPE"
+              "queryRef": "Dispatch.Above schedule MWh",
+              "nativeQueryRef": "Above schedule MWh",
+              "displayName": "Above Schedule"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dispatch"
+                    }
+                  },
+                  "Property": "Absolute MWh"
+                }
+              },
+              "queryRef": "Dispatch.Absolute MWh",
+              "nativeQueryRef": "Absolute MWh",
+              "displayName": "Absolute Error (MWh)"
             },
             {
               "field": {
@@ -230,11 +357,12 @@
                       "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Over share"
+                  "Property": "Original daily net Cr"
                 }
               },
-              "queryRef": "Dispatch.Over share",
-              "nativeQueryRef": "Over share"
+              "queryRef": "Dispatch.Original daily net Cr",
+              "nativeQueryRef": "Original daily net Cr",
+              "displayName": "Daily Net (\u20b9 Cr)"
             },
             {
               "field": {
@@ -244,11 +372,12 @@
                       "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Under share"
+                  "Property": "Rolling net Cr"
                 }
               },
-              "queryRef": "Dispatch.Under share",
-              "nativeQueryRef": "Under share"
+              "queryRef": "Dispatch.Rolling net Cr",
+              "nativeQueryRef": "Rolling net Cr",
+              "displayName": "7-Day Mean (\u20b9 Cr)"
             },
             {
               "field": {
@@ -258,11 +387,12 @@
                       "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Max error MWh"
+                  "Property": "Scheduled MU"
                 }
               },
-              "queryRef": "Dispatch.Max error MWh",
-              "nativeQueryRef": "Max error MWh"
+              "queryRef": "Dispatch.Scheduled MU",
+              "nativeQueryRef": "Scheduled MU",
+              "displayName": "Scheduled (MU)"
             },
             {
               "field": {
@@ -272,11 +402,12 @@
                       "Entity": "Dispatch"
                     }
                   },
-                  "Property": "Daily SD MWh"
+                  "Property": "Actual MU"
                 }
               },
-              "queryRef": "Dispatch.Daily SD MWh",
-              "nativeQueryRef": "Daily SD MWh"
+              "queryRef": "Dispatch.Actual MU",
+              "nativeQueryRef": "Actual MU",
+              "displayName": "Actual (MU)"
             }
           ]
         }
@@ -285,16 +416,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Dispatch"
+                    "Entity": "Calendar"
                   }
                 },
-                "Property": "Daily WAPE"
+                "Property": "Date"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }

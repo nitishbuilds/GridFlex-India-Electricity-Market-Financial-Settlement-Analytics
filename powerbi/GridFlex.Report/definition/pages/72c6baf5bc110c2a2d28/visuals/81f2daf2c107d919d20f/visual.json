@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "81f2daf2c107d919d20f",
   "position": {
-    "x": 608,
-    "y": 276,
-    "width": 966,
-    "height": 278,
+    "x": 24,
+    "y": 324,
+    "width": 614,
+    "height": 265,
     "z": 13,
     "tabOrder": 13
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredBarChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -50,8 +50,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Monthly supply and requirement   /   MU'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "Market title"
                 }
               }
             },
@@ -108,25 +113,7 @@
             }
           },
           "selector": {
-            "metadata": "West.Supply MU"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4D5860'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "West.Requirement MU"
+            "metadata": "West.DSM intensity"
           }
         }
       ],
@@ -136,7 +123,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -153,6 +140,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -167,10 +172,35 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
                 }
               }
             }
@@ -187,17 +217,46 @@
                 }
               }
             },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4D5860'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E4E2'"
+                    }
+                  }
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             }
@@ -214,14 +273,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "MarketMonth"
+                      "Entity": "West"
                     }
                   },
-                  "Property": "Period"
+                  "Property": "state"
                 }
               },
-              "queryRef": "MarketMonth.Period",
-              "nativeQueryRef": "Period"
+              "queryRef": "West.state",
+              "nativeQueryRef": "state",
+              "displayName": "State"
             }
           ]
         },
@@ -235,25 +295,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Supply MU"
+                  "Property": "DSM intensity"
                 }
               },
-              "queryRef": "West.Supply MU",
-              "nativeQueryRef": "Supply MU"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "West"
-                    }
-                  },
-                  "Property": "Requirement MU"
-                }
-              },
-              "queryRef": "West.Requirement MU",
-              "nativeQueryRef": "Requirement MU"
+              "queryRef": "West.DSM intensity",
+              "nativeQueryRef": "DSM intensity",
+              "displayName": "DSM Intensity"
             }
           ]
         },
@@ -267,11 +314,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Shortage MU"
+                  "Property": "Gross DSM MU"
                 }
               },
-              "queryRef": "West.Shortage MU",
-              "nativeQueryRef": "Shortage MU"
+              "queryRef": "West.Gross DSM MU",
+              "nativeQueryRef": "Gross DSM MU",
+              "displayName": "Gross DSM (MU)"
             },
             {
               "field": {
@@ -281,11 +329,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Shortage rate"
+                  "Property": "Matched supply MU"
                 }
               },
-              "queryRef": "West.Shortage rate",
-              "nativeQueryRef": "Shortage rate"
+              "queryRef": "West.Matched supply MU",
+              "nativeQueryRef": "Matched supply MU",
+              "displayName": "Supply (MU)"
             },
             {
               "field": {
@@ -295,11 +344,12 @@
                       "Entity": "West"
                     }
                   },
-                  "Property": "Demand change"
+                  "Property": "Matched shortage rate"
                 }
               },
-              "queryRef": "West.Demand change",
-              "nativeQueryRef": "Demand change"
+              "queryRef": "West.Matched shortage rate",
+              "nativeQueryRef": "Matched shortage rate",
+              "displayName": "Shortage Rate"
             }
           ]
         }
@@ -308,16 +358,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "MarketMonth"
+                    "Entity": "West"
                   }
                 },
-                "Property": "Period"
+                "Property": "DSM intensity"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }

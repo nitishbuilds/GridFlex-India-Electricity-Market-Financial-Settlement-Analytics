@@ -168,7 +168,7 @@ A version replaces the previous balance only for the named buyer and week. Compa
 
 **Tolerance INR**
 
-`1.605`
+`IF([Balances]>0,1.605)`
 
 **Passed**
 
@@ -224,7 +224,7 @@ A version replaces the previous balance only for the named buyer and week. Compa
 
 **Reversal direction**
 
-`IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Pay → Receive",[To payable]>0,"Receive → Pay"))`
+`IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Payable → Receivable",[To payable]>0,"Receivable → Payable"))`
 
 **Reversal focus**
 
