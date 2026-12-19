@@ -1,0 +1,23 @@
+name: Settlement availability
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/availability.yml']
+  schedule:
+    - cron: '23 4 * * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check annual WRPC indexes and count statement links
+        run: |
+          for path in DSM_342 DSMUI%20Account%20_1105; do
+            curl -fsSL --max-time 45 --retry 1 "https://www.wrpc.gov.in/menu/$path" -o index.html
+            echo "$path"
+            sha256sum index.html
+            grep -ioE '\.(pdf|zip)' index.html | sort | uniq -c
+            sleep 3
+          done
