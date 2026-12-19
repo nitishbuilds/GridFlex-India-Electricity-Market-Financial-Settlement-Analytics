@@ -1,0 +1,10 @@
+.env
+.venv/
+data/raw/
+data/cache/
+*.log
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.pbi/
+*.pbix
