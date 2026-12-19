@@ -141,7 +141,11 @@ def test_publications():
         amount = pd.read_csv(OUT / "audit.csv").latest.sum() / 1e7
         assert f"{amount:,.2f}" in doc[1].get_text()
     with fitz.open("reports/Analytical_Findings.pdf") as doc:
-        assert len(doc) == 5 and all("REPORT MOCKUP" in page.get_text() for page in doc)
+        assert len(doc) == 5 and all(
+            "Independent Analytical Exhibit" in page.get_text()
+            and "REPORT MOCKUP" not in page.get_text()
+            for page in doc
+        )
     cells = json.loads(Path("notebooks/Settlement_review.ipynb").read_text())["cells"]
     code = [c for c in cells if c["cell_type"] == "code"]
     assert len(code) == 6 and all(c["outputs"] and c["execution_count"] for c in code)

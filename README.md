@@ -11,7 +11,7 @@ Python extracts official electricity accounts. PostgreSQL reconciles each buyer-
 
 ![Original and revised signed balances by buyer and settlement week. Blue arrows end at receivables and orange arrows end at payables.](assets/page4.png)
 
-*Independent analytical exhibit from the [signed ledger](data/reporting/audit.csv). The native report uses diverging bars and a sortable ledger.*
+*Independent analytical exhibit from the [signed ledger](data/reporting/audit.csv). The native report pairs diverging bars with a reversals-only table. Reconciliation retains the complete ledger.*
 
 ## What to review before close
 
@@ -28,7 +28,7 @@ Python extracts official electricity accounts. PostgreSQL reconciles each buyer-
 
 ## Explore the report
 
-Download the complete repository with **Code → Download ZIP**, extract it, then open **powerbi/GridFlex.pbip** in current Windows Power BI Desktop. Choose **Home → Refresh** with **DataRoot** blank. The embedded snapshot needs no database, API key or Python installation. Desktop rendering and interaction checks remain pending.
+Download the complete repository with **Code → Download ZIP**, extract it, then open **powerbi/GridFlex.pbip** in current Windows Power BI Desktop. Choose **Home → Refresh** with **DataRoot** blank. The embedded snapshot needs no database, API key or Python installation. The previous report was opened and tested in Windows Desktop. The [revised report checklist](powerbi/POWERBI_SETUP.md) covers full numeric display, ranking and the new filter behaviour. These changes await Windows verification.
 
 | Page | Question | Exhibit |
 |---|---|---|

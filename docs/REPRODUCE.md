@@ -17,6 +17,8 @@ Run `python -m src.powerbi` separately to regenerate the report definitions, the
 
 The input schema, row counts, approved dates and example controls describe this specific release. They deliberately stop publication on a different cohort. Revisit captions and fixed coverage assertions before changing scope. Open the executed notebook directly on GitHub or in a Jupyter client using the same Python environment. For full PBIR validation, clone [Microsoft json-schemas](https://github.com/microsoft/json-schemas) separately at 9466033818aa238128c918ea1082d5421a2d92d8 and pass its repository root to `python tests/schemas.py ../json-schemas`.
 
+For the separate theme and formatting check, download Microsoft’s [theme schema 2.160](https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.160.json) and run `python tests/schemas.py ../json-schemas ../reportThemeSchema-2.160.json`. The check maps literal formatting properties to the relevant native visual type. Dynamic expressions require Desktop execution.
+
 ## Source replay and updating
 
 - `python run_analysis.py --replay` reads cached originals or requests missing files and verifies the release hashes before extraction. Public documents can move or be regenerated. A changed document must be reviewed separately. When downloads are interrupted, place the permitted original at data/raw/ followed by its recorded SHA-256 filename without extension. Re-run to verify. No need for raw files to use the snapshot.

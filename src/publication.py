@@ -112,8 +112,10 @@ class Page:
     def foot(self, action, evidence):
         """Pair one implication with the period and source boundary."""
         self.label(76, 1215, action, 31, bold=True, limit=1678)
-        self.label(76, 1285, "Source   " + evidence, 25, GREY, limit=1370)
-        self.label(1754, 1285, "REPORT MOCKUP", 21, GREY, "right", True)
+        self.label(76, 1285, "Source   " + evidence, 25, GREY, limit=1250)
+        self.label(
+            1754, 1285, "Independent Analytical Exhibit", 21, GREY, "right", True
+        )
 
     def save(self, pdf, index=None):
         """Export the same geometry to a vector page and an independent high-resolution preview."""

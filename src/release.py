@@ -123,6 +123,12 @@ def evidence(s):
             s.south,
             f"Cut {cut:.0%}",
         )
+    by_buyer = movement.abs().groupby(level="state").sum().nlargest(2)
+    add(
+        "Largest two contributors",
+        f"{by_buyer.sum()/movement.abs().sum():.2%}",
+        " + ".join(by_buyer.index) + " / total absolute movement",
+    )
     i = (s.largest.state, s.largest.week)
     add(
         "Original → latest",
@@ -143,6 +149,20 @@ def evidence(s):
         "Matched supply",
         f"{common.met.sum():,} MU",
         "Sum energy met for matching months",
+        "market + supply",
+        s.matched,
+    )
+    add(
+        "Matched shortage",
+        f"{common.gap.sum():,} MU",
+        "Published gaps in matched months",
+        "market + supply",
+        s.matched,
+    )
+    add(
+        "Matched shortage rate",
+        f"{common.gap.sum()/common.need.sum():.2%}",
+        "Published gaps / requirement in matched months",
         "market + supply",
         s.matched,
     )

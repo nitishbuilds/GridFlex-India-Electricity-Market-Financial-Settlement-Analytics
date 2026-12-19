@@ -2,7 +2,7 @@
 
 Use the **current monthly 64-bit Power BI Desktop for Windows** from [Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=58494). The project requires [PBIP projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [enhanced PBIR reports](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report) and [TMDL semantic models](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset). Use the standard Desktop edition. Report Server builds may lag these features. The oldest compatible build has not been established.
 
-The project contains an **embedded historical snapshot**. Local viewing needs no Python, PostgreSQL, Power BI service workspace or API credentials. The [release checks](../docs/VERIFICATION.md) cover file structure and data. Opening, refresh, DAX evaluation and visual interactions still require a Windows check.
+The project contains an **embedded historical snapshot**. Local viewing needs no Python, PostgreSQL, Power BI service workspace or API credentials. The [release checks](../docs/VERIFICATION.md) cover file structure and data. The preceding release was opened and tested on Windows. Use a fresh extraction to verify the revised report. Keep the previous folder and any local changes separate.
 
 ## First opening
 
@@ -35,11 +35,13 @@ Open the **Data** pane and expand Audit. Select the calculator icon for **Latest
 
 Use **Ctrl + click** on the top navigator while editing, or click a page tab. Slicers are local to each page. Click the eraser on a slicer's header when available or reopen the dropdown and deselect the item. Click empty canvas to remove chart selections. Clear page and report filters in the Filters pane as well. Reopen the original project without saving if an edit changes the starting view.
 
-1. **Overview** · Check original, latest, signed and absolute movement. Select Karnataka in Buyer. The line title and totals should change. Select a buyer bar, inspect the table and hover over a weekly point. Clear both selections.
-2. **Scheduling** · Select the week beginning 30 November 2026. Compare daily and interval error for that week. Select an earlier week alone and expect blank interval figures and a coverage message. Clear the week. Select each tail cut individually. This models a hypothetical reduction with credits and adjustments held fixed. Multiple distinct cuts have no single scenario.
-3. **Reconciliation** · Clear filters. Check passed, failures, maximum residual and the tolerance. Sort the detail by maximum error. Filter a single buyer and Monday. Compare the rupee residual to that row in the audit CSV. A rounding difference within tolerance passes.
-4. **Revision risk** · Filter **To receivable** and **To payable** separately. Then clear status and select Karnataka and 18 May 2026. Hover over the bar for original and latest amounts. Blue is the negative endpoint and orange the positive endpoint. The ledger identifies the direction. Choose **Unrevised** to test the no-reversal message.
-5. **Market & grid** · Select Madhya Pradesh and check intensity. The national series should remain unchanged. Select May 2026. CEA supply remains, while DSM intensity and national coverage are unavailable. Clear the month and test provisional versus revised status. That filter applies to CEA state observations only.
+1. **Overview** · Look for 1,495.92 and 1,462.99 on the cards, with ₹ Cr in their titles. Check the top two buyers’ share against the table below. Select Karnataka alone and expect ₹381.16 crore latest. Inspect a weekly change, hover over the trend and clear selections.
+2. **Scheduling** · Unfiltered, the scheduled and actual cards should show 153,539.23 and 153,300.68 MU. Choose 15% and check ₹55.50 crore hypothetical impact. Clear the cut. Select the week of 30 November and expect 1.75% daily and 4.00% interval WAPE. Add Karnataka and expect 2.21% and 5.30%. Inspect the daily variance bars. Choose an earlier week alone and check for blank interval results. Clear filters.
+3. **Reconciliation** · Check 180 passed and zero failures. The largest residual of ₹1.24 is ₹0.365 below the ₹1.605 allowance. Compare a buyer-week’s original, latest and signed difference to the ledger. The residual checks the original only.
+4. **Revision risk** · With all filters clear, confirm nine detail rows, ₹166.49 crore absolute movement across all balances and −₹32.93 crore net change. Select Karnataka and 18 May 2026. Expect “1 reversal” and ₹19.42 crore payable becoming ₹4.40 crore receivable. Clear both filters. Try each direction separately, then select Unrevised and check the empty state. Reconciliation provides all buyer-weeks.
+5. **Market & grid** · Verify a blank total rank, Madhya Pradesh first at 1.76% and Gujarat first when Madhya Pradesh is excluded. Check 15 comparable months and 23 CEA months before filtering. Matched shortage is 71 MU against 584,270 MU requirement. All CEA months include 490 MU shortage. The chart shows requirement less supply, which differs from published shortage by 1 MU in the matched period due to a source rounding discrepancy. Select May 2026 to verify that supply remains while DSM and national data are unavailable. National observations should respond to month only.
+
+Check the cards for unwanted K or M suffixes and the ledgers for clipping at Fit to page and Actual size. The headings carry the units. In the matched table a small positive shortage can round to 0.00%, so read the MU amount alongside the rate.
 
 ## Independent expected values
 
@@ -71,9 +73,12 @@ The [verification script](../src/release.py) uses [processed source tables](../d
 | Scenario | 18.50 Cr | 30 Mar – 6 Dec 2026 | operations | Highest fifth of debit days per buyer × 25% × cut | Cut 5% |
 | Scenario | 37.00 Cr | 30 Mar – 6 Dec 2026 | operations | Highest fifth of debit days per buyer × 25% × cut | Cut 10% |
 | Scenario | 55.50 Cr | 30 Mar – 6 Dec 2026 | operations | Highest fifth of debit days per buyer × 25% × cut | Cut 15% |
+| Largest two contributors | 96.94% | 30 Mar – 6 Dec 2026 | versions | Karnataka + Telangana / total absolute movement | All |
 | Original → latest | 19.42 Cr → −4.40 Cr | 2026-05-18 | versions | Compare endpoints | Karnataka |
 | Gross DSM | 8,616.16 MU | Jan 2025 – Mar 2026 | market | Sum import and export magnitudes | All |
 | Matched supply | 584,200 MU | Jan 2025 – Mar 2026 | market + supply | Sum energy met for matching months | All |
+| Matched shortage | 71 MU | Jan 2025 – Mar 2026 | market + supply | Published gaps in matched months | All |
+| Matched shortage rate | 0.01% | Jan 2025 – Mar 2026 | market + supply | Published gaps / requirement in matched months | All |
 | DSM intensity | 1.47% | Jan 2025 – Mar 2026 | market + supply | Gross DSM / matched supply | All |
 | DSM intensity | 1.71% | Jan 2025 – Mar 2026 | market + supply | Gross DSM / matched supply | Gujarat |
 | DSM intensity | 1.76% | Jan 2025 – Mar 2026 | market + supply | Gross DSM / matched supply | Madhya Pradesh |

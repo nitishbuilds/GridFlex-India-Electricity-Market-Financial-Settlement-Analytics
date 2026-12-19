@@ -55,6 +55,12 @@ The three weekly component legs are displayed in whole rupees. Three independent
 
 [Western](../data/reporting/western.csv) records energy status after version selection. Year-over-year requirement growth needs two revised observations exactly 12 months apart. Shortage uses published energy gap divided by published requirement, avoiding reconstruction from rounded components. [Grid](../data/reporting/grid.csv) links national days by month only. The [model map](../powerbi/POWERBI_SETUP.md) documents the single-direction relationships.
 
+### Market comparison and direction changes
+
+Matched shortage divides the sum of published energy gaps by the sum of requirements on state-months with gross DSM volume. The full CEA shortage card includes later unmatched observations. Reported supply plus shortage can differ from requirement because these figures are published at whole-MU precision. The western ranking uses the selected peer set and is blank outside a state row. The national series retains its time-only relationship.
+
+The reversal detail filter is local to one table. Aggregate movement includes every buyer-week in the current slicer selection. Reconciliation retains the full ledger. Weekly revision bars separate positive and negative net movements. Daily variance is actual less scheduled across selected buyers, so opposing errors may offset. The absolute error in the tooltip sums buyer-day magnitudes before netting.
+
 ## Calculation map
 
 [Power BI measures](../powerbi/Measures.md) use filter context. Select a buyer to recalculate totals and ratios on the southern pages. The western visual has no buyer relationship. Weekly dates filter Monday keys. History records all replacements. The main financial cards aggregate Audit, which contains one latest row per buyer-week. Peak is a maximum across the selection, never a sum of non-coincident peaks.
