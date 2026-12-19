@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "a684807a7eeb5ba4fe08",
+  "position": {
+    "x": 12,
+    "y": 470,
+    "width": 642,
+    "height": 298,
+    "z": 47012,
+    "tabOrder": 47012
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "West.month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "West.status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "Shortage MU"
+                }
+              },
+              "queryRef": "West.Shortage MU"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "West"
+                    }
+                  },
+                  "Property": "Revision MU"
+                }
+              },
+              "queryRef": "West.Revision MU"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly status \u00b7 November provisional'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

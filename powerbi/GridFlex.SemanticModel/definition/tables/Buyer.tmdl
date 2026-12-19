@@ -1,0 +1,11 @@
+table Buyer
+
+	column 'State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+
+	partition Buyer = m
+		mode: import
+		source =
+			Table.RenameColumns(Table.Distinct(Table.SelectColumns(Dispatch, {"state"})), {{"state","State"}})

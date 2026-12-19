@@ -1,0 +1,58 @@
+table Hour
+
+	measure 'Block WAPE' = DIVIDE(SUM('Hour'[absolute_mwh]),SUM('Hour'[schedule_mwh]))
+		formatString: 0.00%
+
+	column 'state'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'hour'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: hour
+
+	column 'blocks'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: blocks
+
+	column 'absolute_mwh'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: absolute_mwh
+
+	column 'schedule_mwh'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: schedule_mwh
+
+	column 'net_inr'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: net_inr
+
+	column 'over_blocks'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: over_blocks
+
+	column 'mean_hz'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: mean_hz
+
+	partition Hour = m
+		mode: import
+		source =
+			let
+			    // Use the embedded release when the optional data folder is blank.
+			    Frozen = Binary.Decompress(Binary.FromText("H4sIAAAAAAACA22ZzY4cxxGE73oKPUCzUT9Zf0efDRg++C6spIUpiKIAkrIBP72/qKzuqR2uDhSGnI6pyoqMiKz++u3l2+vx8c+/vhw/f/rzl9+/Hi8/f/3z01/fXn/6478fj6+/fHz99a9P/uHz67effvv85fjzP69fflrf/uP15fNPH//3w98+//rxy8uP//zy8uvr149HOFI/RhtnGKmkcMSRUzrTaCXwoZdRWjxHsND52A4b56iJf3vGicLptZy1h5ENnBj40BzHLFmpZy4xxAzsxOmpl/aMkyYOvxlK6n0cKeSazlID/x0foo3aUjh7bcPy4evpwMRnnCyc1uyMLcfWjxRr7nzXcXrrsZ0lplTTwYoE00L+fjk2YUYFJrbCcizxIXXfVomWQzxLj6PUI1bHsdTrM06Z28qVbVlKbLKW0c50bSuE3lI7Yyzs5ohxApXKjz0D1bkgAyhSSxbUGodXzRc0Yk+hnvzRS74W1N/bWBNODKmwmTQCKyplqNA63KPzfKRe1lvLA9wJZDF8X+g+gfLIZ64VDrGi0PI50gRiZyWxttOspWh3jco7SxoTKXFmvcYxBFwhVCtFRUp1jFzZah09FyjlQO/VKE5Sx5j62UfpBaQGm07IPMsNVMyw2ij7uKo9j+I7pOhrCpyNtWjaXS0qcFkHVzr8OkuxOuzwMg2qZN8hJa9Tr6dBOjotiZhnyZMCqXEWnGrTn/0qU313d9l3R3vFAqlZYu29U5jJgUwF+ZFRS6j55va7LTvJPcxOGxAZZom714o+tBDyGWjSOu5qx/fWU5xKpZzZGkd75NA6gpJ8ZymY2FEs1Fr17bmz/E7PxrpqlM4GBjKROL5xJmdAR4VoD3gGAUT2A14FFTt/h+T0pveRsmqZkhlqctY8WdmycXBhEgLGLnrTje+sqS+kqp9C4GiUnGnd6PyOFI1jzL1nM/Flrum9RonjZiVcGgFgaMlJlYn0gR4KdCL8QYiTSOziNr4veZoEr1XECyZ+BzoGbZkMsJiD/im3zKFeDHhvc2nSG4mHk4ak8hcREahLlrTThL5V9s25LTVp71ApTXZXK2ePpU0lMr4cs7eJ1QAtzxYrS1MrTKD3yJTyajitv4QSQSoIXF+khE2lsN4Ag+hdN4BpMj/8/eXL55dvL7+/uKellsaZqXOoR84ZYmc3tVZhVkXbWoUU1+G7qT0wZmX4MYMzFnKnr1jDVZrcaud5dLdYvPXRDe2B4S3fYj6RZfqbxpglyn5MFQ9in8GQl3Q1hpvZA8PrgalC+4hEH9hzDVeTItKJMrE1FpYvg3Yne2CYY1g8O/+kBi149BnaxEAoOpVgL1qejvLhYg8Mb/Ku0ls2zMVQqsR65wnb6CbhbsEg+LUXN7AHxtXeWQaAxVCCwAfq62dLpTgHaEyD290AT5vxzs6NRkFhiirPWZzm6tfgp5TIOmccLx1143pgeE8XCXdvA4MrlDbSBME3AzNaQl3prlux3LIeGLObkxRGhIeoWEAIS2qPD7lFLIfTzcD0o2xutZHMmVoy68/A61s53WzXjiqeANtyvJVz+tSG4UztaD7tGvUtmBlY/VxIGYFqJk6edBcvhrhFbSCTqvgRdmsS8cOk2xjDcvE0smTOGhRJF0fq83YmWflqP4FIqL2yDhtYcSnkRBBsM0ulB9OeO898QyrKKDmJJuyaU1yKG/jbYdCmpAwbymZNG8okbMb84Tm+VDljRaPqup0S9ckYHAdNY2Ghmy1tKJOy+jIxKRNlQCFqnZOxyrVRybgrn3Y5Rd4saUNpfsyNPFLYLs2Dx5Gy46xLIivNVNEav5Tf2tGGspIWP0e8G2SRXBWISlp+3Y24xs+Tj9AC25xoA3Haco4YMj2DNjZJvpUridKZVOhMFB7Vs82ENmHzgMXIoNCXyb4cBp0Q4opFCD0p5MwhTYlNmwVtKB6uSsEZeLoGoXRFZD9o9BRVPiv91e5I1J+03p0HbeaLOeL1iBtfUqFnH5JuE3rCL8CPePTNejaQi7icbIThGZXtyNlwUcFJixGw8OUWbkP1hbx+efm0HIcu5WeoGsfdumK4Cyw6aQPCMvpAXD7uhuPPz0pALXVDUMokqPDASvUF/mGflvGBcVF1mY0/P4tglY5BV9FOsAmTY01x9F9NSjs4Q7+fd6Px5+f+jR0XUoBIT1jDPV2GYhs0GukOaVKSemMy/vxsWcNg6C4YQUGb3Cat9dcYldswyzEbajMYf96bFQmGy1HtgpaiNh4fNPQBS5JDTtpVv2Uu/ryjGvWvBMaitFfk/k5qhKMHSIZb4BdX/NjX7w0q74kMqhwZBDGNsvP3lTsp/0Dl7RoXlqX447MzNShXDN3qjGOTSvPn6VjsX1GNZ+5mKNvPz6YkliDaqDX+yU9xXsGtJKUsNjGkJ/1b3K1k0cf5h5cmoo5iv5IqvemeqIlM1cjW74ywbGQ9P/kHd5jQS9FI3KLypPOv0FatoU4YbbuG9+Ug63mPf3hVGkxp83mK2b0AMkKYj72S5rPEYzOPBTAJiJJgdpVqA0A6OqOPWTHDgKhc2oc2V3bfWACTgRWLQnGGzAUCo2LLMxoxCQZoqkQE1gqWZSyASUF2T5tw4KIZXnqPZ/gyKoCqSO6f3GIBTA7S4NjdYBDWQF0krGt6JVxBaf4qddnPbhQLoHmGhilKVfJHBPDMbjUshEXgNMbJhmsLyyMWQPdThHmaLNQFmBWjic+FDKgwQKvjGO7paafxmlCIhoxacXYE/XTJCN4AoeYxECLjW2tYMjR5yIyFjgwFPOYZ+tA8JKr7oWG1eaVguyesx52GWWbLL1EPjt0uV4nsHIs7K6Pbg4d9l2E3g66MjT6JVMz4+SxubtlQJTTaJI790pG+s8CNgMCmc+s2BMAIYGsF5BAJOQpHfS+fdiP418sfv3368R8vv/7lZhCV4ygYmeqobLOhJquMBfMnn0EygeTNDTYQ90adBV9jkEMesjT8AiEv6AYJNtKXx36htoG4Nw6cuHBkvZL1daDZ6xF1XRMImymPhyxOW9gwfABp+F+HFZ0x0FSSMLwxQiWiEYFZTrlvd6a0bhg+gJATKCvRB4xCXkDD3R8iBwoxGTPtnh3cHjaMcg+GFULAIH5lQLS+IseI0WAH9cEB1qzqHrGBeJyzhFAm5Z9jShSy61WtSpqMzl1aeTP8eTduFgFJj0RHpn7WHaNyyjpfkh4cjrrEKtcY436xoXizSqZlcyRuzcb90syO5nfsSGvNxz6BbBBuG0G6RGtUMYlZTj7rgZBzxU+QDLbDHLP5xk40n0G6SCKLa/hwTbqv8aCcNXDixcEnzH0I2VF8CsG7mSM75FeCkh+t2Y4MgHbqyo21XDVxD9lRLsISAkksBBm0xMIV2pnmeZoNIiv2cLLvduRprg1dRgPWpH20dPIububkG+hBvJbSvus/jzQZ/cH8aBHiUcdRQl23NUQa1JnZqsLFsRnKDlLWTQQTug3k+6Cyui0ay9mLolFR4dnZQnFX2VHqjYKhF4jZhm7sW16EYxQvg7iJOGnEi5u37DBtFXdIHVn9gU/Ou0tfzNQZ5J15eE6Rm8HsKN0noqF7zN5ZG9MYwbN5VviA+Sa9QWBISxLIzWV2FB9DkOhzkBWKHYOffkQm/k/6CXw2ksAlb9NqdnlbdqNOLJGMdOgeU28HHEVuFfRKQof1mMGf1rLGkKor1Fx0V0grJRwgrR0FegMfRWkyXCqb7ewoTt0Sw9z60FUEeemsYYVANpnlK1VLvVCeCbMGEbyBKShyTAdje+w36wghTNRSiayIUXcDev308vnfL5/XMBKFUaRMkuXKstqycWY/6MLgS5iPlw8v/7kxlv0wJorn811CUCJctxuMfkNq1eqbqxr3nxtklgSfgO+WTUEQwjziBI2rz5xHLddelv3cEPkydGpXoi5BUGj65WK+6ZpBVwOsZtFkuc8NscynwUmGEqlP181VXcMRlQyW5jWxZm/b3efG8D6ODKeMBByJbhTHuG7QmNvZXyaqUap23Wss87kx/PYrEYFgN65NUkMAz1TXtYZujHRJWqhHvUD602bcezJlgwJFKQxX1hXUukkIxTNfJLjEC2R5zw0yW7gVjStgUHjOZ/rLesem7IMsMIXYPe2Wt+vwpFjlNvxkjweiAan6ukGDdTxA48P2+71heyrI9ZoG7wzqbXoi6BquLl1DV1ArTFaX9Vc+Wc7zAHGmBmwBmnSdX2YG04ufmXHQ56FrPt0sXJtZvvPA8NiIEAdD+3Q9o0ud0NZ1OmMfgJncer8srM97Wfe09CqjU5BdRL3FbC5oshwG21OCJB3e38psIE5VC7pIpVwUhAihoXhSBBvvlFWDoK5m4hvTeYB4UGLSOXW7Op9DkBBFvw/MhOCmVXJg8b79zm/bbr2JmcYVyGUarouGK28aRhibIyEFR7vZ0eY4D5BlOBg4itY1EvXAT1u8Xg2SxgOiz1j3uABfjvNAWZe1Q8ToMriUdMDrTWVrJBPoynDDYgSyGc4DZCyW8GsUTxd+QfpVlp4hLrpToyHQ53ips/vNQ86crykz5rY6sieVjA+vtxxN712zrnLxjLd28wDxF+WmtyFh6EVmmzPWdV1FtjG9Ph0B6V6JoD8JvHtN85eSbaoWQRIxXtcVA5YNvZMko75927Jh5PUCOOtep+itM8VQCl8qkBi2SAeBuM8R7KPO/wHAMl8biiAAAA==", BinaryEncoding.Base64), Compression.GZip),
+			    Bytes = if DataRoot = "" then Frozen else File.Contents(DataRoot & "/processed/hourly.csv"),
+			    Parsed = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Names = Table.PromoteHeaders(Parsed),
+			    Clean = Table.ReplaceValue(Names, "", null, Replacer.ReplaceValue, Table.ColumnNames(Names)),
+			    Typed = Table.TransformColumnTypes(Clean, {{"state", type text}, {"hour", Int64.Type}, {"blocks", Int64.Type}, {"absolute_mwh", type number}, {"schedule_mwh", type number}, {"net_inr", type number}, {"over_blocks", Int64.Type}, {"mean_hz", type number}}, "en-US")
+			in
+			    Typed

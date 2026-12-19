@@ -1,0 +1,13 @@
+{
+  "name": "GridFlex",
+  "dataColors": [
+    "#087B78",
+    "#193B59",
+    "#CE753B",
+    "#4479A1",
+    "#866B94"
+  ],
+  "foreground": "#122F49",
+  "background": "#FFFFFF",
+  "tableAccent": "#087B78"
+}

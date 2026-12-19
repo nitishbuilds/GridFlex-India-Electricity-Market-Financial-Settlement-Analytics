@@ -1,23 +1,31 @@
-name: Settlement availability
+name: Publication watch and quality checks
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/availability.yml']
+    branches: [main]
   schedule:
     - cron: '23 4 * * *'
 permissions:
   contents: read
 jobs:
-  check:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Check annual WRPC indexes and count statement links
-        run: |
-          for path in DSM_342 DSMUI%20Account%20_1105; do
-            curl -fsSL --max-time 45 --retry 1 "https://www.wrpc.gov.in/menu/$path" -o index.html
-            echo "$path"
-            sha256sum index.html
-            grep -ioE '\.(pdf|zip)' index.html | sort | uniq -c
-            sleep 3
-          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python run_analysis.py
+      - run: python -m pytest -q
+      - name: Stage public index fingerprints
+        if: github.event_name != 'push'
+        run: python -m src.refresh
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          name: publication-watch
+          path: data/raw/availability.json
+          retention-days: 14

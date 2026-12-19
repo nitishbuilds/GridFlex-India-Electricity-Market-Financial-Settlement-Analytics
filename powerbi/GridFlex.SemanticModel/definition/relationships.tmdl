@@ -1,0 +1,39 @@
+relationship Dispatch_state
+	fromColumn: Dispatch.'state'
+	toColumn: Buyer.State
+	crossFilteringBehavior: oneDirection
+
+relationship Dispatch_day
+	fromColumn: Dispatch.'day'
+	toColumn: Calendar.Date
+	crossFilteringBehavior: oneDirection
+
+relationship Audit_state
+	fromColumn: Audit.'state'
+	toColumn: Buyer.State
+	crossFilteringBehavior: oneDirection
+
+relationship Audit_week
+	fromColumn: Audit.'week'
+	toColumn: Calendar.Date
+	crossFilteringBehavior: oneDirection
+
+relationship History_state
+	fromColumn: History.'state'
+	toColumn: Buyer.State
+	crossFilteringBehavior: oneDirection
+
+relationship History_week
+	fromColumn: History.'week'
+	toColumn: Calendar.Date
+	crossFilteringBehavior: oneDirection
+
+relationship West_month
+	fromColumn: West.'month'
+	toColumn: Calendar.Date
+	crossFilteringBehavior: oneDirection
+
+relationship Hour_state
+	fromColumn: Hour.'state'
+	toColumn: Buyer.State
+	crossFilteringBehavior: oneDirection
