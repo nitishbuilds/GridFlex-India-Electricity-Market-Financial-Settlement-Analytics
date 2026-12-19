@@ -1,6 +1,7 @@
 """Load typed PostgreSQL facts and export repeatable analytical views."""
 
 import os
+from io import BytesIO
 from pathlib import Path
 import psycopg
 import pandas as pd
@@ -15,6 +16,7 @@ VIEWS = [
     "comparison",
     "monthly",
     "western",
+    "grid",
 ]
 
 
@@ -44,23 +46,29 @@ def build():
         ).fetchall()
         if holds:
             raise ValueError(holds[:8])
+        outputs = {}
         for table in VIEWS:
             # Use a stable ordering for transparent snapshot comparisons.
-            order = "1,2,4" if table == "history" else "1,2"
+            order = {"history": "1,2,4", "exceptions": "1,2,3", "dispatch": "1,2"}.get(
+                table, "1,2"
+            )
             with conn.cursor().copy(
                 f"COPY (SELECT * FROM {table} ORDER BY {order}) TO STDOUT WITH CSV HEADER"
             ) as stream:
-                (OUT / f"{table}.csv").write_bytes(
-                    b"".join(bytes(chunk) for chunk in stream)
-                )
+                outputs[table] = b"".join(bytes(chunk) for chunk in stream)
         # Check independently computed state totals against SQL before publishing.
         facts = pd.read_csv("data/processed/operations.csv")
         computed = facts.groupby("state").net_p.sum().sort_index()
         reported = (
-            pd.read_csv(OUT / "comparison.csv").set_index("state").net.sort_index()
+            pd.read_csv(BytesIO(outputs["comparison"]))
+            .set_index("state")
+            .net.sort_index()
         )
         if not computed.eq((reported * 100).round()).all():
             raise ValueError("Python / SQL variance")
+        # Publish only after the independent financial control has passed.
+        for table, payload in outputs.items():
+            (OUT / f"{table}.csv").write_bytes(payload)
 
 
 if __name__ == "__main__":

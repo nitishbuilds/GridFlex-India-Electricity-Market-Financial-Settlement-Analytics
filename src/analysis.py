@@ -27,8 +27,8 @@ def analyse():
         ry = pd.DataFrame(y.values[ix]).rank(axis=1)
         low, high = rx.corrwith(ry, axis=1).quantile([0.025, 0.975])
         # Freeze the first 24 weeks' screen, then describe its frequency in the last 12 weeks.
-        train = g.iloc[:168]
-        hold = g.iloc[168:]
+        boundary = 7 * (g.week.nunique() * 2 // 3)
+        train, hold = g.iloc[:boundary], g.iloc[boundary:]
         limit = train.payable.quantile(0.95)
         result.append(
             [
@@ -69,18 +69,18 @@ def analyse():
     pd.DataFrame(
         result,
         columns="state rho lower upper autocorrelation median_inr_mwh weekend_inr weekday_inr train_p95 test_days_above test_payable_share".split(),
-    ).to_csv(OUT / "statistics.csv", index=False, float_format="%.6f")
+    ).to_csv(OUT / "statistics.csv", index=False)
     pd.DataFrame(
         flags,
         columns="state day metric upper_fence_inr observed_inr excess_inr error_mwh source_week hypothesis confidence follow_up".split(),
     ).sort_values("excess_inr", ascending=False).to_csv(
-        OUT / "investigations.csv", index=False, float_format="%.2f"
+        OUT / "investigations.csv", index=False
     )
     # Weight by aggregate supplied energy, not the average of monthly ratios.
     w = pd.read_csv(OUT / "western.csv").dropna(subset=["gross_mu"])
     p = w.groupby("state")[
-        ["gross_mu", "supplied_mu", "net_import_mu", "shortage_mu"]
+        ["gross_mu", "supplied_mu", "net_import_mu", "shortage_mu", "required_mu"]
     ].sum()
     p["intensity"] = p.gross_mu / p.supplied_mu
-    p["shortage_rate"] = p.shortage_mu / (p.supplied_mu + p.shortage_mu)
-    p.to_csv(OUT / "benchmark.csv", float_format="%.9f")
+    p["shortage_rate"] = p.shortage_mu / p.required_mu
+    p.to_csv(OUT / "benchmark.csv")

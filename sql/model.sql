@@ -13,7 +13,7 @@ ALTER TABLE dim_date ADD PRIMARY KEY(day);
 -- Require one day per buyer. Monetary integers are paise.
 CREATE TEMP TABLE operations(
  day date REFERENCES dim_date, state text REFERENCES dim_state,
- week date NOT NULL CHECK(day BETWEEN week AND week+6 AND extract(isodow FROM week)=1),
+ week date NOT NULL REFERENCES dim_date CHECK(day BETWEEN week AND week+6 AND extract(isodow FROM week)=1),
  schedule_mwh numeric NOT NULL CHECK(schedule_mwh>0), actual_mwh numeric NOT NULL,
  error_mwh numeric NOT NULL CHECK(error_mwh=actual_mwh-schedule_mwh),
  debit_p bigint NOT NULL CHECK(debit_p>=0),credit_p bigint NOT NULL CHECK(credit_p>=0),
@@ -40,5 +40,5 @@ CREATE TEMP TABLE national(
  day date PRIMARY KEY REFERENCES dim_date,volume_mu numeric NOT NULL,low numeric,high numeric,
  mean_rate numeric CHECK(mean_rate BETWEEN low AND high), source text,spread numeric);
 CREATE TEMP TABLE hourly(
- state text REFERENCES dim_state,hour int CHECK(hour BETWEEN 0 AND 23),blocks int CHECK(blocks=28),
- absolute_mwh numeric,schedule_mwh numeric,net_inr numeric,over_blocks int,mean_hz numeric,PRIMARY KEY(state,hour));
+ state text REFERENCES dim_state,week date REFERENCES dim_date,hour int CHECK(hour BETWEEN 0 AND 23),blocks int CHECK(blocks=28),
+ absolute_mwh numeric,schedule_mwh numeric,net_inr numeric,over_blocks int,mean_hz numeric,PRIMARY KEY(state,week,hour));

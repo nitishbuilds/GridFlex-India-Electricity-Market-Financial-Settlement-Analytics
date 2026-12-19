@@ -39,6 +39,7 @@ def main():
     database.build()
     validate.validate()
     analysis.analyse()
+    validate.verify_exports()
     if args.reports:
         from src import workbook, publication
 

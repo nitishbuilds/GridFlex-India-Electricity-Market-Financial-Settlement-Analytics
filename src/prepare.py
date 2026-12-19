@@ -185,7 +185,7 @@ def west():
     )
     panel["net_import_mu"] = panel.import_mu - panel.export_mu
     panel["gross_mu"] = panel.import_mu + panel.export_mu
-    panel.to_csv(INPUT / "market.csv", index=False, float_format="%.9f")
+    panel.to_csv(INPUT / "market.csv", index=False)
     cea = pd.DataFrame(
         rows,
         columns="month state kind version need met gap residual source page".split(),
@@ -196,7 +196,7 @@ def west():
     )
     # Keep national price context separate from state charges.
     daily["spread"] = daily.high - daily.low
-    daily.to_csv(INPUT / "national.csv", index=False, float_format="%.8f")
+    daily.to_csv(INPUT / "national.csv", index=False)
     print("Supply, market and national rows:", len(cea), len(panel), len(daily))
 
 
@@ -316,6 +316,21 @@ def blocks(daily):
                 pd.date_range(LAST, periods=672, freq="15min", tz="Asia/Kolkata")
             ):
                 raise ValueError(name)
+            fields = d[
+                [
+                    "sch_total",
+                    "act_total",
+                    "dev",
+                    "freq",
+                    "Overdrawl_Charges",
+                    "Underdrawl_Charges",
+                    "Postfacto_Charges",
+                ]
+            ]
+            if not np.isfinite(fields.to_numpy()).all() or not np.allclose(
+                d.act_total - d.sch_total, d.dev, atol=0.001
+            ):
+                raise ValueError(f"Incomplete or inconsistent blocks: {state}")
             # These columns are interval energy already, as confirmed by the daily match.
             d["net"] = -(
                 d.Overdrawl_Charges + d.Underdrawl_Charges + d.Postfacto_Charges
@@ -329,12 +344,16 @@ def blocks(daily):
             delta = totals.to_numpy() - official[
                 ["schedule_mwh", "actual_mwh", "net_p"]
             ].to_numpy() / [1, 1, 100]
-            if (np.abs(delta) > [0.006, 0.006, 0.016]).any():
+            if (
+                not np.isfinite(delta).all()
+                or (np.abs(delta) > [0.006, 0.006, 0.016]).any()
+            ):
                 raise ValueError((state, delta))
             for hour, g in d.groupby(stamps.dt.hour):
                 result.append(
                     [
                         state,
+                        LAST,
                         hour,
                         len(g),
                         g.dev.abs().sum(),
@@ -346,8 +365,8 @@ def blocks(daily):
                 )
     pd.DataFrame(
         result,
-        columns="state hour blocks absolute_mwh schedule_mwh net_inr over_blocks mean_hz".split(),
-    ).to_csv(INPUT / "hourly.csv", index=False, float_format="%.6f")
+        columns="state week hour blocks absolute_mwh schedule_mwh net_inr over_blocks mean_hz".split(),
+    ).to_csv(INPUT / "hourly.csv", index=False)
 
 
 def prepare():

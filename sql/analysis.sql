@@ -18,7 +18,15 @@ WITH totals AS (
  FROM history GROUP BY state,week
 )
 SELECT state,week,days,payable,receivable,adjustment,daily_inr,original,latest,
- daily_inr-original AS difference, latest-original AS change_inr,revisions,lag_days,steps
+ daily_inr-original AS difference, latest-original AS change_inr,revisions,lag_days,steps,
+ -- A zero is neither payable nor receivable. Count strict sign changes only.
+ CASE WHEN original>0 AND latest<0 THEN 'To receivable'
+      WHEN original<0 AND latest>0 THEN 'To payable'
+      WHEN revisions>0 THEN 'Revised without reversal'
+      ELSE 'Unrevised' END AS revision_status,
+ state || '  /  ' || to_char(week,'DD Mon YYYY') AS balance,
+ CASE WHEN abs(daily_inr-original)>1.605 THEN 'Review'
+      WHEN daily_inr=original THEN 'Exact' ELSE 'Rounding' END AS control
 FROM totals FULL JOIN bridge USING(state,week);
 
 -- Separate missing matches and component failures from expected display rounding.
@@ -41,6 +49,8 @@ SELECT o.state,o.day,o.week,d.month,d.weekend,schedule_mwh,actual_mwh,error_mwh,
  adjustment_p/100.0 AS adjustment,net_p/100.0 AS net,
  (debit_p+credit_p)/100.0 AS exposure,
  row_number() OVER cost AS cost_rank,
+ -- Include a whole number of dates covering at least a fifth of each buyer's days.
+ ceil(count(*) OVER (PARTITION BY state)*0.2)::int AS tail_days,
  sum(debit_p) OVER cost/nullif(sum(debit_p) OVER(PARTITION BY state),0) AS cumulative_share,
  avg(net_p/100.0) OVER(PARTITION BY state ORDER BY o.day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rolling_net
 FROM operations o JOIN dim_date d USING(day)
@@ -53,10 +63,10 @@ WITH metrics AS (
  sum(absolute_mwh)/sum(abs(schedule_mwh)) AS wape,avg(error_mwh) AS bias,
  avg((error_mwh>0)::int) AS over_share,avg((error_mwh<0)::int) AS under_share,
  max(absolute_mwh) AS worst_mwh,stddev_samp(error_mwh/schedule_mwh) AS dispersion,
- sum(exposure)/sum(actual_mwh) AS inr_mwh,sum(payable) AS payable,sum(receivable) AS receivable,
+ sum(exposure)/nullif(sum(actual_mwh),0) AS inr_mwh,sum(payable) AS payable,sum(receivable) AS receivable,
  sum(net) AS net,avg(net) AS mean_net,max(exposure) AS peak_exposure,stddev_samp(net) AS volatility,
  percentile_cont(0.95) WITHIN GROUP(ORDER BY payable) AS p95,
- sum(payable) FILTER(WHERE cost_rank<=51)/sum(payable) AS top51
+ sum(payable) FILTER(WHERE cost_rank<=tail_days)/nullif(sum(payable),0) AS top_share
  FROM dispatch GROUP BY state
 )
 SELECT *,dense_rank() OVER(ORDER BY wape) AS accuracy_rank FROM metrics;
@@ -88,3 +98,8 @@ SELECT p.*,m.import_mu,m.export_mu,m.net_import_mu,m.gross_mu,
  gross_mu/nullif(supplied_mu,0) AS intensity,
  required_mu::numeric/nullif(lag(required_mu,12) OVER(PARTITION BY state ORDER BY month),0)-1 AS growth
 FROM panel p LEFT JOIN market m USING(state,month);
+
+-- The grid rate is a national observation. Expose its month for a time-only filter.
+CREATE TEMP VIEW grid AS
+SELECT n.*, d.month
+FROM national n JOIN dim_date d USING(day);
