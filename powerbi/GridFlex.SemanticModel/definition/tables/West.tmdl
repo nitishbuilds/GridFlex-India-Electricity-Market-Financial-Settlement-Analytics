@@ -18,11 +18,11 @@ table West
 
 	measure 'Net import MU' = SUM(West[net_import_mu])
 		displayFolder: Western supply and DSM
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Net export MU' = IF(NOT ISBLANK([Net import MU]),-[Net import MU])
 		displayFolder: Western supply and DSM
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Requirement MU' = SUM(West[required_mu])
 		displayFolder: Western supply and DSM
@@ -36,6 +36,29 @@ table West
 		displayFolder: Western supply and DSM
 		formatString: 0.00%
 
+	measure 'Matched shortage MU' = SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[shortage_mu])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Matched requirement MU' = SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[required_mu])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Matched shortage rate' = DIVIDE([Matched shortage MU],[Matched requirement MU])
+		displayFolder: Western supply and DSM
+		formatString: 0.00%
+
+	measure 'Supply gap MU' = IF(NOT ISBLANK([Requirement MU]) && NOT ISBLANK([Supply MU]),[Requirement MU]-[Supply MU])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Supply months' = DISTINCTCOUNT(West[month])
+		displayFolder: Western supply and DSM
+		formatString: #,0
+
+	measure 'Market coverage' = VAR Pairs = [Matched months] VAR SupplyCount = [Supply months] VAR StateRates = FILTER(ADDCOLUMNS(VALUES(West[state]),"@Rate",[DSM intensity]),NOT ISBLANK([@Rate])) VAR TopState = TOPN(1,StateRates,[@Rate],DESC,West[state],ASC) RETURN IF(ISBLANK(SupplyCount),"No state observations in this selection", IF(ISBLANK(Pairs),"No matched DSM observations", CONCATENATEX(TopState,West[state] & "   ·   " & FORMAT([@Rate],"0.00%") & " DSM intensity") & "   /   " & FORMAT(Pairs,"0") & IF(Pairs=1," matched month"," matched months")) & "   /   " & FORMAT(SupplyCount,"0") & IF(SupplyCount=1," CEA month"," CEA months"))
+		displayFolder: Western supply and DSM
+
 	measure 'Peak MW' = MAX(West[peak_mw])
 		displayFolder: Western supply and DSM
 		formatString: #,0
@@ -48,7 +71,7 @@ table West
 		displayFolder: Western supply and DSM
 		formatString: #,0
 
-	measure 'Intensity rank' = IF(NOT ISBLANK([DSM intensity]),RANKX(ALLSELECTED(West[state]),[DSM intensity],,DESC,Dense))
+	measure 'Intensity rank' = IF(ISINSCOPE(West[state]) && NOT ISBLANK([DSM intensity]),RANKX(FILTER(ALLSELECTED(West[state]),NOT ISBLANK([DSM intensity])),[DSM intensity],,DESC,Dense))
 		displayFolder: Western supply and DSM
 		formatString: #,0
 
@@ -60,7 +83,7 @@ table West
 		displayFolder: Western supply and DSM
 		formatString: MMM yyyy
 
-	measure 'Market title' = VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & " months")
+	measure 'Market title' = VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & IF(N=1," month"," months"))
 		displayFolder: Western supply and DSM
 
 	measure 'Demand change' = VAR MonthKey=SELECTEDVALUE(MarketMonth[Period]) VAR Prev=IF(NOT ISBLANK(MonthKey),CALCULATE([Requirement MU],REMOVEFILTERS(MarketMonth),MarketMonth[Period]=EDATE(MonthKey,-12),West[status]="revised")) RETURN IF(NOT ISBLANK(MonthKey) && SELECTEDVALUE(West[status])="revised" && NOT ISBLANK([Requirement MU]),DIVIDE([Requirement MU]-Prev,Prev))
@@ -77,7 +100,7 @@ table West
 		summarizeBy: none
 		sourceColumn: month
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'status'
 		dataType: string

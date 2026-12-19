@@ -4,7 +4,7 @@ table Settlement
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: Monday
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 		isKey
 
 	partition Settlement = m

@@ -2,7 +2,7 @@ table History
 
 	measure 'Step Cr' = SUM(History[step_inr])/10000000
 		displayFolder: Publication history
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Observed Cr' = IF(HASONEVALUE(History[posted]),SUM(History[net_inr])/10000000)
 		displayFolder: Publication history
@@ -13,7 +13,7 @@ table History
 		summarizeBy: none
 		sourceColumn: week
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'state'
 		dataType: string
@@ -36,7 +36,7 @@ table History
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: posted
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'source'
 		dataType: string
@@ -55,7 +55,7 @@ table History
 		summarizeBy: none
 		sourceColumn: next_posted
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'recency'
 		dataType: int64

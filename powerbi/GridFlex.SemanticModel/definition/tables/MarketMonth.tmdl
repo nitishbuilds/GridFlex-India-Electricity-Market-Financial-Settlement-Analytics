@@ -4,7 +4,7 @@ table MarketMonth
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: Period
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 		isKey
 
 	partition MarketMonth = m

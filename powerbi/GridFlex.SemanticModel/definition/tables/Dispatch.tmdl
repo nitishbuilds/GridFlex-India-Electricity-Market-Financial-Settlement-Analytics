@@ -8,6 +8,18 @@ table Dispatch
 		displayFolder: Scheduling
 		formatString: #,0.00;−#,0.00;0.00
 
+	measure 'Variance MWh' = SUM(Dispatch[error_mwh])
+		displayFolder: Scheduling
+		formatString: +#,0.00;−#,0.00;0.00
+
+	measure 'Above schedule MWh' = IF([Variance MWh]>0,[Variance MWh])
+		displayFolder: Scheduling
+		formatString: +#,0.00;−#,0.00;0.00
+
+	measure 'Below schedule MWh' = IF([Variance MWh]<0,[Variance MWh])
+		displayFolder: Scheduling
+		formatString: +#,0.00;−#,0.00;0.00
+
 	measure 'Absolute MWh' = SUM(Dispatch[absolute_mwh])
 		displayFolder: Scheduling
 		formatString: #,0.00;−#,0.00;0.00
@@ -52,7 +64,7 @@ table Dispatch
 		displayFolder: Scheduling
 		formatString: 0.00%
 
-	measure 'Scenario Cr' = VAR Cut = IF(ISFILTERED(Sensitivity[ReductionPct]), SELECTEDVALUE(Sensitivity[ReductionPct]),10) RETURN IF(NOT ISBLANK(Cut),[Tail debit Cr]*0.25*Cut/100)
+	measure 'Scenario Cr' = VAR Cut = IF(ISFILTERED(Sensitivity[ReductionPct]), SELECTEDVALUE(Sensitivity[ReductionPct]),10) RETURN IF(COUNTROWS(Dispatch)>0 && NOT ISBLANK(Cut),COALESCE([Tail debit Cr],0)*0.25*Cut/100)
 		displayFolder: Scheduling
 		formatString: #,0.00;−#,0.00;0.00
 
@@ -74,21 +86,21 @@ table Dispatch
 		summarizeBy: none
 		sourceColumn: day
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'week'
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: week
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'month'
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: month
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'weekend'
 		dataType: string

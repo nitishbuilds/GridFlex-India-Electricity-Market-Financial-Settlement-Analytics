@@ -1,5 +1,8 @@
 table Hour
 
+	measure 'Scheduling focus' = VAR GroupsByHour = FILTER(ADDCOLUMNS(VALUES('Hour'[hour]),"@Error",[Interval WAPE]),NOT ISBLANK([@Error])) VAR PeakHour = TOPN(1,GroupsByHour,[@Error],DESC,'Hour'[hour],ASC) VAR BlockRate = [Interval WAPE] VAR DayRate = [Matched daily WAPE] RETURN SWITCH(TRUE(),ISBLANK(BlockRate),"No interval observations for the selected weeks   /   Daily measures use the selected dates", "Highest interval WAPE   /   " & CONCATENATEX(PeakHour,FORMAT('Hour'[hour],"00") & ":00 IST   ·   " & FORMAT([@Error],"0.00%")) & IF(NOT ISBLANK(DayRate) && BlockRate>0,"   /   Daily netting masks " & FORMAT(1-DIVIDE(DayRate,BlockRate),"0.0%") & " of matched error",""))
+		displayFolder: Interval sample
+
 	measure 'Interval MWh' = SUM('Hour'[absolute_mwh])
 		displayFolder: Interval sample
 		formatString: #,0.00;−#,0.00;0.00
@@ -22,12 +25,13 @@ table Hour
 		summarizeBy: none
 		sourceColumn: week
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'hour'
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: hour
+		formatString: 00":00"
 
 	column 'blocks'
 		dataType: int64

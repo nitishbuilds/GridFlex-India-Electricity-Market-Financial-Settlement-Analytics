@@ -14,7 +14,7 @@ table Audit
 
 	measure 'Adjustments Cr' = SUM(Audit[adjustment])/10000000
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Calculated Cr' = SUM(Audit[daily_inr])/10000000
 		displayFolder: Weekly settlement
@@ -30,7 +30,7 @@ table Audit
 
 	measure 'Revision Cr' = [Latest Cr]-[Original Cr]
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Absolute movement Cr' = SUMX(Audit,ABS(Audit[change_inr]))/10000000
 		displayFolder: Weekly settlement
@@ -73,7 +73,7 @@ table Audit
 
 	measure 'Difference INR' = SUM(Audit[difference])
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Max error INR' = MAXX(Audit,ABS(Audit[difference]))
 		displayFolder: Weekly settlement
@@ -97,11 +97,11 @@ table Audit
 
 	measure 'Receivable endpoint' = SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),MIN(Audit[original],Audit[latest]))/10000000
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Payable endpoint' = SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),MAX(Audit[original],Audit[latest]))/10000000
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Reversal size Cr' = SUMX(FILTER(Audit,Audit[original]*Audit[latest]<0),ABS(Audit[change_inr]))/10000000
 		displayFolder: Weekly settlement
@@ -109,20 +109,43 @@ table Audit
 
 	measure 'Flip original Cr' = IF([Reversals]>0,[Original Cr])
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
 
 	measure 'Flip latest Cr' = IF([Reversals]>0,[Latest Cr])
 		displayFolder: Weekly settlement
-		formatString: +0.00;−0.00;0.00
+		formatString: +#,0.00;−#,0.00;0.00
+
+	measure 'Revision increase Cr' = IF([Revision Cr]>0,[Revision Cr])
+		displayFolder: Weekly settlement
+		formatString: +#,0.00;−#,0.00;0.00
+
+	measure 'Revision decrease Cr' = IF([Revision Cr]<0,[Revision Cr])
+		displayFolder: Weekly settlement
+		formatString: +#,0.00;−#,0.00;0.00
+
+	measure 'Revision focus' = VAR GrossMove = [Absolute movement Cr] VAR Movers = FILTER(ADDCOLUMNS(VALUES(Buyer[State]),"@Move",[Absolute movement Cr]),[@Move]>0) VAR Leaders = TOPN(IF(COUNTROWS(Movers)>2,2,1),Movers,[@Move],DESC,Buyer[State],ASC) VAR BuyerNames = CONCATENATEX(Leaders,Buyer[State]," and ",[@Move],DESC,Buyer[State],ASC) VAR LeaderShare = DIVIDE(SUMX(Leaders,[@Move]),GrossMove) VAR Biggest = TOPN(1,Audit,ABS(Audit[change_inr]),DESC,Audit[week],ASC,Audit[state],ASC) RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No balances in this selection", GrossMove=0,"No net changes to individual balances in this selection", COUNTROWS(Movers)=1,"Largest change   /   " & CONCATENATEX(Biggest,Audit[state] & "   ·   " & FORMAT(Audit[week],"dd MMM yyyy") & "   ·   " & FORMAT(Audit[change_inr]/10000000,"+₹#,0.00;−₹#,0.00;₹0.00") & " Cr"), BuyerNames & "   /   " & FORMAT(LeaderShare,"0.00%") & " of absolute revision movement")
+		displayFolder: Weekly settlement
+
+	measure 'Control note' = VAR N = [Failures] VAR Gap = [Tolerance INR] - [Max error INR] RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No buyer-weeks in this selection", N>0,FORMAT(N,"#,0") & IF(N=1," failed check"," failed checks") & "   /   Largest excess over tolerance   ₹" & FORMAT(-Gap,"0.000"), "All checks pass   /   Largest residual ₹" & FORMAT([Max error INR],"0.00") & "   ·   ₹" & FORMAT(Gap,"0.000") & " below the ₹" & FORMAT([Tolerance INR],"0.000") & " rounding limit")
+		displayFolder: Weekly settlement
+
+	measure 'Control ink' = IF([Failures]>0,"#BA451C","#1556A4")
+		displayFolder: Weekly settlement
+
+	measure 'Reversal direction' = IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Pay → Receive",[To payable]>0,"Receive → Pay"))
+		displayFolder: Weekly settlement
+
+	measure 'Reversal focus' = VAR FlipsOnly = FILTER(Audit,Audit[original]*Audit[latest]<0) VAR Biggest = TOPN(1,FlipsOnly,ABS(Audit[change_inr]),DESC,Audit[week],ASC,Audit[state],ASC) RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No balances in this selection", [Reversals]=0,"No reversals   /   See Reconciliation for the complete ledger", IF([Reversals]=1,"Selected reversal","Largest reversal") & "   /   " & CONCATENATEX(Biggest,Audit[state] & "   ·   " & FORMAT(Audit[week],"dd MMM yyyy") & "   ·   ₹" & FORMAT(ABS(Audit[original])/10000000,"#,0.00") & IF(Audit[original]>0," Cr payable"," Cr receivable") & "  →  ₹" & FORMAT(ABS(Audit[latest])/10000000,"#,0.00") & IF(Audit[latest]>0," Cr payable"," Cr receivable")))
+		displayFolder: Weekly settlement
 
 	measure 'Latest week' = MAX(Audit[week])
 		displayFolder: Weekly settlement
 		formatString: dd MMM yyyy
 
-	measure 'Week trend title' = "Weekly net in ₹ crore   /   " & SELECTEDVALUE(Buyer[State], "Selected states")
+	measure 'Week trend title' = "Weekly net (₹ Cr)   /   " & SELECTEDVALUE(Buyer[State], "Selected states")
 		displayFolder: Weekly settlement
 
-	measure 'Direction title' = VAR N = [Reversals] RETURN SWITCH(TRUE(),ISBLANK(N),"No balances in this selection",N=0,"No direction changes",FORMAT(N,"0") & " reversals   /   Receivable  ←  ₹ crore  →  Payable")
+	measure 'Direction title' = VAR N = [Reversals] RETURN SWITCH(TRUE(),ISBLANK(N),"No balances in this selection",N=0,"No reversals",FORMAT(N,"0") & IF(N=1," reversal"," reversals") & "   /   Receivable  ←  ₹ Cr  →  Payable")
 		displayFolder: Weekly settlement
 
 	measure 'Buyer share' = DIVIDE([Absolute movement Cr],CALCULATE([Absolute movement Cr],ALLSELECTED(Buyer[State])))
@@ -140,7 +163,7 @@ table Audit
 		summarizeBy: none
 		sourceColumn: week
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'days'
 		dataType: int64

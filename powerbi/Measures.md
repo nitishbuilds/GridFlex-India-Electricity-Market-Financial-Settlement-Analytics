@@ -14,6 +14,18 @@ All daily ratios use the selected totals. Match daily errors to interval weeks b
 
 `SUM(Dispatch[actual_mwh])/1000`
 
+**Variance MWh**
+
+`SUM(Dispatch[error_mwh])`
+
+**Above schedule MWh**
+
+`IF([Variance MWh]>0,[Variance MWh])`
+
+**Below schedule MWh**
+
+`IF([Variance MWh]<0,[Variance MWh])`
+
 **Absolute MWh**
 
 `SUM(Dispatch[absolute_mwh])`
@@ -60,7 +72,7 @@ All daily ratios use the selected totals. Match daily errors to interval weeks b
 
 **Scenario Cr**
 
-`VAR Cut = IF(ISFILTERED(Sensitivity[ReductionPct]), SELECTEDVALUE(Sensitivity[ReductionPct]),10) RETURN IF(NOT ISBLANK(Cut),[Tail debit Cr]*0.25*Cut/100)`
+`VAR Cut = IF(ISFILTERED(Sensitivity[ReductionPct]), SELECTEDVALUE(Sensitivity[ReductionPct]),10) RETURN IF(COUNTROWS(Dispatch)>0 && NOT ISBLANK(Cut),COALESCE([Tail debit Cr],0)*0.25*Cut/100)`
 
 **Matched daily WAPE**
 
@@ -72,7 +84,7 @@ All daily ratios use the selected totals. Match daily errors to interval weeks b
 
 ## Weekly settlement
 
-A version replaces the previous balance only for the named buyer and week. Compare component sums to the original. Sum absolute movements before netting across buyers. Sign changes require strictly opposite endpoints.
+A version replaces the previous balance only for the named buyer and week. Compare component sums to the original. Sum absolute movements before netting across buyers. The concentration note uses the top two contributing buyers when three or more contribute. With two it reports the leader, and with one it identifies the largest buyer-week. Sign changes require strictly opposite endpoints.
 
 **Balances**
 
@@ -190,17 +202,45 @@ A version replaces the previous balance only for the named buyer and week. Compa
 
 `IF([Reversals]>0,[Latest Cr])`
 
+**Revision increase Cr**
+
+`IF([Revision Cr]>0,[Revision Cr])`
+
+**Revision decrease Cr**
+
+`IF([Revision Cr]<0,[Revision Cr])`
+
+**Revision focus**
+
+`VAR GrossMove = [Absolute movement Cr] VAR Movers = FILTER(ADDCOLUMNS(VALUES(Buyer[State]),"@Move",[Absolute movement Cr]),[@Move]>0) VAR Leaders = TOPN(IF(COUNTROWS(Movers)>2,2,1),Movers,[@Move],DESC,Buyer[State],ASC) VAR BuyerNames = CONCATENATEX(Leaders,Buyer[State]," and ",[@Move],DESC,Buyer[State],ASC) VAR LeaderShare = DIVIDE(SUMX(Leaders,[@Move]),GrossMove) VAR Biggest = TOPN(1,Audit,ABS(Audit[change_inr]),DESC,Audit[week],ASC,Audit[state],ASC) RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No balances in this selection", GrossMove=0,"No net changes to individual balances in this selection", COUNTROWS(Movers)=1,"Largest change   /   " & CONCATENATEX(Biggest,Audit[state] & "   ·   " & FORMAT(Audit[week],"dd MMM yyyy") & "   ·   " & FORMAT(Audit[change_inr]/10000000,"+₹#,0.00;−₹#,0.00;₹0.00") & " Cr"), BuyerNames & "   /   " & FORMAT(LeaderShare,"0.00%") & " of absolute revision movement")`
+
+**Control note**
+
+`VAR N = [Failures] VAR Gap = [Tolerance INR] - [Max error INR] RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No buyer-weeks in this selection", N>0,FORMAT(N,"#,0") & IF(N=1," failed check"," failed checks") & "   /   Largest excess over tolerance   ₹" & FORMAT(-Gap,"0.000"), "All checks pass   /   Largest residual ₹" & FORMAT([Max error INR],"0.00") & "   ·   ₹" & FORMAT(Gap,"0.000") & " below the ₹" & FORMAT([Tolerance INR],"0.000") & " rounding limit")`
+
+**Control ink**
+
+`IF([Failures]>0,"#BA451C","#1556A4")`
+
+**Reversal direction**
+
+`IF(ISINSCOPE(Audit[balance]),SWITCH(TRUE(),[To receivable]>0,"Pay → Receive",[To payable]>0,"Receive → Pay"))`
+
+**Reversal focus**
+
+`VAR FlipsOnly = FILTER(Audit,Audit[original]*Audit[latest]<0) VAR Biggest = TOPN(1,FlipsOnly,ABS(Audit[change_inr]),DESC,Audit[week],ASC,Audit[state],ASC) RETURN SWITCH(TRUE(),ISBLANK([Balances]),"No balances in this selection", [Reversals]=0,"No reversals   /   See Reconciliation for the complete ledger", IF([Reversals]=1,"Selected reversal","Largest reversal") & "   /   " & CONCATENATEX(Biggest,Audit[state] & "   ·   " & FORMAT(Audit[week],"dd MMM yyyy") & "   ·   ₹" & FORMAT(ABS(Audit[original])/10000000,"#,0.00") & IF(Audit[original]>0," Cr payable"," Cr receivable") & "  →  ₹" & FORMAT(ABS(Audit[latest])/10000000,"#,0.00") & IF(Audit[latest]>0," Cr payable"," Cr receivable")))`
+
 **Latest week**
 
 `MAX(Audit[week])`
 
 **Week trend title**
 
-`"Weekly net in ₹ crore   /   " & SELECTEDVALUE(Buyer[State], "Selected states")`
+`"Weekly net (₹ Cr)   /   " & SELECTEDVALUE(Buyer[State], "Selected states")`
 
 **Direction title**
 
-`VAR N = [Reversals] RETURN SWITCH(TRUE(),ISBLANK(N),"No balances in this selection",N=0,"No direction changes",FORMAT(N,"0") & " reversals   /   Receivable  ←  ₹ crore  →  Payable")`
+`VAR N = [Reversals] RETURN SWITCH(TRUE(),ISBLANK(N),"No balances in this selection",N=0,"No reversals",FORMAT(N,"0") & IF(N=1," reversal"," reversals") & "   /   Receivable  ←  ₹ Cr  →  Payable")`
 
 **Buyer share**
 
@@ -208,7 +248,7 @@ A version replaces the previous balance only for the named buyer and week. Compa
 
 ## Western supply and DSM
 
-Restrict the intensity denominator to supplied energy with matching market data. Keep total supply and shortage on full CEA coverage. Compare demand only between revised observations a year apart.
+Restrict the intensity denominator to supplied energy with matching market data. Matched shortage uses the same state-months as DSM, summing published shortages and requirements separately. Keep total supply and shortage on full CEA coverage. Only state rows receive a rank within the selected peers. Compare demand only between revised observations a year apart.
 
 **Gross DSM MU**
 
@@ -246,6 +286,30 @@ Restrict the intensity denominator to supplied energy with matching market data.
 
 `DIVIDE([Shortage MU],[Requirement MU])`
 
+**Matched shortage MU**
+
+`SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[shortage_mu])`
+
+**Matched requirement MU**
+
+`SUMX(FILTER(West,NOT ISBLANK(West[gross_mu])),West[required_mu])`
+
+**Matched shortage rate**
+
+`DIVIDE([Matched shortage MU],[Matched requirement MU])`
+
+**Supply gap MU**
+
+`IF(NOT ISBLANK([Requirement MU]) && NOT ISBLANK([Supply MU]),[Requirement MU]-[Supply MU])`
+
+**Supply months**
+
+`DISTINCTCOUNT(West[month])`
+
+**Market coverage**
+
+`VAR Pairs = [Matched months] VAR SupplyCount = [Supply months] VAR StateRates = FILTER(ADDCOLUMNS(VALUES(West[state]),"@Rate",[DSM intensity]),NOT ISBLANK([@Rate])) VAR TopState = TOPN(1,StateRates,[@Rate],DESC,West[state],ASC) RETURN IF(ISBLANK(SupplyCount),"No state observations in this selection", IF(ISBLANK(Pairs),"No matched DSM observations", CONCATENATEX(TopState,West[state] & "   ·   " & FORMAT([@Rate],"0.00%") & " DSM intensity") & "   /   " & FORMAT(Pairs,"0") & IF(Pairs=1," matched month"," matched months")) & "   /   " & FORMAT(SupplyCount,"0") & IF(SupplyCount=1," CEA month"," CEA months"))`
+
 **Peak MW**
 
 `MAX(West[peak_mw])`
@@ -260,7 +324,7 @@ Restrict the intensity denominator to supplied energy with matching market data.
 
 **Intensity rank**
 
-`IF(NOT ISBLANK([DSM intensity]),RANKX(ALLSELECTED(West[state]),[DSM intensity],,DESC,Dense))`
+`IF(ISINSCOPE(West[state]) && NOT ISBLANK([DSM intensity]),RANKX(FILTER(ALLSELECTED(West[state]),NOT ISBLANK([DSM intensity])),[DSM intensity],,DESC,Dense))`
 
 **Matched months**
 
@@ -272,7 +336,7 @@ Restrict the intensity denominator to supplied energy with matching market data.
 
 **Market title**
 
-`VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & " months")`
+`VAR N=[Matched months] RETURN IF(ISBLANK(N),"No DSM publication for selected months","DSM / matched supply   ·   " & FORMAT(N,"0") & IF(N=1," month"," months"))`
 
 **Demand change**
 
@@ -281,6 +345,10 @@ Restrict the intensity denominator to supplied energy with matching market data.
 ## Interval sample
 
 Each row retains the sum of absolute 15-minute deviations for a buyer, week and clock hour. This preserves the effect of offsetting blocks.
+
+**Scheduling focus**
+
+`VAR GroupsByHour = FILTER(ADDCOLUMNS(VALUES('Hour'[hour]),"@Error",[Interval WAPE]),NOT ISBLANK([@Error])) VAR PeakHour = TOPN(1,GroupsByHour,[@Error],DESC,'Hour'[hour],ASC) VAR BlockRate = [Interval WAPE] VAR DayRate = [Matched daily WAPE] RETURN SWITCH(TRUE(),ISBLANK(BlockRate),"No interval observations for the selected weeks   /   Daily measures use the selected dates", "Highest interval WAPE   /   " & CONCATENATEX(PeakHour,FORMAT('Hour'[hour],"00") & ":00 IST   ·   " & FORMAT([@Error],"0.00%")) & IF(NOT ISBLANK(DayRate) && BlockRate>0,"   /   Daily netting masks " & FORMAT(1-DIVIDE(DayRate,BlockRate),"0.0%") & " of matched error",""))`
 
 **Interval MWh**
 

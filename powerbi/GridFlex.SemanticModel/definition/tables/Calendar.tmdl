@@ -5,7 +5,7 @@ table Calendar
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: Date
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 		isKey
 
 	column 'Month'

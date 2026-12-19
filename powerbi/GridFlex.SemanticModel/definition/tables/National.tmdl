@@ -16,7 +16,7 @@ table National
 		dataType: dateTime
 		summarizeBy: none
 		sourceColumn: day
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	column 'volume_mu'
 		dataType: double
@@ -59,7 +59,7 @@ table National
 		summarizeBy: none
 		sourceColumn: month
 		isHidden
-		formatString: yyyy-MM-dd
+		formatString: dd MMM yyyy
 
 	partition National = m
 		mode: import
