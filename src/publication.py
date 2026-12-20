@@ -90,7 +90,7 @@ class Page:
         return txt
 
     def line(self, x, y, u, v, color=RULE, width=1.6):
-        """Draw a rule with uniform stroke widths across PNG and PDF."""
+        """Draw a rule with a consistent stroke width."""
         self.ax.plot([x, u], [y, v], color=color, lw=width / 2, solid_capstyle="butt")
 
     def bar(self, x, y, width, height, color):
@@ -117,8 +117,8 @@ class Page:
             1754, 1285, "Independent Analytical Exhibit", 21, GREY, "right", True
         )
 
-    def save(self, pdf, index=None):
-        """Export the same geometry to a vector page and an independent high-resolution preview."""
+    def save(self, pdf):
+        """Check label bounds before writing the vector PDF page."""
         self.fig.canvas.draw()
         for item in self.ax.texts:
             extent = item.get_window_extent()
@@ -129,8 +129,6 @@ class Page:
                 or extent.y1 > self.height
             ):
                 raise ValueError(f"Outside page: {item.get_text()}")
-        if index:
-            self.fig.savefig(f"assets/page{index}.png", dpi=216)
         pdf.savefig(self.fig)
         plt.close(self.fig)
 
@@ -591,8 +589,7 @@ def build():
     """Regenerate dated management outputs, failing on missing signs or unrenderable labels."""
     import warnings
 
-    for name in ["reports", "assets"]:
-        Path(name).mkdir(exist_ok=True)
+    Path("reports").mkdir(exist_ok=True)
     s = Study()
     with warnings.catch_warnings():
         warnings.filterwarnings("error", message="Glyph .* missing from font.*")
@@ -600,10 +597,8 @@ def build():
             "reports/Analytical_Findings.pdf",
             metadata={"Title": "GridFlex India | Analytical findings"},
         ) as pdf:
-            for index, view in enumerate(
-                [overview, scheduling, control, reversals, market], 1
-            ):
-                view(s).save(pdf, index)
+            for view in (overview, scheduling, control, reversals, market):
+                view(s).save(pdf)
         memo(s)
 
 

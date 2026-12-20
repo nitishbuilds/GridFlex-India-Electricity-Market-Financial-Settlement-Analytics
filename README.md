@@ -1,21 +1,19 @@
 # GridFlex India
 ## Electricity Market and Financial Settlement Analytics
 
-Electricity settlement revisions can turn a buyer’s payable into a receivable. For a finance team closing the books, the net change alone can hide which obligations need to be restated.
+A revised electricity account can turn a payable into a receivable. This analysis reconciles daily charges with weekly statements and identifies which buyers’ obligations changed before the financial close.
+
+![Power BI overview showing weekly balances and revision movements by buyer](assets/powerbi/01-overview.png)
+
+*Overview · With all southern buyers and weeks selected, the trend and buyer breakdown show where offsetting revisions conceal changes in exposure.*
+
+## Key financial and operational findings
 
 <!-- intro -->
 Across **5 Southern Region buyers** and **36 weeks**, the net obligation fell by **₹32.93 crore**, from ₹1,495.92 crore to ₹1,462.99 crore.
 
 Absolute changes across all **31 revised balances** totalled **₹166.49 crore**. The **9 reversals** accounted for **₹95.99 crore** of that movement. 7 switched to receivable and 2 to payable.
 <!-- /intro -->
-
-[Executive memo](reports/Executive_Memo.pdf) · [Analytical report](reports/Analytical_Findings.pdf) · [Excel workbook](excel/GridFlex_Financial_Analysis.xlsx) · [Power BI project](powerbi/GridFlex.pbip) · [Windows setup](powerbi/POWERBI_SETUP.md)
-
-![Weekly balances that switched between payable and receivable, with original and latest amounts in ₹ crore](assets/page4.png)
-
-*Independent Python exhibit from the [settlement ledger](data/reporting/audit.csv). Arrows run from the original balance to the latest observed balance. Blue indicates a receivable and orange a payable.*
-
-## Key findings
 
 <!-- findings -->
 | Question | Result |
@@ -29,13 +27,49 @@ Absolute changes across all **31 revised balances** totalled **₹166.49 crore**
 **Hypothetical sensitivity.** Reducing 25% of the debit value on each buyer’s 51 highest-debit days by 10% would reduce exposure by ₹37.00 crore if credits and adjustments stayed fixed. Realized savings are unknown.
 <!-- /findings -->
 
-## Analytical report
+[Executive memo](reports/Executive_Memo.pdf) · [Analytical report](reports/Analytical_Findings.pdf) · [Excel workbook](excel/GridFlex_Financial_Analysis.xlsx)
 
-The [five-page report](reports/Analytical_Findings.pdf) and the figures below were produced with Python and Matplotlib. The [interactive Power BI report](powerbi) uses the same reviewed data.
+## Power BI dashboard gallery
 
-[Settlement bridge](assets/page1.png) · [Scheduling errors](assets/page2.png) · [Reconciliation](assets/page3.png) · [Direction changes](assets/page4.png) · [Western market](assets/page5.png)
+The overview and four captures below show the [Windows-tested Desktop version](https://github.com/nitishbuilds/GridFlex-India-Electricity-Market-Financial-Settlement-Analytics/tree/3d5e307487903f528a2e6dced39a0218765d0a81/powerbi). The [current project](powerbi/GridFlex.pbip) revises the layout, ranking totals and shortage comparison. Its [verification record](docs/VERIFICATION.md) covers structural and numerical checks.
 
-## Sources and coverage
+<details>
+<summary><strong>Scheduling and Deviation Analysis</strong></summary>
+
+For Karnataka in the week beginning 30 November 2026, daily netting reduces the measured scheduling error from 5.30% at 15-minute intervals to 2.21% by day.
+
+![Karnataka scheduled and actual energy with hourly interval errors](assets/powerbi/02-scheduling.png)
+
+</details>
+
+<details>
+<summary><strong>Financial Settlement Reconciliation</strong></summary>
+
+Across all buyers, weeks and control results, the largest residual of ₹1.24 stays within the ₹1.605 rounding allowance per buyer-week.
+
+![Weekly reconciliation of debit, credit and adjustments to published balances](assets/powerbi/03-reconciliation.png)
+
+</details>
+
+<details>
+<summary><strong>Revision and Reversal Risk</strong></summary>
+
+With all buyers, weeks and revision statuses selected, the chart isolates nine changes of direction alongside the broader settlement ledger.
+
+![Receivable and payable endpoints for weekly reversals and the signed ledger](assets/powerbi/04-revision-risk.png)
+
+</details>
+
+<details>
+<summary><strong>Electricity Market and Grid Performance</strong></summary>
+
+With all three western states, months and supply statuses selected, Madhya Pradesh leads on deviation volume relative to supply over the 15 matched months.
+
+![Western state intensity rankings with the state selector open and national grid rates by month](assets/powerbi/05-market-grid.png)
+
+</details>
+
+## Data sources and coverage
 
 <!-- coverage -->
 | Source | Coverage | Use |
@@ -47,18 +81,22 @@ The [five-page report](reports/Analytical_Findings.pdf) and the figures below we
 The snapshot uses publications observed by **19 Dec 2026**. The accounts establish obligations. Cash transfers and legal finality could not be verified. [WRPC](https://www.wrpc.gov.in/menu/DSM_342) indexes were unavailable. Western comparisons cover energy volumes without estimating financial obligations. The [source review](docs/FEASIBILITY.md) documents access limits and source rights.
 <!-- /coverage -->
 
-## Method and controls
+## Analytical methodology
 
-[![Official publications through Python extraction, PostgreSQL checks and reporting, with a separate publication watch](assets/architecture.svg)](assets/architecture.svg)
+Daily debits less credits plus signed adjustments are reconciled to each original buyer-week. Replacements apply only to the buyers named in each statement. The [version history](data/reporting/history.csv) preserves each step, while [the ledger](data/reporting/audit.csv) compares the original and latest obligations.
 
-- **Data preparation.** Python validates source hashes, units and signs. PostgreSQL reconciles daily charges to original weekly accounts and orders [replacement statements](data/reporting/history.csv) by buyer and week.
-- **Analysis.** pandas, NumPy and SciPy measure error, concentration and uncertainty. The [executed notebook](notebooks/Settlement_review.ipynb) traces selected results to their inputs.
-- **Reporting.** Power Query and [DAX](powerbi/Measures.md) keep buyer obligations separate from western volumes. Excel exposes the sensitivity assumptions. [GitHub Actions](.github/workflows/availability.yml) tests the snapshot and stages publication checks separately.
+Scheduling error divides absolute deviations by scheduled energy over the same dates. Western deviation intensity uses gross DSM volume and supplied energy from common state-months. The [methods](docs/METHODS.md) and [executed notebook](notebooks/Settlement_review.ipynb) detail these calculations.
 
-[Technical overview](docs/TECHNICAL_OVERVIEW.md) · [Methods and data dictionary](docs/METHODS.md) · [SQL views](docs/SQL_QUESTIONS.md) · [Verification](docs/VERIFICATION.md)
+## Technology stack
 
-## Reproduce the analysis
+Python validates and standardizes the publications. PostgreSQL [views](docs/SQL_QUESTIONS.md) reconcile balances and rank revisions. pandas, NumPy and SciPy support statistical analysis. Power Query imports the reviewed extracts, [DAX](powerbi/Measures.md) evaluates selections and Excel models sensitivity.
 
-Download and extract the repository. Open **powerbi/GridFlex.pbip** in Windows Power BI Desktop and select **Home → Refresh** with **DataRoot** blank. The embedded snapshot requires no database or API key.
+## Data quality and validation
 
-For a full rebuild, follow the [Python and PostgreSQL guide](docs/REPRODUCE.md). The [source register](data/metadata/sources.json) records the original publications and their checksums.
+[Automated checks](.github/workflows/availability.yml) verify source keys, coverage, financial signs, reconciliation and embedded report data. Scheduled publication checks stage new evidence separately from the historical snapshot. See the [technical overview](docs/TECHNICAL_OVERVIEW.md) and [source register](data/metadata/sources.json).
+
+## Reproducibility and limitations
+
+Extract the complete repository, open **powerbi/GridFlex.pbip** in Windows Power BI Desktop and select **Home → Refresh** with **DataRoot** blank. The snapshot requires no database or API key. See [Windows setup](powerbi/POWERBI_SETUP.md) and the [Python and PostgreSQL rebuild guide](docs/REPRODUCE.md).
+
+Interval comparisons cover one week. The captured market table uses broader CEA coverage for shortage than for DSM intensity. The current report aligns both calculations to matched months and leaves the total rank blank. Its Desktop rendering and interactions have not been independently verified.

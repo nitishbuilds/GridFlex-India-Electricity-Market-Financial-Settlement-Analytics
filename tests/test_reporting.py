@@ -139,7 +139,6 @@ def test_financial_signs_in_publications():
     """Catch missing font glyphs and sign changes during export."""
     import fitz
     import openpyxl
-    from PIL import Image
 
     s = Study()
     book = openpyxl.load_workbook(
@@ -157,9 +156,45 @@ def test_financial_signs_in_publications():
                 assert sheet[f"{col}{i}"].value == pytest.approx(amount / CRORE)
                 if col != "E":
                     assert format(amount / CRORE, "+.2f").replace("-", "−") in t
-        for n in range(1, len(pdf) + 1):
-            with Image.open(f"assets/page{n}.png") as fig:
-                assert fig.size == (2745, 2016)
+
+
+def test_desktop_gallery():
+    """Pin the reviewed captures to their original PNG bytes and page order."""
+    from hashlib import sha256
+    from PIL import Image
+
+    captures = {
+        "01-overview.png": "cba3058dc1467c09c0b1e672ddb4e0c152db0c1094fa5b812e05fe3b0aeaf77a",
+        "02-scheduling.png": "cd6b24c4b44b9ef5ee176fdd89f3f4496d836baaece308a96ecbeb9723c7f0fd",
+        "03-reconciliation.png": "e00ab536f9ac64f863256b21582f64d69e176760a193fdd05860abd72b8c0ec9",
+        "04-revision-risk.png": "42d0719075489ee3a41680c5072644a90ce2cbd49eac84ee14ad83b775974e1c",
+        "05-market-grid.png": "0f7ace0c796c4fc9d8dac53f2dfdcfea2a889360e40162eacb199ba0c5f2df1a",
+    }
+    paths = [Path("assets/powerbi") / name for name in captures]
+    assert {f for f in Path("assets").rglob("*") if f.is_file()} == set(paths)
+    readme = Path("README.md").read_text(encoding="utf-8")
+    assert re.findall(r"!\[[^\]]*\]\(([^)]+)\)", readme) == [
+        p.as_posix() for p in paths
+    ]
+    assert readme.count("<details>") == readme.count("</details>") == 4
+    for file in paths:
+        assert sha256(file.read_bytes()).hexdigest() == captures[file.name]
+        with Image.open(file) as image:
+            assert image.format == "PNG"
+            image.verify()
+
+
+def test_pdf_export_isolated_from_gallery(tmp_path, monkeypatch):
+    """Only the two analytical PDFs should be created by publication.build()."""
+    from src import publication
+
+    snapshot = Study()
+    monkeypatch.setattr(publication, "Study", lambda: snapshot)
+    monkeypatch.chdir(tmp_path)
+    publication.build()
+    assert {
+        f.relative_to(tmp_path).as_posix() for f in tmp_path.rglob("*") if f.is_file()
+    } == {"reports/Analytical_Findings.pdf", "reports/Executive_Memo.pdf"}
 
 
 def test_like_for_like_months():
@@ -233,10 +268,8 @@ def validate_document_links(root):
 def test_release_documents():
     """Fail CI on stale generated conclusions or disconnected local links."""
     from src.release import update
-    from xml.etree import ElementTree
 
     update(check=True)
-    ElementTree.parse("assets/architecture.svg")
     validate_document_links(Path.cwd())
 
 

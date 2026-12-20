@@ -11,7 +11,7 @@ python -m src.powerbi
 python -m pytest -q
 ```
 
-The default entry point executes SQL, integrity checks, statistical analysis and CSV exports. The reports option builds the workbook, vector PDFs and PNGs. It also updates the marked results in the README and Windows guide. The marked sections are validated against regenerated values during tests. To refresh just the written evidence, run `python -m src.release`. The report fonts prefer Noto Sans and Noto Serif and fall back to the bundled DejaVu fonts. Layout can vary with font versions. Binary file metadata can change between builds.
+The default entry point executes SQL, integrity checks, statistical analysis and CSV exports. The reports option builds the workbook and vector PDFs. The Power BI Desktop captures are stored separately and remain unchanged. It also updates the marked results in the README and Windows guide. The marked sections are validated against regenerated values during tests. To refresh just the written evidence, run `python -m src.release`. The report fonts prefer Noto Sans and Noto Serif and fall back to the bundled DejaVu fonts. Layout can vary with font versions. Binary file metadata can change between builds.
 
 Run `python -m src.powerbi` separately to regenerate the report definitions, theme, embedded imports and measures. Use a separate copy if you have made native edits, since generation replaces managed files. The release date comes from the source register. CSV mode alone does not change that date.
 
