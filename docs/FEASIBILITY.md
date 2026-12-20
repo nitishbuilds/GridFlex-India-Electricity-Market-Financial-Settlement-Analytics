@@ -1,4 +1,4 @@
-# Phase zero · 19 December 2026
+# Source coverage and access · 19 December 2026
 
 | Test | Evidence and disposition |
 |---|---|
@@ -11,4 +11,4 @@
 | Operational API | [Grid](https://www.energymap.in/developer/endpoints/grid) returned HTTP 401 without X-API-Key. [Tier table](https://www.energymap.in/developer/pricing) lists 3/minute, 100/day, 7 days, 50,000 rows/call, 500,000/30 days, CC BY 4.0 for free and national latest only. Endpoint-specific notes for the state series differ and include estimates. No state live entitlement assumed. GRID-INDIA returned 403. No paid access or restricted exchange data used. |
 | Policy | Public download controls support research access. [SRPC copyright](https://srpc.gov.in/wp-content/uploads/2024/11/Copyright_SRPC.pdf) requires permission for reproduction. Attribute findings, retain source bytes locally, distribute original analysis only. No source documents, scans, mailing lists, original tables or interval records in Git. Source rights remain with publishers. |
 
-**Decision.** Keep the western comparison primary. Use the separate southern cohort for settlement mechanics, financial controls and revision risk. Never extrapolate charges between regions. The [CERC regulation index](https://www.cercind.gov.in/Current_reg.html) lists amendments during the observation period. Reconcile published components without reconstructing block tariffs or assuming a uniform price.
+**Scope.** Southern accounts support financial reconciliation and revision analysis. The western comparison is limited to volumes and supply. The [CERC regulation index](https://www.cercind.gov.in/Current_reg.html) lists amendments during the observation period. Reconcile published components without reconstructing block tariffs or assuming a uniform price.

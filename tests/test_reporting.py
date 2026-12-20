@@ -175,6 +175,61 @@ def test_like_for_like_months():
             assert pd.isna(row.growth)
 
 
+def maintained_documents(root):
+    """Discover Markdown in the checkout and extracted ZIP, excluding local caches."""
+    import os
+
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = [
+            d
+            for d in dirs
+            if d
+            not in {
+                ".git",
+                ".venv",
+                "venv",
+                "__pycache__",
+                ".pytest_cache",
+                ".ipynb_checkpoints",
+                "node_modules",
+                ".pbi",
+            }
+            and Path(folder) / d not in {root / "data/raw", root / "data/cache"}
+        ]
+        for name in files:
+            if name.lower().endswith(".md"):
+                yield Path(folder) / name
+
+
+def validate_document_links(root):
+    """Check all maintained inline and reference links, including linked images."""
+    from urllib.parse import unquote, urlsplit
+
+    docs = set(maintained_documents(root))
+    assert root / "README.md" in docs
+    for doc in docs:
+        body = doc.read_text(encoding="utf-8")
+        links = re.findall(r"\]\(<?([^\s)>]+)", body)
+        links.extend(re.findall(r"^\s*\[[^\]]+\]:\s*<?([^>\s]+)", body, re.M))
+        for link in links:
+            url = urlsplit(link)
+            if url.scheme:
+                assert url.scheme == "https" and url.netloc, (doc, link)
+                continue
+            assert not url.netloc, (doc, link)
+            target = (doc.parent / unquote(url.path)).resolve() if url.path else doc
+            assert target.is_relative_to(root) and target.exists(), (doc, link)
+            if url.fragment and target.suffix == ".md":
+                headings = re.findall(
+                    r"^#{1,6}\s+(.+)$", target.read_text(encoding="utf-8"), re.M
+                )
+                anchors = {
+                    re.sub(r"[^\w -]", "", h.lower()).strip().replace(" ", "-")
+                    for h in headings
+                }
+                assert unquote(url.fragment) in anchors, (doc, link)
+
+
 def test_release_documents():
     """Fail CI on stale generated conclusions or disconnected local links."""
     from src.release import update
@@ -182,15 +237,25 @@ def test_release_documents():
 
     update(check=True)
     ElementTree.parse("assets/architecture.svg")
-    for doc in [
-        Path("README.md"),
-        *Path("docs").glob("*.md"),
-        *Path("powerbi").glob("*.md"),
-        Path("assets/powerbi/README.md"),
-    ]:
-        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
-            if not link.startswith(("https://", "#")):
-                assert (doc.parent / link).exists(), (doc, link)
+    validate_document_links(Path.cwd())
+
+
+def test_nested_document_links(tmp_path):
+    """Nested documents cannot silently lose images, links or section targets."""
+    (tmp_path / "README.md").write_text("# Main report\n")
+    sub = tmp_path / "reports" / "reference"
+    sub.mkdir(parents=True)
+    page = sub / "overview.md"
+    page.write_text("[Home](../../README.md#main-report)")
+    validate_document_links(tmp_path)
+    for broken in (
+        "![Missing](image.png)",
+        "[Home](../../README.md#missing)",
+        "[asset]: absent.pdf",
+    ):
+        page.write_text(broken)
+        with pytest.raises(AssertionError):
+            validate_document_links(tmp_path)
 
 
 def test_independent_verification_table():
@@ -199,6 +264,19 @@ def test_independent_verification_table():
 
     s = Study()
     text = evidence(s)
+    reversal_value = s.flips.change_inr.abs().sum() / CRORE
+    assert f"| Reversal movement | {reversal_value:,.2f} Cr |" in text
+    intro = (
+        Path("README.md")
+        .read_text()
+        .split("<!-- intro -->")[1]
+        .split("<!-- /intro -->")[0]
+    )
+    assert (
+        f"{len(s.changed)} revised balances** totalled **₹{s.absolute/CRORE:,.2f}"
+        in intro
+    )
+    assert f"{len(s.flips)} reversals** accounted for **₹{reversal_value:,.2f}" in intro
     for label, value in [
         ("Latest", s.latest),
         ("Original", s.original),

@@ -1,12 +1,11 @@
-# Decision brief
+# Analytical scope and decision criteria
 
-**Sponsor perspective** · State procurement and commercial finance. Determine how much to accrue for deviation settlement, which intervals warrant operator review and where later statements change exposure.
-
-| Owner | Decision | Acceptance evidence |
+| Decision | Required evidence | Boundary |
 |---|---|---|
-| Controller | Book and restate each week | Independently recomputed gross legs, direction and version bridge |
-| Dispatcher | Prioritize review days | Matched scheduled and actual drawal, scale-adjusted errors and flagged dates |
-| Analyst | Benchmark MP | Like-for-like counterparties and common dates with coverage gaps shown |
-| BI lead | Publish or hold | Unique keys, identified exceptions, dated sources and repeatable refresh |
+| Reconcile the original obligation | Complete daily charge components and the signed weekly account for the same buyer | Rounding is assessed per buyer-week before pooling. |
+| Restate a weekly balance | Ordered publications, a traceable replacement and a balanced sequence of changes | An omitted buyer retains its last observed amount. Statements cannot confirm payment. |
+| Investigate a scheduling deviation | Schedule and metered drawal in comparable units over identical dates | Daily error can conceal offsetting intervals. |
+| Compare western states | Gross DSM volume and supplied energy for common state-months | State consumption and beneficiary grid drawal are distinct. National rates cannot establish state charges. |
+| Assess sensitivity | Explicit addressable fraction and assumed reduction applied to historical debit ranks | Credits and adjustments are held fixed. The result is hypothetical. |
 
-Prioritize 2025 and 2026 Western Region accounts. Never substitute whole-state consumption for grid drawal or assume that a statement proves payment. Keep hypothetical changes separate from historical results. Restrict public outputs to analytical derivatives and source references.
+[Source coverage](FEASIBILITY.md) determines which decisions the data support. The [technical overview](TECHNICAL_OVERVIEW.md) traces each decision to the underlying controls.

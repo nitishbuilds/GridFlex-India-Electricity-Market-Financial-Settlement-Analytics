@@ -2,7 +2,7 @@
 
 Use the **current monthly 64-bit Power BI Desktop for Windows** from [Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=58494). The project requires [PBIP projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [enhanced PBIR reports](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report) and [TMDL semantic models](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset). Use the standard Desktop edition. Report Server builds may lag these features. The oldest compatible build has not been established.
 
-The project contains an **embedded historical snapshot**. Local viewing needs no Python, PostgreSQL, Power BI service workspace or API credentials. The [release checks](../docs/VERIFICATION.md) cover file structure and data. The preceding release was opened and tested on Windows. Use a fresh extraction to verify the revised report. Keep the previous folder and any local changes separate.
+The project contains an **embedded historical snapshot**. Local viewing needs no Python, PostgreSQL, Power BI service workspace or API credentials. The [release checks](../docs/VERIFICATION.md) cover file structure and data. The reference values below describe the unmodified snapshot.
 
 ## First opening
 
@@ -38,7 +38,7 @@ Use **Ctrl + click** on the top navigator while editing, or click a page tab. Sl
 1. **Overview** · Look for 1,495.92 and 1,462.99 on the cards, with ₹ Cr in their titles. Check the top two buyers’ share against the table below. Select Karnataka alone and expect ₹381.16 crore latest. Inspect a weekly change, hover over the trend and clear selections.
 2. **Scheduling** · Unfiltered, the scheduled and actual cards should show 153,539.23 and 153,300.68 MU. Choose 15% and check ₹55.50 crore hypothetical impact. Clear the cut. Select the week of 30 November and expect 1.75% daily and 4.00% interval WAPE. Add Karnataka and expect 2.21% and 5.30%. Inspect the daily variance bars. Choose an earlier week alone and check for blank interval results. Clear filters.
 3. **Reconciliation** · Check 180 passed and zero failures. The largest residual of ₹1.24 is ₹0.365 below the ₹1.605 allowance. Compare a buyer-week’s original, latest and signed difference to the ledger. The residual checks the original only.
-4. **Revision risk** · With all filters clear, confirm nine detail rows, ₹166.49 crore absolute movement across all balances and −₹32.93 crore net change. Select Karnataka and 18 May 2026. Expect “1 reversal” and ₹19.42 crore payable becoming ₹4.40 crore receivable. Clear both filters. Try each direction separately, then select Unrevised and check the empty state. Reconciliation provides all buyer-weeks.
+4. **Revision risk** · With all filters clear, confirm nine reversals with ₹95.99 crore of absolute movement. Across all 31 revised balances, absolute movement is ₹166.49 crore and net change is −₹32.93 crore. Select Karnataka and 18 May 2026. Expect “1 reversal” and ₹19.42 crore payable becoming ₹4.40 crore receivable. Clear both filters. Try each direction separately, then select Unrevised and check the empty state. Reconciliation provides all buyer-weeks.
 5. **Market & grid** · Verify a blank total rank, Madhya Pradesh first at 1.76% and Gujarat first when Madhya Pradesh is excluded. Check 15 comparable months and 23 CEA months before filtering. Matched shortage is 71 MU against 584,270 MU requirement. All CEA months include 490 MU shortage. The chart shows requirement less supply, which differs from published shortage by 1 MU in the matched period due to a source rounding discrepancy. Select May 2026 to verify that supply remains while DSM and national data are unavailable. National observations should respond to month only.
 
 Check the cards for unwanted K or M suffixes and the ledgers for clipping at Fit to page and Actual size. The headings carry the units. In the matched table a small positive shortage can round to 0.00%, so read the MU amount alongside the rate.
@@ -58,6 +58,7 @@ The [verification script](../src/release.py) uses [processed source tables](../d
 | Receivable | 123.12 Cr | 30 Mar – 6 Dec 2026 | versions | Magnitude of negative latest | All |
 | Revised | 31 / 180 · 17.22% | 30 Mar – 6 Dec 2026 | versions | Keys with replacements / all keys | All |
 | Reversals | 9 (7 to receivable, 2 to payable) | 30 Mar – 6 Dec 2026 | versions | Strict sign changes | All |
+| Reversal movement | 95.99 Cr | 30 Mar – 6 Dec 2026 | versions | Sum absolute changes for opposite signs only | All |
 | Gross debit | 2,624.39 Cr | 30 Mar – 6 Dec 2026 | operations | Sum debit_p in paise, convert to crore | All |
 | Gross credit | 1,170.91 Cr | 30 Mar – 6 Dec 2026 | operations | Sum credit_p in paise, convert to crore | All |
 | Adjustments | 42.43 Cr | 30 Mar – 6 Dec 2026 | operations | Sum adjustment_p in paise, convert to crore | All |
@@ -91,11 +92,10 @@ The [verification script](../src/release.py) uses [processed source tables](../d
 
 Some figures are totals or tooltip measures. To inspect a measure in isolation, add a temporary card to a copy of the project, drag the measure onto it and clear the filters. In Excel, **Scenario Assumptions** B6 and B7 control the fraction and cut. Change B7 to 15% and compare **Financial Sensitivity** C5. Restore the default 10% afterward.
 
-## Save, export and capture
+## Save and export
 
 - After verifying the model, use **File → Save As** and select **Power BI files (.pbix)** if offered. Save outside the extracted project. Reopen that copy and check the totals. If conversion is unavailable, keep the working PBIP folders.
 - Clear selections and use **File → Export → Export to PDF**. Inspect each page for clipping and unexpected filters. Give this native export a distinct filename to preserve the independent analytical PDF.
-- Follow the [screenshot guide](../assets/powerbi/README.md) for the five file names. Include the Desktop version and date when recording results.
 
 ## Troubleshooting
 

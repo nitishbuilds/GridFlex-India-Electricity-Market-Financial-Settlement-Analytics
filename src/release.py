@@ -63,6 +63,12 @@ def evidence(s):
     add(
         "Reversals", f"{a+b} ({a} to receivable, {b} to payable)", "Strict sign changes"
     )
+    flips = first.mul(latest).lt(0)
+    add(
+        "Reversal movement",
+        cr(movement[flips].abs().sum()),
+        "Sum absolute changes for opposite signs only",
+    )
     for name, col in [
         ("Gross debit", "debit_p"),
         ("Gross credit", "credit_p"),
@@ -210,27 +216,31 @@ def findings(s):
     """Keep the decision table aligned with the current signs, periods and denominators."""
     r = s.largest
     lead = s.market.iloc[0]
-    return f"""| Evidence | Recommended action |
+    return f"""| Question | Result |
 |---|---|
-| **Settlement.** Revisions affected {len(s.changed)} of {len(s.audit)} balances. The original net was ₹{s.original/CRORE:,.2f} crore and the latest was ₹{s.latest/CRORE:,.2f} crore. | Start with {r.state}’s {pd.Timestamp(r.week):%d %b} reversal. The signed change was {r.change_inr/CRORE:+,.2f} crore. |
-| **Reconciliation.** {s.passed} of {len(s.audit)} originals reconcile. The largest difference was ₹{s.max_error:.2f} against a ₹{TOLERANCE:.3f} limit per buyer-week. | Check rounding separately from revisions. Retain the full [history](data/reporting/history.csv). |
-| **Scheduling.** Absolute error was {s.interval:.2%} of schedule across {s.hours.blocks.sum():,} blocks and {s.daily:.2%} after daily netting for {s.block_period}. | Request interval evidence before changing dispatch targets. |
-| **Western market.** {lead.state} led at {lead.intensity:.2%} gross deviation volume relative to supply over {s.matched}. | Compare common months. Keep national rates separate from state exposure. |
+| How often did accounts change? | {int(s.audit.revisions.sum())} replacement entries affected {len(s.changed)} buyer-weeks. {int((s.audit.revisions>1).sum())} balances changed more than once. |
+| Which reversal was largest? | {r.state}, week of {pd.Timestamp(r.week):%d %b %Y}. A ₹{abs(r.original)/CRORE:,.2f} crore {"payable" if r.original>0 else "receivable"} became a ₹{abs(r.latest)/CRORE:,.2f} crore {"payable" if r.latest>0 else "receivable"}. |
+| Did the original accounts reconcile? | {s.passed} of {len(s.audit)} balances passed. The maximum absolute difference was ₹{s.max_error:.2f} against a ₹{TOLERANCE:.3f} allowance per buyer-week. |
+| How much error does daily netting hide? | For {s.block_period}, absolute error was {s.interval:.2%} of scheduled energy across {s.hours.blocks.sum():,} intervals and {s.daily:.2%} after daily netting. |
+| Which western state had the highest deviation intensity? | {lead.state} recorded gross deviation volume equal to {lead.intensity:.2%} of supplied energy over {s.matched}. |
 
-**Sensitivity.** A {CUTS[1]:.0%} reduction on {ADDRESSABLE:.0%} of each buyer’s largest {s.tail} daily debits would move the total by ₹{s.scenario():.2f} crore with other components fixed. Actual savings are unknown."""
+**Hypothetical sensitivity.** Reducing {ADDRESSABLE:.0%} of the debit value on each buyer’s {s.tail} highest-debit days by {CUTS[1]:.0%} would reduce exposure by ₹{s.scenario():.2f} crore if credits and adjustments stayed fixed. Realized savings are unknown."""
 
 
 def sections(s):
-    """Pair each generated region with a single named anchor."""
+    """Report endpoint changes at buyer-week grain, separating the reversal subset."""
     movement = "fell" if s.change < 0 else "rose"
-    intro = f"""**{len(s.flips)} weekly balances changed direction.** Across {s.states} Southern Region buyers, revisions totalled ₹{s.absolute/CRORE:,.2f} crore in absolute terms. The net payable {movement} by ₹{abs(s.change)/CRORE:,.2f} crore. Finance needs to identify who changed from owing money to being owed before closing the books."""
+    reversal_amount = s.flips.change_inr.abs().sum() / CRORE
+    intro = f"""Across **{s.states} Southern Region buyers** and **{s.weeks} weeks**, the net obligation {movement} by **₹{abs(s.change)/CRORE:,.2f} crore**, from ₹{s.original/CRORE:,.2f} crore to ₹{s.latest/CRORE:,.2f} crore.
+
+Absolute changes across all **{len(s.changed)} revised balances** totalled **₹{s.absolute/CRORE:,.2f} crore**. The **{len(s.flips)} reversals** accounted for **₹{reversal_amount:,.2f} crore** of that movement. {int(s.to_credit.sum())} switched to receivable and {int(s.to_debit.sum())} to payable."""
     coverage = f"""| Source | Coverage | Use |
 |---|---|---|
-| [SRPC](https://srpc.gov.in/en/commercials/) | {s.south} · {s.weeks} weeks | Southern buyer accounts, daily schedules and a final week of 15-minute observations |
+| [SRPC](https://srpc.gov.in/en/commercials/) | {s.south} · {s.weeks} weeks | {len(s.dispatch):,} daily buyer records, weekly accounts and one week of 15-minute observations |
 | [CEA](https://cea.nic.in/) | {s.west} · {len(s.western)} state-months | Western energy supply, shortages and peak demand by publication status |
 | [CERC](https://www.cercind.gov.in/report_MM.html) | {s.matched} · {len(s.grid)} national days | Western deviation settlement mechanism (DSM) volumes and national grid rates |
 
-The snapshot uses publications observed by **{s.asof}**. Statements establish obligations only. Cash transfers and legal finality were unavailable. [WRPC](https://www.wrpc.gov.in/menu/DSM_342) indexes timed out, so the western study covers volume only. The [source review](docs/FEASIBILITY.md) documents access limits and source rights."""
+The snapshot uses publications observed by **{s.asof}**. The accounts establish obligations. Cash transfers and legal finality could not be verified. [WRPC](https://www.wrpc.gov.in/menu/DSM_342) indexes were unavailable. Western comparisons cover energy volumes without estimating financial obligations. The [source review](docs/FEASIBILITY.md) documents access limits and source rights."""
     return {
         "README.md": {"intro": intro, "findings": findings(s), "coverage": coverage},
         "powerbi/POWERBI_SETUP.md": {"evidence": evidence(s)},
